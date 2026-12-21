@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Opsode tokens (docs/OPSODE-DESIGN.md §2)
+   Everything in @theme is emitted as a CSS variable on :root and as a
+   Tailwind utility (bg-espresso, text-ember, font-display, ...).
+   ------------------------------------------------------------------ */
+@theme {
+  --color-*: initial;
+
+  /* Light */
+  --color-cream: #f4eee3; /* main light background */
+  --color-bone: #fbf8f2; /* raised light sections and cards */
+  --color-sand: #e3d8c6; /* product-shot frame, slider track */
+  --color-line: #d9ccb8; /* hairlines on light */
+  --color-cocoa: #6b5a4e; /* body text on light, 5.7:1 on cream */
+
+  /* Dark */
+  --color-espresso: #1e1612; /* main dark, primary text on light */
+  --color-roast: #2a201a; /* cards on dark */
+  --color-bark: #3a2e26; /* hairlines and off states on dark */
+  --color-tan: #a8998b; /* body text on dark, 6.4:1 on espresso */
+
+  /* Signal */
+  --color-ember: #c93605; /* orange TEXT on light only */
+  --color-signal: #ff5a1f; /* orange FILLS: buttons, LEDs, cables, meters */
+  --color-live: #7bd88f; /* live / ready / systems normal dots only */
+
+  /* Supporting values taken from the approved mockup HTML */
+  --color-oat: #cdbfb1; /* nav and footer links on dark */
+  --color-dust: #8f7f72; /* quiet mono labels on dark (mockup #75665A, lifted to 4.6:1 for AA) */
+  --color-umber: #5a4a3e; /* ghost button border on dark, screw highlight */
+  --color-socket: #4a3c33; /* off LEDs and meter segments */
+  --color-focus: #ffa27a; /* focus-visible ring */
+
+  --color-white: #fff;
+  --color-black: #000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Type families (CSS variables are set by next/font in app/layout.tsx) */
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-dot: var(--font-doto), var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Type scale */
+  --text-display-xl: 74px; /* H1 desktop */
+  --text-display-xl--line-height: 0.98;
+  --text-display-xl--letter-spacing: -0.035em;
+  --text-display-l: 60px; /* H2 desktop */
+  --text-display-l--line-height: 1;
+  --text-display-l--letter-spacing: -0.035em;
+  --text-display-m: 44px; /* H1 mobile */
+  --text-display-m--line-height: 1;
+  --text-display-m--letter-spacing: -0.035em;
+  --text-display-s: 36px; /* H2 mobile */
+  --text-display-s--line-height: 1.02;
+  --text-display-s--letter-spacing: -0.035em;
+  --text-lead: 19px;
+  --text-lead--line-height: 1.6;
+  --text-body: 17px;
+  --text-body--line-height: 1.6;
+  --text-label: 12px;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.06em;
+
+  /* Surfaces */
+  --radius-key: 14px; /* buttons */
+  --radius-card: 24px; /* light cards (22–24px) */
+  --radius-panel: 28px; /* dark panels */
+  --radius-frame: 32px; /* product-shot frame */
+
+  --shadow-panel: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 40px 80px -40px rgb(30 22 18 / 0.6);
+  --shadow-pill: 0 20px 40px -20px rgb(30 22 18 / 0.5);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-led-pulse: led-pulse 2.4s ease-in-out infinite;
+  --animate-breathe: breathe 6s ease-in-out infinite alternate;
+  --animate-fade-up: fade-up 500ms var(--ease-out-soft) both;
+
+  @keyframes led-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      box-shadow:
+        0 0 0 3px var(--led-halo),
+        0 0 10px var(--led-glow);
+    }
+    50% {
+      opacity: 0.72;
+      box-shadow:
+        0 0 0 5px var(--led-halo),
+        0 0 16px var(--led-glow);
+    }
+  }
+  @keyframes breathe {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.03);
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Utilities
+   ------------------------------------------------------------------ */
+
+/* 1240px content column with a 20px gutter on small screens */
+@utility wrap {
+  width: min(1240px, 100% - 40px);
+  margin-inline: auto;
+}
+
+/* 22px dot grid: espresso 13% on light, cream 7% on dark */
+@utility dot-grid {
+  background-image: radial-gradient(circle, rgb(30 22 18 / 0.13) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+@utility dot-grid-dark {
+  background-image: radial-gradient(circle, rgb(244 238 227 / 0.07) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Signal-ring image on dark: hide the square edge */
+@utility ring-mask {
+  -webkit-mask-image: radial-gradient(circle, #000 50%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 50%, transparent 70%);
+}
+
+/* ------------------------------------------------------------------
+   Components that need multi-part shadows or pseudo-elements
+   ------------------------------------------------------------------ */
+@layer components {
+  /* Buttons: physical keys. Hover lifts 1px, active presses 1px and the
+     bottom edge shrinks. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 52px;
+    padding-inline: 24px;
+    border-radius: var(--radius-key);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform 120ms var(--ease-out-soft),
+      box-shadow 160ms var(--ease-out-soft),
+      background-color 160ms var(--ease-out-soft),
+      border-color 160ms var(--ease-out-soft);
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--color-signal);
+    color: var(--color-espresso);
+    box-shadow:
+      inset 0 -3px 0 rgb(0 0 0 / 0.18),
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      0 10px 24px -10px rgb(255 90 31 / 0.7);
+  }
+  .btn-primary:hover {
+    box-shadow:
+      inset 0 -3px 0 rgb(0 0 0 / 0.18),
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      0 14px 30px -10px rgb(255 90 31 / 0.9);
+  }
+  .btn-primary:active {
+    box-shadow:
+      inset 0 -1px 0 rgb(0 0 0 / 0.18),
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      0 6px 16px -10px rgb(255 90 31 / 0.6);
+  }
+
+  .btn-dark {
+    background: var(--color-espresso);
+    color: var(--color-cream);
+    box-shadow:
+      inset 0 -3px 0 rgb(0 0 0 / 0.35),
+      inset 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+  .btn-dark:hover {
+    box-shadow:
+      inset 0 -3px 0 rgb(0 0 0 / 0.35),
+      inset 0 1px 0 rgb(255 255 255 / 0.08),
+      0 12px 24px -14px rgb(30 22 18 / 0.7);
+  }
+  .btn-dark:active {
+    box-shadow:
+      inset 0 -1px 0 rgb(0 0 0 / 0.35),
+      inset 0 1px 0 rgb(255 255 255 / 0.06);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-espresso);
+    box-shadow: inset 0 0 0 1.5px var(--color-espresso);
+  }
+  .btn-ghost:hover {
+    background: rgb(30 22 18 / 0.05);
+  }
+  .btn-ghost-dark {
+    background: transparent;
+    color: var(--color-cream);
+    box-shadow: inset 0 0 0 1.5px var(--color-umber);
+  }
+  .btn-ghost-dark:hover {
+    background: rgb(244 238 227 / 0.05);
+    box-shadow: inset 0 0 0 1.5px var(--color-tan);
+  }
+
+  /* Panel screw: 10px brass-dark head with a slot */
+  .screw {
+    position: absolute;
+    width: var(--screw-size, 10px);
+    height: var(--screw-size, 10px);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--color-umber), #241b16);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.4);
+    pointer-events: none;
+  }
+  .screw::after {
+    content: "";
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    top: calc(50% - 0.5px);
+    height: 1px;
+    background: #15100d;
+    transform: rotate(35deg);
+  }
+
+  /* LED status dot */
+  .led {
+    --led-color: var(--color-signal);
+    --led-halo: rgb(255 90 31 / 0.18);
+    --led-glow: rgb(255 90 31 / 0.8);
+    display: inline-block;
+    flex: none;
+    width: var(--led-size, 8px);
+    height: var(--led-size, 8px);
+    border-radius: 50%;
+    background: var(--led-color);
+    box-shadow:
+      0 0 0 3px var(--led-halo),
+      0 0 10px var(--led-glow);
+  }
+  .led-live {
+    --led-color: var(--color-live);
+    --led-halo: rgb(123 216 143 / 0.15);
+    --led-glow: rgb(123 216 143 / 0.7);
+  }
+  .led-off {
+    --led-color: var(--color-socket);
+    box-shadow: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  /* Lock page scroll while the mobile menu sheet is open */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-espresso);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

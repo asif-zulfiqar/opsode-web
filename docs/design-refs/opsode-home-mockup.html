@@ -1,0 +1,219 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Doto:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F4EEE3;--bone:#FBF8F2;--sand:#E3D8C6;--line:#D9CCB8;--cocoa:#6B5A4E;--esp:#1E1612;--roast:#2A201A;--bark:#3A2E26;--ember:#C93605;--sig:#FF5A1F;--live:#7BD88F;--tan:#A8998B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;background:var(--cream);color:var(--esp);font-family:'Instrument Sans',sans-serif;-webkit-font-smoothing:antialiased}
+.d{font-family:'Space Grotesk',sans-serif;font-weight:500;letter-spacing:-.035em}
+.m{font-family:'JetBrains Mono',monospace}
+.dot{font-family:'Doto',monospace;font-weight:800;letter-spacing:-.02em}
+.wrap{width:1240px;margin:0 auto}
+.grid-bg{background-image:radial-gradient(circle,rgba(30,22,18,.13) 1px,transparent 1.2px);background-size:22px 22px}
+.grid-dark{background-image:radial-gradient(circle,rgba(244,238,227,.07) 1px,transparent 1.2px);background-size:22px 22px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:14px;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap}
+.b-sig{background:var(--sig);color:var(--esp);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -10px rgba(255,90,31,.7)}
+.b-esp{background:var(--esp);color:var(--cream);box-shadow:inset 0 -3px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.b-ghost{border:1.5px solid var(--esp);color:var(--esp)}
+.b-ghost-d{border:1.5px solid #5A4A3E;color:var(--cream)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--cocoa)}
+.led{width:8px;height:8px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 3px rgba(255,90,31,.18),0 0 10px rgba(255,90,31,.8)}
+.led.g{background:var(--live);box-shadow:0 0 0 3px rgba(123,216,143,.15),0 0 10px rgba(123,216,143,.7)}
+img.ring{-webkit-mask-image:radial-gradient(circle,#000 50%,transparent 70%);mask-image:radial-gradient(circle,#000 50%,transparent 70%)}
+.panel{background:var(--esp);border-radius:28px;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 40px 80px -40px rgba(30,22,18,.6)}
+.screw{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#5A4A3E,#241B16);box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.screw:after{content:"";position:absolute;left:2px;right:2px;top:4.5px;height:1px;background:#15100D;transform:rotate(35deg)}
+h2.d{font-size:60px;line-height:1.0}
+.lead{font-size:19px;line-height:1.6;color:var(--cocoa)}
+section{position:relative}
+</style></head><body>
+
+<!-- NAV -->
+<div style="position:absolute;top:22px;left:0;right:0;z-index:5">
+ <div style="width:1100px;margin:0 auto;height:68px;border-radius:999px;background:var(--esp);display:flex;align-items:center;padding:0 10px 0 22px;box-shadow:0 20px 40px -20px rgba(30,22,18,.5)">
+  <div style="display:flex;align-items:center;gap:10px;color:var(--cream)"><svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="#FF5A1F" stroke-width="3"/><path d="M5 16h5l2-4 3 9 3-12 3 9 2-2h4" fill="none" stroke="#F4EEE3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="d" style="font-size:20px;letter-spacing:-.02em">opsode</span></div>
+  <div style="display:flex;gap:30px;margin-left:56px;font-size:15px;color:#CDBFB1"><span>Platform</span><span>BYOK</span><span>Providers</span><span>Pricing</span><span>Enterprise</span><span>Docs</span></div>
+  <div style="margin-left:auto;display:flex;gap:8px;align-items:center"><span style="color:#CDBFB1;font-size:15px;margin-right:14px">Sign in</span><a class="btn b-sig" style="height:48px;border-radius:999px;font-size:15px">Request access</a></div>
+ </div>
+</div>
+
+<!-- HERO -->
+<section class="grid-bg" style="padding:170px 0 90px">
+ <div class="wrap" style="display:grid;grid-template-columns:1fr 540px;gap:56px;align-items:center">
+  <div>
+   <span class="tag" style="background:var(--bone);border:1px solid var(--line);padding:8px 14px;border-radius:999px"><span class="led g"></span>Private beta · BYOK voice infrastructure</span>
+   <h1 class="d" style="font-size:74px;line-height:.98;margin-top:28px">The voice AI infra enterprises <span style="color:var(--ember)">actually trust.</span></h1>
+   <p class="lead" style="margin-top:28px;max-width:540px">Run voice agents on your own speech-to-text, LLM, text-to-speech and SIP accounts. Sub-500 ms responses, cloud or on-premises, for a flat $0.04 a minute.</p>
+   <div style="display:flex;gap:12px;margin-top:36px"><a class="btn b-sig"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E1612" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>Talk to a live agent</a><a class="btn b-ghost">Request early access</a></div>
+   <div style="display:flex;gap:28px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line)">
+    <div><div class="dot" style="font-size:34px">&lt;500<span style="font-size:18px"> ms</span></div><div style="font-size:13px;color:var(--cocoa);margin-top:2px">response time</div></div>
+    <div><div class="dot" style="font-size:34px">5<span style="font-size:18px"> layers</span></div><div style="font-size:13px;color:var(--cocoa);margin-top:2px">all bring-your-own</div></div>
+    <div><div class="dot" style="font-size:34px">$0.04</div><div style="font-size:13px;color:var(--cocoa);margin-top:2px">per minute, flat</div></div>
+   </div>
+  </div>
+  <!-- console -->
+  <div class="panel" style="padding:22px">
+   <div class="screw" style="left:14px;top:14px"></div><div class="screw" style="right:14px;top:14px"></div><div class="screw" style="left:14px;bottom:14px"></div><div class="screw" style="right:14px;bottom:14px"></div>
+   <div style="display:flex;align-items:center;padding:6px 12px 14px;color:var(--tan)"><span class="m" style="font-size:12px;letter-spacing:.08em">LIVE AGENT</span><span class="m" style="margin-left:auto;font-size:12px;display:flex;align-items:center;gap:8px"><span class="led g"></span>READY</span></div>
+   <div style="border-radius:20px;overflow:hidden;position:relative;height:330px;background:#1E1612">
+    <img src="../../public/images/brand/signal-rings-dark.webp" style="position:absolute;left:50%;top:50%;width:620px;transform:translate(-50%,-50%)">
+    <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:var(--cream)"><div style="width:78px;height:78px;border-radius:50%;background:var(--sig);display:grid;place-items:center;margin:0 auto;box-shadow:0 0 40px rgba(255,90,31,.6),inset 0 -4px 0 rgba(0,0,0,.2)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E1612" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div><div style="margin-top:12px;font-size:15px;font-weight:500">Tap to talk to Maya</div></div>
+   </div>
+   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">
+    <div style="background:var(--roast);border-radius:12px;padding:12px 14px;box-shadow:inset 0 0 0 1.5px var(--sig)"><div style="display:flex;align-items:center;gap:8px;color:var(--cream);font-size:14px"><span class="led"></span>Clinic</div><div class="m" style="font-size:11px;color:var(--tan);margin-top:6px">Book &amp; move</div></div>
+    <div style="background:var(--roast);border-radius:12px;padding:12px 14px"><div style="display:flex;align-items:center;gap:8px;color:#CDBFB1;font-size:14px"><span style="width:8px;height:8px;border-radius:50%;background:#4A3C33"></span>Collections</div><div class="m" style="font-size:11px;color:#75665A;margin-top:6px">Payment plans</div></div>
+    <div style="background:var(--roast);border-radius:12px;padding:12px 14px"><div style="display:flex;align-items:center;gap:8px;color:#CDBFB1;font-size:14px"><span style="width:8px;height:8px;border-radius:50%;background:#4A3C33"></span>Support</div><div class="m" style="font-size:11px;color:#75665A;margin-top:6px">Orders &amp; returns</div></div>
+   </div>
+   <div style="background:var(--roast);border-radius:14px;padding:14px 16px;margin-top:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+    <div><div class="m" style="font-size:10.5px;color:var(--tan)">STT · DEEPGRAM</div><div style="display:flex;gap:2px;margin-top:8px"><i style="flex:1;height:6px;border-radius:2px;background:var(--sig)"></i><i style="flex:1;height:6px;border-radius:2px;background:var(--sig)"></i><i style="flex:1;height:6px;border-radius:2px;background:var(--sig)"></i><i style="flex:1;height:6px;border-radius:2px;background:#4A3C33"></i><i style="flex:1;height:6px;border-radius:2px;background:#4A3C33"></i><i style="flex:1;height:6px;border-radius:2px;background:#4A3C33"></i></div><div class="dot" style="color:var(--cream);font-size:22px;margin-top:6px">170<span style="font-size:12px"> ms</span></div></div>
+    <div><div class="m" style="font-size:10.5px;color:var(--tan)">LLM · GPT-4O MINI</div><div style="display:flex;gap:2px;margin-top:8px"><i style="flex:1;height:6px;border-radius:2px;background:var(--sig)"></i><i style="flex:1;height:6px;border-radius:2px;background:var(--sig)"></i><i style="flex:1;height:6px;border-radius:2px;background:var(--sig)"></i><i style="flex:1;height:6px;border-radius:2px;background:var(--sig)"></i><i style="flex:1;height:6px;border-radius:2px;background:#4A3C33"></i><i style="flex:1;height:6px;border-radius:2px;background:#4A3C33"></i></div><div class="dot" style="color:var(--cream);font-size:22px;margin-top:6px">270<span style="font-size:12px"> ms</span></div></div>
+    <div><div class="m" style="font-size:10.5px;color:var(--tan)">TTS · ELEVENLABS</div><div style="display:flex;gap:2px;margin-top:8px"><i style="flex:1;height:6px;border-radius:2px;background:var(--sig)"></i><i style="flex:1;height:6px;border-radius:2px;background:var(--sig)"></i><i style="flex:1;height:6px;border-radius:2px;background:var(--sig)"></i><i style="flex:1;height:6px;border-radius:2px;background:#4A3C33"></i><i style="flex:1;height:6px;border-radius:2px;background:#4A3C33"></i><i style="flex:1;height:6px;border-radius:2px;background:#4A3C33"></i></div><div class="dot" style="color:var(--cream);font-size:22px;margin-top:6px">172<span style="font-size:12px"> ms</span></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PROVIDER RAIL -->
+<section style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bone)">
+ <div class="wrap" style="display:flex;align-items:center;height:96px;gap:0">
+  <div style="font-size:14px;color:var(--cocoa);width:220px;line-height:1.4">Plug in the providers<br>you already pay for</div>
+  <div id="rail" style="display:flex;flex:1;justify-content:space-between"></div>
+ </div>
+</section>
+
+<!-- PATCH BAY -->
+<section class="grid-dark" style="background:var(--esp);color:var(--cream);padding:140px 0">
+ <div class="wrap">
+  <div style="display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:60px"><div><span class="tag" style="color:var(--tan)">01 · Bring your own keys</span><h2 class="d" style="margin-top:20px">Every layer is<br>your provider.</h2></div><p class="lead" style="color:#CDBFB1">Plug your own accounts into each layer of the call. You pay them directly, at your rates. Swap one without touching the agent.</p></div>
+  <div class="panel" style="margin-top:64px;background:#17110E;padding:40px 44px;box-shadow:inset 0 0 0 1px #2C221C">
+   <div class="screw" style="left:16px;top:16px"></div><div class="screw" style="right:16px;top:16px"></div><div class="screw" style="left:16px;bottom:16px"></div><div class="screw" style="right:16px;bottom:16px"></div>
+   <svg id="bay" width="1152" height="470" viewBox="0 0 1152 470"></svg>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid #3A2E26">
+   <div style="padding:28px 28px 0 0"><div style="font-size:19px;font-weight:600">Your keys, your vault</div><p style="color:var(--tan);margin-top:8px;line-height:1.6">Encrypted at rest. Enterprise keeps them in its own cloud KMS.</p></div>
+   <div style="padding:28px 28px 0;border-left:1px solid #3A2E26"><div style="font-size:19px;font-weight:600">No markup on usage</div><p style="color:var(--tan);margin-top:8px;line-height:1.6">Speech, model and phone minutes are billed by each provider.</p></div>
+   <div style="padding:28px 0 0 28px;border-left:1px solid #3A2E26"><div style="font-size:19px;font-weight:600">Swap in one click</div><p style="color:var(--tan);margin-top:8px;line-height:1.6">Change a provider or add a fallback. The agent keeps running.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- PLATFORM -->
+<section class="grid-bg" style="padding:140px 0 0;overflow:hidden">
+ <div class="wrap" style="text-align:center"><span class="tag">02 · Platform</span><h2 class="d" style="margin-top:20px">Build it. Call it. Measure it.</h2><p class="lead" style="margin:20px auto 0;max-width:620px">A no-code builder and a REST API on the same agents, with every call, cost and millisecond on record.</p>
+  <div style="display:inline-flex;gap:4px;background:var(--esp);padding:5px;border-radius:14px;margin-top:36px">
+   <span style="padding:11px 20px;border-radius:10px;color:#CDBFB1;font-size:15px">Build</span><span style="padding:11px 20px;border-radius:10px;background:var(--sig);color:var(--esp);font-size:15px;font-weight:600">Calls</span><span style="padding:11px 20px;border-radius:10px;color:#CDBFB1;font-size:15px">Analytics</span><span style="padding:11px 20px;border-radius:10px;color:#CDBFB1;font-size:15px">Providers</span></div>
+ </div>
+ <div style="width:1320px;margin:48px auto 0;background:var(--sand);border-radius:32px 32px 0 0;padding:44px 44px 0;position:relative;box-shadow:inset 0 0 0 1px var(--line)">
+  <div style="border-radius:18px 18px 0 0;overflow:hidden;height:600px;box-shadow:0 30px 70px -30px rgba(30,22,18,.6),0 0 0 1px rgba(30,22,18,.2)"><img src="../../public/images/product/screen-calls.webp" style="width:100%;display:block"></div>
+ </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section style="background:var(--bone);padding:130px 0;border-top:1px solid var(--line)">
+ <div class="wrap"><div style="display:flex;align-items:end;justify-content:space-between"><div><span class="tag">03 · Setup</span><h2 class="d" style="margin-top:20px">Live in an afternoon.</h2></div><p class="lead" style="max-width:420px">No engineering team needed. Connect keys in the dashboard and your first agent answers in under ten minutes.</p></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:60px" id="steps"></div>
+ </div>
+</section>
+
+<!-- RELIABILITY -->
+<section class="grid-bg" style="padding:140px 0">
+ <div class="wrap" style="display:grid;grid-template-columns:440px 1fr;gap:60px;align-items:center">
+  <div><span class="tag">04 · Reliability</span><div class="dot" style="font-size:150px;line-height:.9;margin-top:24px;color:var(--esp)">99.9<span style="color:var(--ember)">%</span></div><h2 class="d" style="font-size:44px;margin-top:12px">Uptime, with failover<br>on every layer.</h2><p class="lead" style="margin-top:18px">If a provider slows down or fails, the call moves to your fallback mid-conversation.</p></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" id="meters"></div>
+ </div>
+</section>
+
+<!-- PRICING -->
+<section class="grid-dark" style="background:var(--esp);color:var(--cream);padding:140px 0">
+ <div class="wrap">
+  <div style="display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:60px"><div><span class="tag" style="color:var(--tan)">05 · Pricing</span><h2 class="d" style="margin-top:20px;white-space:nowrap">Pay providers direct.<br><span style="color:var(--sig)">Pay us $0.04 a minute.</span></h2></div><p class="lead" style="color:#CDBFB1">No bundles and no markup on models. Your speech, model and phone bills stay with the providers you already chose.</p></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:14px;margin-top:64px">
+   <div style="background:var(--roast);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:18px;box-shadow:inset 0 0 0 1px #3A2E26"><span class="m" style="font-size:12px;color:var(--tan);letter-spacing:.08em">STANDARD BYOC</span><div class="dot" style="font-size:72px;line-height:1">$0.04<span style="font-size:18px;font-family:'Instrument Sans';font-weight:400;color:var(--tan)"> / min</span></div><div style="font-size:15px;line-height:2;color:#E6DCCB">✓ Your own provider keys<br>✓ Builder, REST API, webhooks<br>✓ Phone numbers and SIP<br>✓ Analytics and recordings</div><a class="btn" style="background:var(--cream);color:var(--esp);justify-content:center;margin-top:auto">Request access</a></div>
+   <div style="background:var(--sig);color:var(--esp);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:18px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)"><span class="m" style="font-size:12px;letter-spacing:.08em">ENTERPRISE</span><div class="dot" style="font-size:72px;line-height:1">$0.02<span style="font-size:18px;font-family:'Instrument Sans';font-weight:400"> / min</span></div><div style="font-size:15px;line-height:2">✓ Everything in Standard<br>✓ Dedicated infrastructure<br>✓ On-premises deployment<br>✓ Custom development</div><a class="btn b-esp" style="justify-content:center;margin-top:auto">Talk to sales</a></div>
+   <div style="background:var(--bone);color:var(--esp);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:18px">
+    <span class="m" style="font-size:12px;letter-spacing:.08em;color:var(--cocoa)">PLATFORM FEE CALCULATOR</span>
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px">Minutes per month</span><span class="dot" style="font-size:40px">50,000</span></div>
+    <div style="height:8px;border-radius:9px;background:var(--sand);position:relative"><div style="position:absolute;inset:0 75% 0 0;background:var(--sig);border-radius:9px"></div><div style="position:absolute;left:25%;top:-9px;width:26px;height:26px;border-radius:50%;background:var(--esp);border:4px solid var(--bone);transform:translateX(-50%);box-shadow:0 2px 6px rgba(0,0,0,.3)"></div></div>
+    <div style="display:flex;flex-direction:column;gap:14px;margin-top:8px">
+     <div><div style="display:flex;justify-content:space-between;font-size:15px;font-weight:600"><span>Opsode</span><span class="m">$2,000</span></div><div style="height:12px;border-radius:4px;background:var(--sig);width:72.7%;margin-top:7px"></div></div>
+     <div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Vapi hosting</span><span class="m">$2,500</span></div><div style="height:12px;border-radius:4px;background:var(--line);width:90.9%;margin-top:7px"></div></div>
+     <div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Retell voice infrastructure</span><span class="m">$2,750</span></div><div style="height:12px;border-radius:4px;background:var(--line);width:100%;margin-top:7px"></div></div>
+    </div>
+    <div style="font-size:12.5px;color:var(--cocoa);margin-top:auto;line-height:1.5">Platform fee only. Competitor rates from their public pricing pages.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- COMPARISON -->
+<section style="padding:140px 0">
+ <div class="wrap"><div style="text-align:center"><span class="tag">06 · Compare</span><h2 class="d" style="margin-top:20px">Every layer, your choice.</h2></div>
+  <div style="margin-top:56px;background:var(--bone);border-radius:24px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden" id="cmp"></div>
+ </div>
+</section>
+
+<!-- ENTERPRISE BAND -->
+<section style="padding:0 0 140px">
+ <div class="wrap"><div class="panel" style="overflow:hidden;display:grid;grid-template-columns:1fr 520px;min-height:440px;color:var(--cream)">
+  <div class="screw" style="left:16px;top:16px"></div><div class="screw" style="left:16px;bottom:16px"></div>
+  <div style="padding:70px 64px;display:flex;flex-direction:column;justify-content:center"><span class="tag" style="color:var(--tan)">07 · Enterprise</span><h2 class="d" style="font-size:52px;margin-top:20px">Run the whole stack<br>on your own servers.</h2><p class="lead" style="color:#CDBFB1;margin-top:18px;max-width:480px">Dedicated infrastructure or fully on-premises, with SOC 2, HIPAA and GDPR controls and an engineer who knows your setup.</p><div style="display:flex;gap:12px;margin-top:32px"><a class="btn b-sig">Talk to sales</a><a class="btn b-ghost-d">Enterprise overview</a></div></div>
+  <div style="position:relative"><img class="ring" src="../../public/images/brand/signal-rings-dark.webp" style="position:absolute;width:760px;left:-40px;top:50%;transform:translateY(-50%)"></div>
+ </div></div>
+</section>
+
+<!-- FAQ -->
+<section style="background:var(--bone);border-top:1px solid var(--line);padding:130px 0">
+ <div class="wrap" style="display:grid;grid-template-columns:420px 1fr;gap:80px">
+  <div><span class="tag">08 · FAQ</span><h2 class="d" style="font-size:52px;margin-top:20px">Questions engineers ask first.</h2><a class="btn b-esp" style="margin-top:32px">Read the docs</a></div>
+  <div id="faq"></div>
+ </div>
+</section>
+
+<!-- FINAL CTA + FOOTER -->
+<section class="grid-dark" style="background:var(--esp);color:var(--cream);padding:130px 0 0;overflow:hidden">
+ <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center">
+  <div><h2 class="d" style="font-size:76px;line-height:.95">Hear it before<br>you believe it.</h2><p class="lead" style="color:#CDBFB1;margin-top:22px;max-width:460px">Talk to a live agent in your browser. No signup, about a minute.</p><div style="display:flex;gap:12px;margin-top:34px"><a class="btn b-sig">Talk to a live agent</a><a class="btn b-ghost-d">Request early access</a></div></div>
+  <div style="position:relative;height:440px"><img class="ring" src="../../public/images/brand/signal-rings-dark.webp" style="position:absolute;width:640px;left:50%;top:50%;transform:translate(-50%,-50%)"></div>
+ </div>
+ <div class="wrap" style="margin-top:90px;border-top:1px solid #3A2E26;padding:56px 0 48px;display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:30px;font-size:14.5px">
+  <div><div style="display:flex;align-items:center;gap:10px"><svg width="30" height="30" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="#FF5A1F" stroke-width="3"/><path d="M5 16h5l2-4 3 9 3-12 3 9 2-2h4" fill="none" stroke="#F4EEE3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="d" style="font-size:20px">opsode</span></div><p style="color:var(--tan);margin-top:14px;line-height:1.6;max-width:280px">Voice AI infrastructure on your own providers. A LeapsDev product.</p><div class="m" style="margin-top:18px;font-size:12px;color:#75665A;display:flex;align-items:center;gap:8px"><span class="led g" style="width:7px;height:7px"></span>ALL SYSTEMS NORMAL</div></div>
+  <div style="display:flex;flex-direction:column;gap:12px;color:#CDBFB1"><span class="m" style="font-size:12px;color:#75665A">PRODUCT</span><span>Platform</span><span>BYOK</span><span>Providers</span><span>Pricing</span></div>
+  <div style="display:flex;flex-direction:column;gap:12px;color:#CDBFB1"><span class="m" style="font-size:12px;color:#75665A">DEVELOPERS</span><span>Docs</span><span>API reference</span><span>Changelog</span><span>Status</span></div>
+  <div style="display:flex;flex-direction:column;gap:12px;color:#CDBFB1"><span class="m" style="font-size:12px;color:#75665A">COMPANY</span><span>Enterprise</span><span>Security</span><span>Contact</span><span>LeapsDev</span></div>
+  <div style="display:flex;flex-direction:column;gap:12px;color:#CDBFB1"><span class="m" style="font-size:12px;color:#75665A">LEGAL</span><span>Privacy</span><span>Terms</span></div>
+ </div>
+</section>
+
+<script>
+const prov=['Deepgram','ElevenLabs','OpenAI','Anthropic','Cartesia','Twilio','Telnyx','AWS S3'];
+document.getElementById('rail').innerHTML=prov.map(p=>`<span style="display:flex;align-items:center;gap:8px;font-family:'Space Grotesk';font-weight:500;font-size:19px;letter-spacing:-.01em;color:#3A2E26"><span style="width:6px;height:6px;border-radius:50%;background:#D9CCB8"></span>${p}</span>`).join('');
+// patch bay
+(function(){const s=document.getElementById('bay');let h='';
+ const L=[['STT','Speech-to-text'],['LLM','Language model'],['TTS','Text-to-speech'],['STORE','Storage'],['SIP','Telephony']];
+ const R=[['Deepgram','Nova-3',1],['AssemblyAI','Universal',0],['OpenAI','GPT-4o mini',1],['Anthropic','Claude · fallback',2],['ElevenLabs','Flash v2.5',1],['Cartesia','Sonic',0],['AWS S3','your bucket',1],['Twilio','SIP trunk',1]];
+ const ly=i=>14+i*84, ry=i=>4+i*51;
+ L.forEach((l,i)=>{const y=ly(i);h+=`<rect x="0" y="${y}" width="300" height="64" rx="14" fill="#221A15" stroke="#3A2E26"/><text x="22" y="${y+27}" fill="#A8998B" font-family="JetBrains Mono" font-size="11" letter-spacing="1">${l[0]}</text><text x="22" y="${y+48}" fill="#F4EEE3" font-family="Instrument Sans" font-size="17" font-weight="500">${l[1]}</text><circle cx="268" cy="${y+32}" r="13" fill="#120D0A" stroke="#4A3C33" stroke-width="2"/><circle cx="268" cy="${y+32}" r="6" fill="#FF5A1F"/>`});
+ R.forEach((r,i)=>{const y=ry(i);const on=r[2]==1, fb=r[2]==2;h+=`<rect x="840" y="${y}" width="312" height="44" rx="12" fill="${on?'#2A201A':'#1B1410'}" stroke="${on?'#4A3C33':'#2C221C'}"/><circle cx="866" cy="${y+22}" r="9" fill="#120D0A" stroke="${on||fb?'#FF5A1F':'#3A2E26'}" stroke-width="2"/>${on||fb?`<circle cx="866" cy="${y+22}" r="4" fill="#FF5A1F"/>`:''}<text x="888" y="${y+27}" fill="${on?'#F4EEE3':'#75665A'}" font-family="Instrument Sans" font-size="15.5" font-weight="500">${r[0]}</text><text x="1132" y="${y+27}" text-anchor="end" fill="${on?'#A8998B':'#5A4A3E'}" font-family="JetBrains Mono" font-size="11.5">${r[1]}</text>`});
+ const links=[[0,0,0],[1,2,0],[1,3,1],[2,4,0],[3,6,0],[4,7,0]];
+ let cables='';links.forEach(([a,b,dash])=>{const x1=268,y1=ly(a)+32,x2=866,y2=ry(b)+22;const sag=60+Math.abs(y2-y1)*.25;
+  cables+=`<path d="M${x1},${y1} C${x1+220},${y1+sag} ${x2-220},${y2+sag} ${x2},${y2}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="9" transform="translate(0,6)"/>`;
+  cables+=`<path d="M${x1},${y1} C${x1+220},${y1+sag} ${x2-220},${y2+sag} ${x2},${y2}" fill="none" stroke="${dash?'#8A3A18':'#FF5A1F'}" stroke-width="6" stroke-linecap="round" ${dash?'stroke-dasharray="2 10"':''}/>`;
+  if(!dash)cables+=`<path d="M${x1},${y1} C${x1+220},${y1+sag} ${x2-220},${y2+sag} ${x2},${y2}" fill="none" stroke="#FFB08A" stroke-opacity=".55" stroke-width="1.5" transform="translate(0,-1.5)"/>`});
+ h=cables+h;
+ h+=`<text x="576" y="462" text-anchor="middle" fill="#75665A" font-family="JetBrains Mono" font-size="11.5" letter-spacing="1">DASHED = FALLBACK · SWITCHES MID-CALL</text>`;
+ s.innerHTML=h})();
+// steps
+document.getElementById('steps').innerHTML=[['01','Get API access','We onboard private-beta teams in stages.'],['02','Connect your keys','Add STT, TTS, LLM, storage and SIP keys to the vault.'],['03','Build the agent','Prompt, tools and voice, in the builder or by API.'],['04','Go live','Point a number at it, or start outbound calls.']].map((s,i)=>`<div style="background:${i==3?'#1E1612':'#F4EEE3'};color:${i==3?'#F4EEE3':'#1E1612'};border-radius:22px;padding:28px;min-height:270px;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px ${i==3?'#1E1612':'#D9CCB8'};position:relative"><div class="dot" style="font-size:64px;line-height:1;color:${i==3?'#FF5A1F':'#C93605'}">${s[0]}</div><div style="margin-top:auto;font-size:21px;font-weight:600">${s[1]}</div><p style="margin-top:8px;font-size:15px;line-height:1.55;color:${i==3?'#A8998B':'#6B5A4E'}">${s[2]}</p>${i<3?'<svg style="position:absolute;right:-17px;top:46px;z-index:2" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#FBF8F2" stroke="#D9CCB8"/><path d="M8 6l4 4-4 4" fill="none" stroke="#6B5A4E" stroke-width="1.6"/></svg>':''}</div>`).join('');
+// meters
+function gauge(p){const a0=Math.PI*0.8,a1=Math.PI*2.2,r=54,cx=70,cy=70;const pt=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const ae=a0+(a1-a0)*p;const [x0,y0]=pt(a0),[x1,y1]=pt(a1),[xe,ye]=pt(ae);let ticks='';for(let i=0;i<=20;i++){const a=a0+(a1-a0)*i/20;const [xa,ya]=[cx+(r+10)*Math.cos(a),cy+(r+10)*Math.sin(a)],[xb,yb]=[cx+(r+(i%5?14:18))*Math.cos(a),cy+(r+(i%5?14:18))*Math.sin(a)];ticks+=`<line x1="${xa}" y1="${ya}" x2="${xb}" y2="${yb}" stroke="#5A4A3E" stroke-width="1.5"/>`}
+ return `<svg width="140" height="120" viewBox="-10 -10 160 140">${ticks}<path d="M${x0},${y0} A${r},${r} 0 1 1 ${x1},${y1}" fill="none" stroke="#3A2E26" stroke-width="8" stroke-linecap="round"/><path d="M${x0},${y0} A${r},${r} 0 ${p>0.62?1:0} 1 ${xe},${ye}" fill="none" stroke="#FF5A1F" stroke-width="8" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${cx+(r-16)*Math.cos(ae)}" y2="${cy+(r-16)*Math.sin(ae)}" stroke="#F4EEE3" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="#F4EEE3"/></svg>`}
+document.getElementById('meters').innerHTML=[['Routing','Calls go to the nearest healthy region.','12','regions',.4],['Health checks','Every provider is checked every few seconds.','4s','interval',.75],['Failover','A slow layer switches to its fallback mid-call.','1.2s','trigger',.55],['Monitoring','Incidents and alerts reach your team first.','24/7','on call',.9]].map(m=>`<div class="panel" style="padding:26px;color:#F4EEE3;border-radius:22px;min-height:250px"><div class="screw" style="right:12px;top:12px;width:8px;height:8px"></div><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:19px;font-weight:600">${m[0]}</div><div class="dot" style="font-size:40px;margin-top:10px;color:#FF5A1F">${m[2]}</div><div class="m" style="font-size:11px;color:#75665A;letter-spacing:.06em;text-transform:uppercase">${m[3]}</div></div>${gauge(m[4])}</div><p style="color:#A8998B;font-size:14.5px;line-height:1.55;margin-top:14px">${m[1]}</p></div>`).join('');
+// comparison
+(function(){const cols=['','Opsode','Retell AI','Vapi','ElevenLabs Agents'];const rows=[['Platform pricing','Per-minute billing','Per-minute markup','Per-minute markup','Per-character markup'],['BYOK · STT','Full BYOK','Limited','Limited','No'],['BYOK · TTS','Full BYOK','Partial','Partial','Platform only'],['BYOK · LLM','Any provider','Partial','Partial','Partial'],['BYOK · SIP trunks','Any SIP','Twilio only','Twilio / Vonage','No'],['BYOK · Storage','Your bucket','Platform storage','Platform storage','Platform storage'],['Uptime','99.9%','Best effort','99.5%','Best effort']];
+ let h=`<div style="display:grid;grid-template-columns:1.2fr 1.1fr 1fr 1fr 1fr">`;
+ cols.forEach((c,i)=>h+=`<div style="padding:22px 24px;font-size:14px;font-weight:600;${i==1?'background:#1E1612;color:#F4EEE3;display:flex;align-items:center;gap:10px':'color:#6B5A4E'}">${i==1?'<span class="led"></span>':''}${c}</div>`);
+ rows.forEach(r=>r.forEach((c,i)=>h+=`<div style="padding:18px 24px;border-top:1px solid ${i==1?'#2C221C':'#E3D8C6'};font-size:15px;${i==0?'font-weight:500':''}${i==1?'background:#1E1612;color:#FF8A5C;font-weight:600':i>1?'color:#6B5A4E':''}">${i==1?'✓ ':''}${c}</div>`));
+ h+='</div>';document.getElementById('cmp').innerHTML=h})();
+// faq
+document.getElementById('faq').innerHTML=[['What does bring your own keys mean?',1],['Which providers can I connect?'],['Do you mark up provider usage?'],['Can I run Opsode on-premises?'],['How do I switch providers later?'],['Where is call data stored?']].map((q,i)=>`<div style="border-top:1px solid #D9CCB8;padding:26px 0${i==5?';border-bottom:1px solid #D9CCB8':''}"><div style="display:flex;align-items:center;font-size:21px;font-weight:500">${q[0]}<span style="margin-left:auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:${q[1]?'#FF5A1F':'#F4EEE3'};box-shadow:inset 0 0 0 1px ${q[1]?'#FF5A1F':'#D9CCB8'};font-size:20px">${q[1]?'−':'+'}</span></div>${q[1]?'<p style="margin-top:14px;font-size:16.5px;line-height:1.65;color:#6B5A4E;max-width:640px">You connect your own accounts for speech-to-text, the language model, text-to-speech, storage and SIP. Calls run on those accounts and each provider bills you directly. Opsode charges only the platform fee.</p>':''}</div>`).join('');
+</script>
+</body></html>
