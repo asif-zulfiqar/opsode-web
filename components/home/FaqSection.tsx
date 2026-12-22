@@ -1,12 +1,20 @@
-import { home } from "@/content/home";
+import { home, type FaqItem } from "@/content/home";
 import { Button } from "@/components/ui/Button";
 import { SectionIndex } from "@/components/ui/SectionIndex";
 import { FaqAccordion } from "./FaqAccordion";
 
-const { faq: content } = home;
+export type FaqSectionContent = {
+  index: string;
+  label: string;
+  title: string;
+  cta: { label: string; href: string };
+  items: FaqItem[];
+};
 
-/** 08 · FAQ: sticky heading and docs button left, accordion right. */
-export function FaqSection() {
+const homeFaq: FaqSectionContent = { ...home.faq, cta: home.faq.docsCta };
+
+/** FAQ: sticky heading and a dark button left, accordion right. Defaults to the homepage FAQ. */
+export function FaqSection({ content = homeFaq }: { content?: FaqSectionContent }) {
   return (
     <section id="faq" aria-labelledby="faq-title" className="border-t border-line bg-bone py-[88px] lg:py-[130px]">
       <div className="wrap grid gap-10 lg:grid-cols-[340px_1fr] lg:gap-16 xl:grid-cols-[420px_1fr] xl:gap-20">
@@ -20,8 +28,8 @@ export function FaqSection() {
           >
             {content.title}
           </h2>
-          <Button href={content.docsCta.href} variant="dark" className="mt-8">
-            {content.docsCta.label}
+          <Button href={content.cta.href} variant="dark" className="mt-8">
+            {content.cta.label}
           </Button>
         </div>
 

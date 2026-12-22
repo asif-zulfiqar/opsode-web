@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import { useRevealOnce } from "@/lib/useRevealOnce";
 import { Button } from "@/components/ui/Button";
 import { DotNumber } from "@/components/ui/DotNumber";
-import { FeeCalculator } from "./FeeCalculator";
+import { FeeCalculator, type FeeCalculatorProps } from "./FeeCalculator";
 
 const { plans } = home.pricing;
 
@@ -28,15 +28,27 @@ function Check() {
 /**
  * Standard (roast), Enterprise (signal) and the fee calculator (bone).
  * Cards fade up once in view; the calculator bars fill from zero.
+ * row: three columns (homepage). stacked: the two cards, then a full-width
+ * large calculator (/pricing).
  */
-export function PricingCards() {
+export function PricingCards({
+  layout = "row",
+  providerCosts,
+}: {
+  layout?: "row" | "stacked";
+  providerCosts?: FeeCalculatorProps["providerCosts"];
+}) {
   const { ref, phase } = useRevealOnce<HTMLDivElement>(0.2);
+  const stacked = layout === "stacked";
 
   return (
     <div
       ref={ref}
       data-reveal={phase}
-      className="mt-10 grid gap-[14px] lg:mt-16 lg:grid-cols-2 xl:grid-cols-[1fr_1fr_1.3fr]"
+      className={cn(
+        "mt-10 grid gap-[14px] lg:mt-16 lg:grid-cols-2",
+        !stacked && "xl:grid-cols-[1fr_1fr_1.3fr]",
+      )}
     >
       {plans.map((plan, i) => {
         const enterprise = plan.id === "enterprise";
@@ -88,8 +100,10 @@ export function PricingCards() {
         );
       })}
       <FeeCalculator
-        className="reveal-item lg:col-span-2 xl:col-span-1"
+        className={cn("reveal-item lg:col-span-2", !stacked && "xl:col-span-1")}
         style={{ "--i": plans.length } as CSSProperties}
+        size={stacked ? "large" : "compact"}
+        providerCosts={providerCosts}
       />
     </div>
   );
