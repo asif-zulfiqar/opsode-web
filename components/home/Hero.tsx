@@ -42,13 +42,13 @@ export function Hero() {
           <dl className="mt-10 flex flex-wrap gap-x-7 gap-y-5 border-t border-line pt-[26px] sm:mt-11">
             {hero.stats.map((stat) => (
               <div key={stat.label} className="flex flex-col-reverse">
-                <dt className="mt-0.5 text-[13px] leading-[1.4] text-cocoa">{stat.label}</dt>
+                <dt className="mt-0.5 text-[13px] leading-4 text-cocoa">{stat.label}</dt>
                 <dd>
                   <DotNumber
                     value={stat.value}
                     unit={stat.unit}
                     unitClassName="text-[18px]"
-                    className="text-[34px] leading-[1.27]!"
+                    className="text-[34px] leading-[1.206]!"
                   />
                 </dd>
               </div>

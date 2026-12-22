@@ -1,5 +1,8 @@
 import { ByokSection } from "@/components/home/ByokSection";
 import { CompareSection } from "@/components/home/CompareSection";
+import { EnterpriseSection } from "@/components/home/EnterpriseSection";
+import { FaqSection } from "@/components/home/FaqSection";
+import { FinalCta } from "@/components/home/FinalCta";
 import { Hero } from "@/components/home/Hero";
 import { PlatformSection } from "@/components/home/PlatformSection";
 import { PricingSection } from "@/components/home/PricingSection";
@@ -18,6 +21,9 @@ export default function HomePage() {
       <ReliabilitySection />
       <PricingSection />
       <CompareSection />
+      <EnterpriseSection />
+      <FaqSection />
+      <FinalCta />
     </main>
   );
 }

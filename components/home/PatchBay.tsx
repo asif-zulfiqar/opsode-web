@@ -250,7 +250,7 @@ function BayDiagram() {
 /** Short cable from a layer's socket to its provider, for the stacked layout. */
 function CableStub({ fallback }: { fallback?: boolean }) {
   return (
-    <svg width="30" height="16" viewBox="0 0 30 16" aria-hidden="true" focusable="false" className="-mx-px flex-none">
+    <svg width="30" height="16" viewBox="0 0 30 16" preserveAspectRatio="none" aria-hidden="true" focusable="false" className="-mx-px w-[22px] flex-none sm:w-[30px]">
       <line x1="0" y1="11" x2="30" y2="11" stroke="#000" strokeOpacity={0.45} strokeWidth={7} />
       <line
         x1="1"
@@ -274,14 +274,14 @@ function CableStub({ fallback }: { fallback?: boolean }) {
 function BayList() {
   return (
     <>
-      <ul className="grid gap-3 lg:sr-only" aria-label={content.diagramLabel}>
+      <ul className="grid grid-cols-1 gap-3 lg:sr-only" aria-label={content.diagramLabel}>
         {content.layers.map((layer) => {
           const links = content.links.filter((l) => l.layer === layer.id);
           return (
             <li key={layer.id} className="rounded-[14px] bg-[#221A15] p-4 shadow-[inset_0_0_0_1px_var(--color-bark)]">
               <p className="font-mono text-[11px] leading-none tracking-[0.09em] text-tan">{layer.tag}</p>
               <p className="mt-2 text-[17px] leading-tight font-medium text-cream">{layer.name}</p>
-              <ul className="mt-3.5 grid gap-2">
+              <ul className="mt-3.5 grid grid-cols-1 gap-2">
                 {links.map((link) => {
                   const provider = content.providers.find((p) => p.id === link.provider)!;
                   return (
@@ -305,7 +305,7 @@ function BayList() {
                         <span className="sr-only">{link.fallback ? content.fallbackTo : content.connectedTo}</span>
                         <span
                           className={cn(
-                            "truncate text-[15.5px] font-medium",
+                            "flex-none text-[15.5px] font-medium",
                             link.fallback ? "text-dust" : "text-cream",
                           )}
                         >

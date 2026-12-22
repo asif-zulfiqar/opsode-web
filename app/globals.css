@@ -456,7 +456,30 @@
     animation-delay: calc(var(--i, 0) * 140ms + 450ms);
   }
 
+  /* FAQ answer: collapses to zero height through grid rows. Closed answers are
+     visibility: hidden so they leave the tab order and the accessibility tree;
+     the visibility switch waits for the close animation to finish. */
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 300ms var(--ease-out-soft),
+      visibility 0s linear 300ms;
+  }
+  .faq-panel[data-open="true"] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows 300ms var(--ease-out-soft),
+      visibility 0s;
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .faq-panel,
+    .faq-panel[data-open="true"] {
+      transition: none;
+    }
     [data-reveal] .fee-bar {
       animation: none;
     }

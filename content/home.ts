@@ -89,6 +89,12 @@ export type CompareRow = {
   others: [string, string, string];
 };
 
+export type FaqItem = {
+  id: string;
+  question: string;
+  answer: string;
+};
+
 export type PlatformScreen = {
   id: string;
   label: string;
@@ -388,5 +394,71 @@ export const home = {
     ] satisfies CompareRow[],
     footnote:
       "Estimates based on publicly available pricing as of early 2026. Your actual API costs depend on providers chosen.",
+  },
+
+  enterprise: {
+    index: "07",
+    label: "Enterprise",
+    // Two lines on desktop.
+    title: ["Run the whole stack", "on your own servers."],
+    lead: "Dedicated infrastructure or fully on-premises, with SOC 2, HIPAA and GDPR controls and an engineer who knows your setup.",
+    primaryCta: { label: "Talk to sales", href: "/enterprise/#contact" }, // TODO confirm URL: sales contact
+    secondaryCta: { label: "Enterprise overview", href: "/enterprise/" },
+  },
+
+  faq: {
+    index: "08",
+    label: "FAQ",
+    title: "Questions engineers ask first.",
+    docsCta: { label: "Read the docs", href: "#" }, // TODO confirm URL: docs site
+    // The first answer is the mockup copy. Answers 2–6 are drafted from facts
+    // used elsewhere on this page (providers, pricing, compare table).
+    // TODO confirm answers 2–6 with product.
+    items: [
+      {
+        id: "byok",
+        question: "What does bring your own keys mean?",
+        answer:
+          "You connect your own accounts for speech-to-text, the language model, text-to-speech, storage and SIP. Calls run on those accounts and each provider bills you directly. Opsode charges only the platform fee.",
+      },
+      {
+        id: "providers",
+        question: "Which providers can I connect?",
+        answer:
+          "Speech-to-text from Deepgram or AssemblyAI, language models from OpenAI or Anthropic, voices from ElevenLabs or Cartesia, storage in AWS S3, and any SIP trunk, including Twilio and Telnyx. Each layer can also have a fallback.",
+      },
+      {
+        id: "markup",
+        question: "Do you mark up provider usage?",
+        answer:
+          "No. Speech, model and phone minutes are billed by each provider at your own rates. Opsode charges a flat platform fee of $0.04 a minute, or $0.02 on Enterprise.",
+      },
+      {
+        id: "on-prem",
+        question: "Can I run Opsode on-premises?",
+        answer:
+          "Yes, on the Enterprise plan. Run the whole stack on your own servers or on dedicated infrastructure, with SOC 2, HIPAA and GDPR controls.",
+      },
+      {
+        id: "switch",
+        question: "How do I switch providers later?",
+        answer:
+          "Change the provider for a layer in the dashboard or through the API. The agent keeps running, and a fallback can take over mid-call if a provider slows down or fails.",
+      },
+      {
+        id: "data",
+        question: "Where is call data stored?",
+        answer:
+          "Recordings and transcripts go to your own storage bucket, such as AWS S3. Provider keys are encrypted at rest, and Enterprise keeps them in its own cloud KMS.",
+      },
+    ] satisfies FaqItem[],
+  },
+
+  finalCta: {
+    // Two lines on desktop.
+    title: ["Hear it before", "you believe it."],
+    lead: "Talk to a live agent in your browser. No signup, about a minute.",
+    primaryCta: { label: "Talk to a live agent", href: "/demo/" },
+    secondaryCta: { label: "Request early access", href: "/early-access/" },
   },
 };
