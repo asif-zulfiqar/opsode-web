@@ -63,6 +63,32 @@ export type ReliabilityGauge = {
   level: number;
 };
 
+export type PricingPlan = {
+  id: string;
+  name: string;
+  /** Numerals only, set in Doto. */
+  price: string;
+  unit: string;
+  features: string[];
+  cta: { label: string; href: string };
+};
+
+export type FeeRate = {
+  id: string;
+  label: string;
+  /** Platform fee in dollars per minute. */
+  perMinute: number;
+  /** Opsode's own bar: signal fill and semibold label. */
+  highlight?: boolean;
+};
+
+export type CompareRow = {
+  feature: string;
+  opsode: string;
+  /** In the order of compare.competitors. */
+  others: [string, string, string];
+};
+
 export type PlatformScreen = {
   id: string;
   label: string;
@@ -278,5 +304,89 @@ export const home = {
         level: 0.9,
       },
     ] satisfies ReliabilityGauge[],
+  },
+
+  pricing: {
+    index: "05",
+    label: "Pricing",
+    // Two lines; the second is set in signal.
+    title: ["Pay providers direct.", "Pay us $0.04 a minute."],
+    lead: "No bundles and no markup on models. Your speech, model and phone bills stay with the providers you already chose.",
+    // Prices and features from the current opsode.com pricing section.
+    plans: [
+      {
+        id: "standard",
+        name: "Standard BYOC",
+        price: "$0.04",
+        unit: "/ min",
+        features: ["All BYOK providers", "Unlimited concurrent calls", "Standard support access"],
+        cta: { label: "Request access", href: "/early-access/" },
+      },
+      {
+        id: "enterprise",
+        name: "Enterprise",
+        price: "$0.02",
+        unit: "/ min",
+        features: [
+          "Everything in Standard",
+          "On-premises deployment",
+          "Dedicated infrastructure",
+          "Custom development services",
+          "SOC 2 / HIPAA / GDPR Compliance",
+        ],
+        cta: { label: "Talk to sales", href: "/enterprise/" },
+      },
+    ] satisfies PricingPlan[],
+    calculator: {
+      title: "Platform fee calculator",
+      sliderLabel: "Minutes per month",
+      /** Spoken after the number by screen readers: "50,000 minutes per month". */
+      valueSuffix: "minutes per month",
+      min: 1_000,
+      max: 200_000,
+      step: 1_000,
+      initial: 50_000,
+      totalsLabel: "Platform fee per month",
+      rates: [
+        { id: "opsode", label: "Opsode", perMinute: 0.04, highlight: true },
+        { id: "vapi", label: "Vapi hosting", perMinute: 0.05 },
+        { id: "retell", label: "Retell voice infrastructure", perMinute: 0.055 },
+      ] satisfies FeeRate[],
+      footnote: "Platform fee only. Competitor rates from their public pricing pages.",
+    },
+  },
+
+  compare: {
+    index: "06",
+    label: "Compare",
+    title: "Every layer, your choice.",
+    featureHeader: "Feature",
+    scrollLabel: "Opsode compared with Retell AI, Vapi and ElevenLabs Agents",
+    competitors: ["Retell AI", "Vapi", "ElevenLabs Agents"],
+    // Rows and values from the current opsode.com comparison table.
+    rows: [
+      {
+        feature: "Platform pricing model",
+        opsode: "Per-minute billing",
+        others: ["Per-minute markup", "Per-minute markup", "Per-character markup"],
+      },
+      { feature: "BYOK · STT", opsode: "Full BYOK", others: ["Limited", "Limited", "No"] },
+      { feature: "BYOK · TTS", opsode: "Full BYOK", others: ["Partial", "Partial", "Platform only"] },
+      { feature: "BYOK · LLM", opsode: "Any provider", others: ["Partial", "Partial", "No"] },
+      { feature: "BYOK · SIP trunks", opsode: "Any SIP", others: ["Twilio only", "Twilio/Vonage", "No"] },
+      {
+        feature: "BYOK · Storage",
+        opsode: "Your bucket",
+        others: ["Platform storage", "Platform storage", "Platform storage"],
+      },
+      { feature: "Uptime", opsode: "99.9% uptime", others: ["Best effort", "99.5%", "Best effort"] },
+      {
+        feature: "Est. cost for 10k min/mo",
+        opsode: "Per-minute + vendor bills",
+        others: ["~$800–1,200", "~$700–1,000", "~$600–900"],
+      },
+    ] satisfies CompareRow[],
+    footnote:
+      "Estimates based on publicly available pricing as of early 2026. Your actual API costs depend on providers chosen.",
   },
 };

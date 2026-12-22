@@ -1,6 +1,8 @@
 import { ByokSection } from "@/components/home/ByokSection";
+import { CompareSection } from "@/components/home/CompareSection";
 import { Hero } from "@/components/home/Hero";
 import { PlatformSection } from "@/components/home/PlatformSection";
+import { PricingSection } from "@/components/home/PricingSection";
 import { ProviderRail } from "@/components/home/ProviderRail";
 import { ReliabilitySection } from "@/components/home/ReliabilitySection";
 import { SetupSection } from "@/components/home/SetupSection";
@@ -14,6 +16,8 @@ export default function HomePage() {
       <PlatformSection />
       <SetupSection />
       <ReliabilitySection />
+      <PricingSection />
+      <CompareSection />
     </main>
   );
 }
