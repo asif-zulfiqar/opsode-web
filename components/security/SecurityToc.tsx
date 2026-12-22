@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 import { cn } from "@/lib/cn";
+import { useActiveSection } from "@/lib/useActiveSection";
 
 export type TocEntry = { id: string; label: string };
 
@@ -13,36 +14,8 @@ const LINE = 140;
  * it on mobile. The entry for the section being read is marked as current.
  */
 export function SecurityToc({ label, entries }: { label: string; entries: TocEntry[] }) {
-  const [active, setActive] = useState(entries[0]?.id);
-
-  useEffect(() => {
-    const sections = entries
-      .map((entry) => document.getElementById(entry.id))
-      .filter((el): el is HTMLElement => el !== null);
-    let frame = 0;
-
-    // Current: the last section whose top has scrolled past the line under the
-    // floating nav, or the last section once the page is scrolled to the end.
-    const update = () => {
-      frame = 0;
-      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      const passed = sections.filter((section) => section.getBoundingClientRect().top <= LINE);
-      const current = atEnd ? sections[sections.length - 1] : (passed[passed.length - 1] ?? sections[0]);
-      if (current) setActive(current.id);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [entries]);
+  const ids = useMemo(() => entries.map((entry) => entry.id), [entries]);
+  const active = useActiveSection(ids, LINE);
 
   return (
     <nav aria-label={label} className="self-start lg:sticky lg:top-[120px]">

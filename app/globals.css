@@ -457,6 +457,22 @@
     animation-delay: calc(var(--i, 0) * 140ms + 450ms);
   }
 
+  /* Layer meters (/demo): lit segments switch on one by one, once in view.
+     --i is the meter, --s the segment. */
+  .meter-seg {
+    background: var(--color-socket);
+  }
+  .meter-seg[data-lit="true"] {
+    background: var(--color-signal);
+  }
+  [data-reveal="armed"] .meter-seg[data-lit="true"] {
+    background: var(--color-socket);
+  }
+  [data-reveal="played"] .meter-seg[data-lit="true"] {
+    transition: background-color 120ms linear;
+    transition-delay: calc(var(--i, 0) * 220ms + var(--s, 0) * 90ms + 200ms);
+  }
+
   /* FAQ answer: collapses to zero height through grid rows. Closed answers are
      visibility: hidden so they leave the tab order and the accessibility tree;
      the visibility switch waits for the close animation to finish. */

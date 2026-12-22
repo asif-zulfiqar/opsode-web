@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { privacy } from "@/content/legal";
 import { site } from "@/content/site";
-import { EmptyPage } from "@/components/site/EmptyPage";
+import { LegalArticle } from "@/components/legal/LegalArticle";
 
-export const metadata: Metadata = { title: site.pages.privacy };
+export const metadata: Metadata = { title: site.pages.privacy, description: privacy.description };
 
 export default function PrivacyPage() {
-  return <EmptyPage title={site.pages.privacy} />;
+  return <LegalArticle doc={privacy} />;
 }

@@ -28,9 +28,12 @@ function ToggleKey({ open }: { open: boolean }) {
   );
 }
 
-/** One-open-at-a-time accordion. The first item starts open. */
-export function FaqAccordion({ items }: { items: FaqItem[] }) {
-  const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
+/**
+ * One-open-at-a-time accordion. The first item starts open unless
+ * initialOpen names another item, or is null for all closed.
+ */
+export function FaqAccordion({ items, initialOpen }: { items: FaqItem[]; initialOpen?: string | null }) {
+  const [openId, setOpenId] = useState<string | null>(initialOpen === undefined ? (items[0]?.id ?? null) : initialOpen);
   const baseId = useId();
 
   return (

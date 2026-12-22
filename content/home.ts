@@ -13,6 +13,10 @@ export type ConsoleAgent = {
   id: string;
   name: string;
   task: string;
+  /** What to try saying, shown on the large console (/demo). */
+  prompt?: string;
+  /** Label under the mic while this agent is selected. Default: console.talk.label. */
+  talkLabel?: string;
 };
 
 export type ConsoleMeter = {

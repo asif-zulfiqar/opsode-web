@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { terms } from "@/content/legal";
 import { site } from "@/content/site";
-import { EmptyPage } from "@/components/site/EmptyPage";
+import { LegalArticle } from "@/components/legal/LegalArticle";
 
-export const metadata: Metadata = { title: site.pages.terms };
+export const metadata: Metadata = { title: site.pages.terms, description: terms.description };
 
 export default function TermsPage() {
-  return <EmptyPage title={site.pages.terms} />;
+  return <LegalArticle doc={terms} />;
 }

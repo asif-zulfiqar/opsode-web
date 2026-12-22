@@ -21,8 +21,9 @@ export type PageHeroProps = {
   badge: string;
   title: { lead: string; accent: string };
   subline: string;
-  primaryCta: Cta & { mic?: boolean };
-  secondaryCta: Cta;
+  /** Leave both keys out when the visual is the action, as on /demo. */
+  primaryCta?: Cta & { mic?: boolean };
+  secondaryCta?: Cta;
   stats?: HeroStat[];
   /** The visual: the console, the ring image, the patch bay, ... */
   visual: ReactNode;
@@ -83,15 +84,21 @@ export function PageHero({
         {subline}
       </p>
 
-      <div className="mt-8 flex flex-wrap gap-3 sm:mt-9">
-        <Button href={primaryCta.href} className="max-sm:w-full">
-          {primaryCta.mic && <MicIcon />}
-          {primaryCta.label}
-        </Button>
-        <Button href={secondaryCta.href} variant="ghost" tone={tone} className="max-sm:w-full">
-          {secondaryCta.label}
-        </Button>
-      </div>
+      {(primaryCta || secondaryCta) && (
+        <div className="mt-8 flex flex-wrap gap-3 sm:mt-9">
+          {primaryCta && (
+            <Button href={primaryCta.href} className="max-sm:w-full">
+              {primaryCta.mic && <MicIcon />}
+              {primaryCta.label}
+            </Button>
+          )}
+          {secondaryCta && (
+            <Button href={secondaryCta.href} variant="ghost" tone={tone} className="max-sm:w-full">
+              {secondaryCta.label}
+            </Button>
+          )}
+        </div>
+      )}
 
       {stats && (
         <dl
