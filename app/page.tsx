@@ -1,6 +1,11 @@
-import { site } from "@/content/site";
-import { EmptyPage } from "@/components/site/EmptyPage";
+import { Hero } from "@/components/home/Hero";
+import { ProviderRail } from "@/components/home/ProviderRail";
 
 export default function HomePage() {
-  return <EmptyPage title={site.pages.home} />;
+  return (
+    <main>
+      <Hero />
+      <ProviderRail />
+    </main>
+  );
 }
