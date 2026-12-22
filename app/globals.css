@@ -325,6 +325,82 @@
       animation: none;
     }
   }
+
+  /* Scroll-in entrances driven by lib/useRevealOnce (data-reveal on the
+     parent): static = final state, armed = waiting, played = runs once. */
+  [data-reveal="armed"] .reveal-item {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  [data-reveal="played"] .reveal-item {
+    animation: reveal-up 500ms var(--ease-out-soft) both;
+    animation-delay: calc(var(--i, 0) * 120ms);
+  }
+
+  /* Gauges: the arc is revealed with pathLength=1, the needle rotates about
+     the dial centre (80, 80 in the 160 × 140 viewBox). */
+  .gauge-arc {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: calc(1 - var(--p, 0));
+  }
+  .gauge-needle {
+    transform-box: view-box;
+    transform-origin: 80px 80px;
+    rotate: var(--deg, 144deg);
+  }
+  [data-reveal="armed"] .gauge-arc {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  [data-reveal="armed"] .gauge-needle {
+    rotate: var(--deg0, 144deg);
+  }
+  [data-reveal="played"] .gauge-arc {
+    animation: gauge-arc 1400ms var(--ease-out-soft) both;
+    animation-delay: calc(var(--i, 0) * 140ms + 150ms);
+  }
+  [data-reveal="played"] .gauge-needle {
+    animation: gauge-needle 1400ms var(--ease-out-soft) both;
+    animation-delay: calc(var(--i, 0) * 140ms + 150ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] .reveal-item {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+    [data-reveal] .gauge-arc {
+      stroke-dashoffset: calc(1 - var(--p, 0));
+      opacity: 1;
+      animation: none;
+    }
+    [data-reveal] .gauge-needle {
+      rotate: var(--deg, 144deg);
+      animation: none;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes gauge-arc {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+@keyframes gauge-needle {
+  from {
+    rotate: var(--deg0, 144deg);
+  }
 }
 
 @keyframes cable-draw {

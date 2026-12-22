@@ -45,6 +45,24 @@ export type PatchLink = {
   fallback?: boolean;
 };
 
+export type SetupStep = {
+  /** Two-digit step number, set in Doto. */
+  number: string;
+  title: string;
+  body: string;
+};
+
+export type ReliabilityGauge = {
+  title: string;
+  /** Short value set in Doto: numerals plus at most a unit letter. */
+  value: string;
+  /** Mono unit under the value. */
+  unit: string;
+  body: string;
+  /** How far the needle sits along the dial, 0 to 1. Decorative. */
+  level: number;
+};
+
 export type PlatformScreen = {
   id: string;
   label: string;
@@ -192,5 +210,73 @@ export const home = {
         alt: "Opsode providers: bring-your-own-key provider cards, the key vault and routing rules.",
       },
     ] satisfies PlatformScreen[],
+  },
+
+  setup: {
+    index: "03",
+    label: "Setup",
+    title: "Live in an afternoon.",
+    lead: "No engineering team needed. Connect keys in the dashboard and your first agent answers in under ten minutes.",
+    steps: [
+      {
+        number: "01",
+        title: "Get API access",
+        body: "We onboard private-beta teams in stages.",
+      },
+      {
+        number: "02",
+        title: "Connect your keys",
+        body: "Add STT, TTS, LLM, storage and SIP keys to the vault.",
+      },
+      {
+        number: "03",
+        title: "Build the agent",
+        body: "Prompt, tools and voice, in the builder or by API.",
+      },
+      {
+        number: "04",
+        title: "Go live",
+        body: "Point a number at it, or start outbound calls.",
+      },
+    ] satisfies SetupStep[],
+  },
+
+  reliability: {
+    index: "04",
+    label: "Reliability",
+    uptime: "99.9",
+    // Two lines on desktop.
+    title: ["Uptime, with failover", "on every layer."],
+    lead: "If a provider slows down or fails, the call moves to your fallback mid-conversation.",
+    gauges: [
+      {
+        title: "Routing",
+        value: "12", // TODO confirm: number of regions
+        unit: "regions",
+        body: "Calls go to the nearest healthy region.",
+        level: 0.4,
+      },
+      {
+        title: "Health checks",
+        value: "4s", // TODO confirm: health-check interval
+        unit: "interval",
+        body: "Every provider is checked every few seconds.",
+        level: 0.75,
+      },
+      {
+        title: "Failover",
+        value: "1.2s", // TODO confirm: failover trigger
+        unit: "trigger",
+        body: "A slow layer switches to its fallback mid-call.",
+        level: 0.55,
+      },
+      {
+        title: "Monitoring",
+        value: "24/7",
+        unit: "on call",
+        body: "Incidents and alerts reach your team first.",
+        level: 0.9,
+      },
+    ] satisfies ReliabilityGauge[],
   },
 };
