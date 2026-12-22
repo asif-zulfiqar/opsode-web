@@ -304,6 +304,36 @@
     --led-color: var(--color-socket);
     box-shadow: none;
   }
+
+  /* Patch bay: each cable is revealed through a mask path with pathLength=1.
+     static: plugged in (server HTML, reduced motion). armed: unplugged, waiting
+     to scroll into view. drawn: cables draw in one by one. */
+  .cable-reveal {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+  [data-cables="armed"] .cable-reveal {
+    stroke-dashoffset: 1;
+  }
+  [data-cables="drawn"] .cable-reveal {
+    animation: cable-draw 900ms var(--ease-out-soft) both;
+    animation-delay: calc(var(--i, 0) * 260ms + 150ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-cables] .cable-reveal {
+      stroke-dashoffset: 0;
+      animation: none;
+    }
+  }
+}
+
+@keyframes cable-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 /* ------------------------------------------------------------------
