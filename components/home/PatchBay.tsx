@@ -20,7 +20,8 @@ const JACK_X = 866;
 const layerY = (i: number) => 14 + i * 84;
 const moduleY = (i: number) => 4 + i * 51;
 
-const C = {
+/** Bay colours, shared with the /byok fallback diagram. */
+export const bayColors = {
   layerFill: "#221A15",
   socketFill: "#120D0A",
   socketRing: "#4A3C33",
@@ -33,6 +34,7 @@ const C = {
   dimText: "#8F7F72",
   dimDetail: "#5A4A3E",
 } as const;
+const C = bayColors;
 
 type Hover = { kind: "layer" | "provider"; id: string } | null;
 type DrawPhase = "static" | "armed" | "drawn";
@@ -62,7 +64,7 @@ function providerState(id: string): "on" | "fallback" | "off" {
  * Draw the cables once when the bay scrolls into view. Server HTML and reduced
  * motion show them already plugged in.
  */
-function useDrawIn<T extends Element>() {
+export function useDrawIn<T extends Element>() {
   const ref = useRef<T>(null);
   const [phase, setPhase] = useState<DrawPhase>("static");
 

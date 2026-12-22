@@ -1,11 +1,9 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { home } from "@/content/home";
+import { home, type SetupStep } from "@/content/home";
 import { cn } from "@/lib/cn";
 import { useRevealOnce } from "@/lib/useRevealOnce";
-
-const { steps } = home.setup;
 
 /**
  * Round arrow between two step cards: right on desktop, down on mobile.
@@ -27,8 +25,11 @@ function Connector() {
   );
 }
 
-/** Four step cards that fade up in sequence when they scroll into view. */
-export function SetupSteps() {
+/**
+ * Four step cards that fade up in sequence when they scroll into view.
+ * Defaults to the homepage setup steps.
+ */
+export function SetupSteps({ steps = home.setup.steps }: { steps?: SetupStep[] }) {
   const { ref, phase } = useRevealOnce<HTMLOListElement>(0.25);
 
   return (

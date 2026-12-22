@@ -1,7 +1,7 @@
 import Image from "next/image";
 
-/** Light signal-ring image for the cream /pricing hero. Decorative, not lazy. */
-export function PricingHeroRing() {
+/** Light signal-ring image for the cream inner-page heroes (/pricing, /providers). Decorative, not lazy. */
+export function HeroRing() {
   return (
     <div aria-hidden="true" className="relative -my-6 h-[280px] sm:my-0 sm:h-[440px] xl:h-[540px]">
       <div className="absolute inset-0 animate-breathe motion-reduce:animate-none">
