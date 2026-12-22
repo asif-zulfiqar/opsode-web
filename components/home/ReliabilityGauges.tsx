@@ -1,11 +1,9 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { home } from "@/content/home";
+import { home, type ReliabilityGauge } from "@/content/home";
 import { useRevealOnce } from "@/lib/useRevealOnce";
 import { Panel } from "@/components/ui/Panel";
-
-const { gauges } = home.reliability;
 
 /* Dial geometry from docs/design-refs/opsode-home-mockup.html: a 252° sweep
    from 144° (lower left) to 396° (lower right), clockwise. */
@@ -73,8 +71,8 @@ function Gauge({ level, index }: { level: number; index: number }) {
   );
 }
 
-/** 2×2 instrument tiles. The gauges sweep from zero once in view. */
-export function ReliabilityGauges() {
+/** 2×2 instrument tiles. The gauges sweep from zero once in view. Defaults to the homepage gauges. */
+export function ReliabilityGauges({ gauges = home.reliability.gauges }: { gauges?: ReliabilityGauge[] }) {
   const { ref, phase } = useRevealOnce<HTMLUListElement>(0.3);
 
   return (

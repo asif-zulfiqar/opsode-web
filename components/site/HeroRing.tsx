@@ -1,12 +1,16 @@
 import Image from "next/image";
 
-/** Light signal-ring image for the cream inner-page heroes (/pricing, /providers). Decorative, not lazy. */
-export function HeroRing() {
+/**
+ * Signal-ring image for inner-page heroes: light on cream (/pricing,
+ * /providers), dark on espresso (/enterprise). The radial mask hides the
+ * square edge. Decorative, not lazy.
+ */
+export function HeroRing({ tone = "light" }: { tone?: "light" | "dark" }) {
   return (
     <div aria-hidden="true" className="relative -my-6 h-[280px] sm:my-0 sm:h-[440px] xl:h-[540px]">
       <div className="absolute inset-0 animate-breathe motion-reduce:animate-none">
         <Image
-          src="/images/brand/signal-rings-light.webp"
+          src={`/images/brand/signal-rings-${tone}.webp`}
           alt=""
           width={2400}
           height={2400}

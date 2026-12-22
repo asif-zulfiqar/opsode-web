@@ -1,12 +1,23 @@
-import { home } from "@/content/home";
+import { home, type ReliabilityGauge } from "@/content/home";
 import { DotGrid } from "@/components/ui/DotGrid";
 import { SectionIndex } from "@/components/ui/SectionIndex";
 import { ReliabilityGauges } from "./ReliabilityGauges";
 
-const { reliability: content } = home;
+export type ReliabilitySectionContent = {
+  index: string;
+  label: string;
+  uptime: string;
+  /** Two lines on desktop. */
+  title: string[];
+  lead: string;
+  gauges: ReliabilityGauge[];
+};
 
-/** 04 · Reliability: big Doto uptime and heading left, four gauge tiles right. */
-export function ReliabilitySection() {
+/**
+ * Reliability: big Doto uptime and heading left, four gauge tiles right.
+ * Defaults to the homepage 04 · Reliability section.
+ */
+export function ReliabilitySection({ content = home.reliability }: { content?: ReliabilitySectionContent }) {
   return (
     <DotGrid
       as="section"
@@ -31,7 +42,7 @@ export function ReliabilitySection() {
             {content.lead}
           </p>
         </div>
-        <ReliabilityGauges />
+        <ReliabilityGauges gauges={content.gauges} />
       </div>
     </DotGrid>
   );
