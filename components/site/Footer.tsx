@@ -12,7 +12,7 @@ export function Footer() {
       <div className="wrap grid grid-cols-2 gap-x-[30px] gap-y-10 border-t border-bark pt-14 pb-12 text-[14.5px] leading-[normal] lg:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div className="col-span-2 lg:col-span-1">
           <Link href="/" aria-label={site.nav.homeLabel} className="flex w-fit rounded-full">
-            <Logo size={30} />
+            <Logo className="-ml-1 h-16" />
           </Link>
           <p className="mt-3.5 max-w-[280px] leading-[1.6] text-tan">{footer.blurb}</p>
           <p className="mt-[18px] flex items-center gap-2 font-mono text-[12px] uppercase text-dust">

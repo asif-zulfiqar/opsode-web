@@ -3,42 +3,51 @@ import { cn } from "@/lib/cn";
 
 const { providerRail } = home;
 
-function ProviderList({ hidden = false, className }: { hidden?: boolean; className?: string }) {
-  return (
-    <ul aria-hidden={hidden || undefined} className={cn("items-center", className)}>
-      {providerRail.providers.map((name) => (
-        <li
-          key={name}
-          className="flex items-center gap-2 font-display text-[19px] leading-none font-medium tracking-[-0.01em] whitespace-nowrap text-bark"
-        >
-          <span aria-hidden="true" className="size-1.5 flex-none rounded-full bg-line" />
-          {name}
-        </li>
-      ))}
-    </ul>
-  );
-}
+/* The track is COPIES lists wide and slides by half of itself, so half the
+   lists must be wider than any screen for the loop to have no gap. */
+const COPIES = 4;
 
+/**
+ * Bone band: label in the content column, provider names running off the right
+ * edge of the page. Hover pauses it. Reduced motion: one static list.
+ */
 export function ProviderRail() {
   return (
-    <section aria-labelledby="provider-rail-label" className="border-y border-line bg-bone">
-      <div className="wrap flex flex-col gap-4 py-6 xl:h-24 xl:flex-row xl:items-center xl:gap-0 xl:py-0">
-        <h2
-          id="provider-rail-label"
-          className="text-[14px] leading-[1.4] font-normal text-cocoa xl:w-[220px] xl:flex-none"
-        >
-          {providerRail.label[0]} <span className="xl:block">{providerRail.label[1]}</span>
-        </h2>
+    <section
+      aria-labelledby="provider-rail-label"
+      className="flex flex-col gap-5 overflow-hidden border-y border-line bg-bone py-7 lg:flex-row lg:items-center lg:gap-10 lg:py-9"
+    >
+      <h2
+        id="provider-rail-label"
+        className="flex-none px-5 text-[16px] leading-[1.4] font-normal text-cocoa lg:ml-[max(20px,(100vw-1240px)/2)] lg:w-[210px] lg:px-0"
+      >
+        {providerRail.label}
+      </h2>
 
-        {/* Desktop: one row, spread across the column */}
-        <ProviderList className="hidden flex-1 justify-between xl:flex" />
-
-        {/* Below xl: slow marquee. Reduced motion: a static, wrapping list. */}
-        <div className="marquee-mask -mx-5 overflow-hidden xl:hidden motion-reduce:mx-0 motion-reduce:[mask-image:none]">
-          <div className="flex w-max animate-marquee motion-reduce:w-auto motion-reduce:animate-none">
-            <ProviderList className="flex flex-none gap-9 pr-9 motion-reduce:flex-1 motion-reduce:flex-wrap motion-reduce:gap-x-6 motion-reduce:gap-y-3 motion-reduce:pr-0" />
-            <ProviderList hidden className="flex flex-none gap-9 pr-9 motion-reduce:hidden" />
-          </div>
+      <div className="marquee-mask group min-w-0 flex-1 overflow-hidden motion-reduce:px-5 motion-reduce:[mask-image:none] motion-reduce:lg:px-0">
+        <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none">
+          {Array.from({ length: COPIES }, (_, copy) => (
+            <ul
+              key={copy}
+              aria-hidden={copy > 0 || undefined}
+              className={cn(
+                "flex flex-none gap-12 pr-12 lg:gap-16 lg:pr-16",
+                copy === 0
+                  ? "motion-reduce:flex-1 motion-reduce:flex-wrap motion-reduce:gap-x-8 motion-reduce:gap-y-3 motion-reduce:pr-0 motion-reduce:lg:gap-x-8 motion-reduce:lg:pr-0"
+                  : "motion-reduce:hidden",
+              )}
+            >
+              {providerRail.providers.map(({ name, role }) => (
+                <li
+                  key={name} className="whitespace-nowrap">
+                  <span className="block font-display text-[26px] leading-[1.2] font-medium tracking-[-0.03em] text-espresso lg:text-[34px] motion-reduce:text-[22px] motion-reduce:lg:text-[22px]">
+                    {name}
+                  </span>
+                  <span className="mt-0.5 block text-[14px] leading-[1.4] text-cocoa">{role}</span>
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
       </div>
     </section>

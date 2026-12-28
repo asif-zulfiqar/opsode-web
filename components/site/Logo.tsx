@@ -1,37 +1,20 @@
+import Image from "next/image";
 import { cn } from "@/lib/cn";
-import { site } from "@/content/site";
 
-/** Orange ring with a waveform. Decorative: pair it with the wordmark or a label. */
-export function LogoMark({ size = 32, className }: { size?: number; className?: string }) {
+/**
+ * The original Opsode logo (mark and wordmark). surface is what it sits on:
+ * espresso gets the white wordmark, light backgrounds the espresso one.
+ * Decorative: the link around it carries the label. Size it by height, h-[…].
+ */
+export function Logo({ surface = "dark", className }: { surface?: "dark" | "light"; className?: string }) {
   return (
-    <svg
-      aria-hidden="true"
-      width={size}
-      height={size}
-      viewBox="0 0 32 32"
-      className={cn("flex-none", className)}
-    >
-      <circle cx="16" cy="16" r="13" fill="none" stroke="#FF5A1F" strokeWidth="3" />
-      <path
-        d="M5 16h5l2-4 3 9 3-12 3 9 2-2h4"
-        fill="none"
-        stroke="#F4EEE3"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-/** Mark + "opsode" wordmark, for dark surfaces. */
-export function Logo({ size = 32, className }: { size?: number; className?: string }) {
-  return (
-    <span className={cn("inline-flex items-center gap-2.5 text-cream", className)}>
-      <LogoMark size={size} />
-      <span className="font-display text-[20px] font-medium leading-none tracking-[-0.02em]">
-        {site.wordmark}
-      </span>
-    </span>
+    <Image
+      src={surface === "dark" ? "/images/brand/opsode-logo-light.svg" : "/images/brand/opsode-logo-dark.svg"}
+      alt=""
+      width={740}
+      height={358}
+      loading="eager"
+      className={cn("w-auto flex-none", className ?? "h-12")}
+    />
   );
 }

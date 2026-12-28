@@ -2,7 +2,6 @@ import { home } from "@/content/home";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { Led } from "@/components/ui/Led";
-import { SectionIndex } from "@/components/ui/SectionIndex";
 
 const { compare: content } = home;
 
@@ -20,16 +19,15 @@ function Check() {
   );
 }
 
-/** 06 · Compare: centred heading, comparison table in a bone card. */
+/** Compare: centred heading, comparison table in a bone card. */
 export function CompareSection() {
   const lastRow = content.rows.length - 1;
 
   return (
     <section id="compare" aria-labelledby="compare-title" className="py-[88px] lg:py-[140px]">
       <div className="wrap">
-        <div className="text-center leading-5">
-          <SectionIndex index={content.index} label={content.label} className="leading-4" />
-          <h2 id="compare-title" className="mt-5 font-display text-display-s font-medium lg:text-display-l">
+        <div className="text-center">
+          <h2 id="compare-title" className="font-display text-display-s font-medium lg:text-display-l">
             {content.title}
           </h2>
         </div>

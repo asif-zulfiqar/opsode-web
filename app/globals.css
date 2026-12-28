@@ -80,7 +80,7 @@
   --animate-led-pulse: led-pulse 2.4s ease-in-out infinite;
   --animate-breathe: breathe 6s ease-in-out infinite alternate;
   --animate-fade-up: fade-up 500ms var(--ease-out-soft) both;
-  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee: marquee 75s linear infinite;
 
   @keyframes led-pulse {
     0%,

@@ -98,10 +98,10 @@ export function Nav() {
       {/* Desktop pill */}
       <nav
         aria-label="Main"
-        className="mx-auto hidden h-[68px] w-[min(1100px,calc(100%-40px))] items-center rounded-full bg-espresso pr-2.5 pl-[22px] leading-[normal] shadow-pill lg:flex"
+        className="mx-auto hidden h-[68px] w-[min(1100px,calc(100%-40px))] items-center rounded-full bg-espresso pr-2.5 pl-4 leading-[normal] shadow-pill lg:flex"
       >
         <Link href="/" aria-label={nav.homeLabel} className="flex rounded-full">
-          <Logo />
+          <Logo className="h-[50px]" />
         </Link>
         <ul className="ml-14 flex gap-[30px] text-[15px] text-oat">
           {nav.links.map((link) => (
@@ -126,9 +126,9 @@ export function Nav() {
       </nav>
 
       {/* Mobile pill */}
-      <div className="mx-auto flex h-[60px] w-[calc(100%-24px)] items-center justify-between rounded-full bg-espresso pr-2 pl-[18px] shadow-pill lg:hidden">
+      <div className="mx-auto flex h-[60px] w-[calc(100%-24px)] items-center justify-between rounded-full bg-espresso pr-2 pl-3 shadow-pill lg:hidden">
         <Link href="/" aria-label={nav.homeLabel} className="flex rounded-full">
-          <Logo size={30} />
+          <Logo className="h-11" />
         </Link>
         <button
           type="button"
@@ -149,11 +149,11 @@ export function Nav() {
         id={sheetId}
         aria-label={nav.menuTitle}
         onClose={() => setOpen(false)}
-        className="dot-grid-dark fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-espresso p-0 text-cream open:flex open:animate-[sheet-in_240ms_var(--ease-out-soft)] open:flex-col backdrop:bg-espresso/60 lg:hidden"
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-espresso p-0 text-cream open:flex open:animate-[sheet-in_240ms_var(--ease-out-soft)] open:flex-col backdrop:bg-espresso/60 lg:hidden"
       >
-        <div className="mx-auto mt-3 flex h-[60px] w-[calc(100%-24px)] flex-none items-center justify-between pr-2 pl-[18px]">
+        <div className="mx-auto mt-3 flex h-[60px] w-[calc(100%-24px)] flex-none items-center justify-between pr-2 pl-3">
           <Link href="/" aria-label={nav.homeLabel} className="flex rounded-full" onClick={closeMenu}>
-            <Logo size={30} />
+            <Logo className="h-11" />
           </Link>
           <button
             type="button"

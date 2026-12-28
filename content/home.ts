@@ -2,7 +2,6 @@
 // Numbers marked "TODO confirm" are illustrative until product confirms them.
 
 export type HeroStat = {
-  /** Numerals only, set in Doto. */
   value: string;
   /** Short unit after the numerals. */
   unit?: string;
@@ -24,7 +23,7 @@ export type ConsoleMeter = {
   provider: string;
   /** Latency in milliseconds. */
   ms: number;
-  /** Lit segments out of 6. */
+  /** Lit segments out of 6 in the /demo call chain. The console meters follow the voice level. */
   level: number;
 };
 
@@ -50,7 +49,7 @@ export type PatchLink = {
 };
 
 export type SetupStep = {
-  /** Two-digit step number, set in Doto. */
+  /** Two-digit step number. */
   number: string;
   title: string;
   body: string;
@@ -58,7 +57,7 @@ export type SetupStep = {
 
 export type ReliabilityGauge = {
   title: string;
-  /** Short value set in Doto: numerals plus at most a unit letter. */
+  /** Short value: numerals plus at most a unit letter. */
   value: string;
   /** Mono unit under the value. */
   unit: string;
@@ -108,19 +107,19 @@ export type PlatformScreen = {
 
 export const home = {
   hero: {
-    badge: "Private beta · BYOK voice infrastructure",
     title: {
-      lead: "The voice AI infra enterprises",
-      accent: "actually trust.",
+      // One claim per line.
+      lead: ["Your stack.", "Your keys."],
+      accent: "Our call engine.",
     },
     subline:
-      "Run voice agents on your own speech-to-text, LLM, text-to-speech and SIP accounts. Sub-500 ms responses, cloud or on-premises, for a flat $0.04 a minute.",
+      "Plug your own speech, model, voice and phone accounts into Opsode and run production voice agents for $0.04 a minute, in our cloud or on your servers.",
     primaryCta: { label: "Talk to a live agent", href: "/demo/" },
-    secondaryCta: { label: "Request early access", href: "/early-access/" },
+    secondaryCta: { label: "Get API access", href: "/early-access/" },
     stats: [
-      { value: "<500", unit: "ms", label: "response time" },
-      { value: "5", unit: "layers", label: "all bring-your-own" },
-      { value: "$0.04", label: "per minute, flat" },
+      { value: "<500", unit: "ms", label: "response" },
+      { value: "5", label: "layers you own" },
+      { value: "$0.04", label: "per minute" },
     ] satisfies HeroStat[],
   },
 
@@ -131,9 +130,9 @@ export const home = {
     talk: { label: "Tap to talk to Maya", href: "/demo/" },
     pickerLabel: "Choose an agent",
     agents: [
-      { id: "clinic", name: "Clinic", task: "Book & move" },
-      { id: "collections", name: "Collections", task: "Payment plans" },
-      { id: "support", name: "Support", task: "Orders & returns" },
+      { id: "clinic", name: "Clinic", task: "Book & move", talkLabel: "Tap to talk to Maya" },
+      { id: "collections", name: "Collections", task: "Payment plans", talkLabel: "Tap to talk to Theo" },
+      { id: "support", name: "Support", task: "Orders & returns", talkLabel: "Tap to talk to Priya" },
     ] satisfies ConsoleAgent[],
     metersLabel: "Response time by layer",
     unit: "ms",
@@ -145,23 +144,21 @@ export const home = {
   },
 
   providerRail: {
-    // Two lines on desktop, one line on mobile.
-    label: ["Plug in the providers", "you already pay for"],
+    label: "Works with the accounts you already pay for",
+    // role: what the provider does on a call.
     providers: [
-      "Deepgram",
-      "ElevenLabs",
-      "OpenAI",
-      "Anthropic",
-      "Cartesia",
-      "Twilio",
-      "Telnyx",
-      "AWS S3",
+      { name: "Deepgram", role: "Hearing" },
+      { name: "ElevenLabs", role: "Speaking" },
+      { name: "OpenAI", role: "Thinking" },
+      { name: "Twilio", role: "Phone line" },
+      { name: "Anthropic", role: "Thinking" },
+      { name: "Cartesia", role: "Speaking" },
+      { name: "Telnyx", role: "Phone line" },
+      { name: "AWS S3", role: "Remembering" },
     ],
   },
 
   patchBay: {
-    index: "01",
-    label: "Bring your own keys",
     // Two lines on desktop.
     title: ["Every layer is", "your provider."],
     lead: "Plug your own accounts into each layer of the call. You pay them directly, at your rates. Swap one without touching the agent.",
@@ -213,8 +210,6 @@ export const home = {
   },
 
   platform: {
-    index: "02",
-    label: "Platform",
     title: "Build it. Call it. Measure it.",
     lead: "A no-code builder and a REST API on the same agents, with every call, cost and millisecond on record.",
     switchLabel: "Product screens",
@@ -249,8 +244,6 @@ export const home = {
   },
 
   setup: {
-    index: "03",
-    label: "Setup",
     title: "Live in an afternoon.",
     lead: "No engineering team needed. Connect keys in the dashboard and your first agent answers in under ten minutes.",
     steps: [
@@ -278,8 +271,6 @@ export const home = {
   },
 
   reliability: {
-    index: "04",
-    label: "Reliability",
     uptime: "99.9",
     // Two lines on desktop.
     title: ["Uptime, with failover", "on every layer."],
@@ -317,8 +308,6 @@ export const home = {
   },
 
   pricing: {
-    index: "05",
-    label: "Pricing",
     // Two lines; the second is set in signal.
     title: ["Pay providers direct.", "Pay us $0.04 a minute."],
     lead: "No bundles and no markup on models. Your speech, model and phone bills stay with the providers you already chose.",
@@ -367,8 +356,6 @@ export const home = {
   },
 
   compare: {
-    index: "06",
-    label: "Compare",
     title: "Every layer, your choice.",
     featureHeader: "Feature",
     scrollLabel: "Opsode compared with Retell AI, Vapi and ElevenLabs Agents",
@@ -401,8 +388,6 @@ export const home = {
   },
 
   enterprise: {
-    index: "07",
-    label: "Enterprise",
     // Two lines on desktop.
     title: ["Run the whole stack", "on your own servers."],
     lead: "Dedicated infrastructure or fully on-premises, with SOC 2, HIPAA and GDPR controls and an engineer who knows your setup.",
@@ -411,8 +396,6 @@ export const home = {
   },
 
   faq: {
-    index: "08",
-    label: "FAQ",
     title: "Questions engineers ask first.",
     docsCta: { label: "Read the docs", href: "#" }, // TODO confirm URL: docs site
     // The first answer is the mockup copy. Answers 2–6 are drafted from facts

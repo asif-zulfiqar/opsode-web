@@ -1,32 +1,22 @@
 import { home } from "@/content/home";
-import { DotGrid } from "@/components/ui/DotGrid";
 import { Panel } from "@/components/ui/Panel";
-import { SectionIndex } from "@/components/ui/SectionIndex";
 import { PatchBay } from "./PatchBay";
 
 const { patchBay: content } = home;
 
-/** 01 · Bring your own keys: heading, patch bay panel, three facts. */
+/** Bring your own keys: heading, patch bay panel, three facts. */
 export function ByokSection() {
   return (
-    <DotGrid
-      as="section"
+    <section
       id="byok"
-      tone="dark"
       aria-labelledby="byok-title"
       className="bg-espresso py-[88px] text-cream lg:py-[140px]"
     >
       <div className="wrap">
         <div className="grid items-end gap-5 lg:grid-cols-2 lg:gap-[60px]">
-          <div className="leading-5">
-            <SectionIndex index={content.index} label={content.label} tone="dark" className="leading-4" />
-            <h2
-              id="byok-title"
-              className="mt-5 font-display text-display-s font-medium lg:text-display-l"
-            >
-              {content.title[0]} <span className="lg:block">{content.title[1]}</span>
-            </h2>
-          </div>
+          <h2 id="byok-title" className="font-display text-display-s font-medium lg:text-display-l">
+            {content.title[0]} <span className="lg:block">{content.title[1]}</span>
+          </h2>
           <p className="text-[17px] leading-[1.6] text-oat lg:text-lead">{content.lead}</p>
         </div>
 
@@ -50,6 +40,6 @@ export function ByokSection() {
           ))}
         </ul>
       </div>
-    </DotGrid>
+    </section>
   );
 }

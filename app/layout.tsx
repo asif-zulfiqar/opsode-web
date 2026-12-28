@@ -35,6 +35,12 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  icons: {
+    icon: [
+      { url: "/images/brand/opsode-mark-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+      { url: "/images/brand/opsode-mark-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -91,7 +91,7 @@ export function FeeCalculator({ className, style, size = "compact", providerCost
         <span
           aria-hidden="true"
           className={cn(
-            "font-dot leading-[1.2] font-extrabold tracking-[-0.02em] tabular-nums",
+            "font-display leading-[1.2] font-medium tracking-[-0.035em] tabular-nums",
             large ? "text-[40px] sm:text-[56px] lg:text-[72px]" : "text-[34px] sm:text-[40px]",
           )}
         >

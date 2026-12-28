@@ -14,7 +14,6 @@ export type FooterColumn = {
 
 export const site = {
   name: "Opsode",
-  wordmark: "opsode",
   description:
     "Run voice agents on your own speech-to-text, LLM, text-to-speech and SIP accounts. Sub-500 ms responses, cloud or on-premises, for a flat $0.04 a minute.",
 

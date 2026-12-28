@@ -4,8 +4,9 @@ import { SectionIndex } from "@/components/ui/SectionIndex";
 import { FaqAccordion } from "./FaqAccordion";
 
 export type FaqSectionContent = {
-  index: string;
-  label: string;
+  /** Inner pages only. The homepage has no section index. */
+  index?: string;
+  label?: string;
   title: string;
   cta: { label: string; href: string };
   items: FaqItem[];
@@ -20,11 +21,13 @@ export function FaqSection({ content = homeFaq }: { content?: FaqSectionContent 
       <div className="wrap grid gap-10 lg:grid-cols-[340px_1fr] lg:gap-16 xl:grid-cols-[420px_1fr] xl:gap-20">
         <div className="self-start lg:sticky lg:top-[120px]">
           <div className="leading-5">
-            <SectionIndex index={content.index} label={content.label} className="leading-4" />
+            {content.index && content.label && (
+              <SectionIndex index={content.index} label={content.label} className="mb-5 leading-4" />
+            )}
           </div>
           <h2
             id="faq-title"
-            className="mt-5 max-w-[420px] font-display text-display-s font-medium sm:text-[52px] sm:leading-none sm:tracking-[-0.035em]"
+            className="max-w-[420px] font-display text-display-s font-medium sm:text-[52px] sm:leading-none sm:tracking-[-0.035em]"
           >
             {content.title}
           </h2>

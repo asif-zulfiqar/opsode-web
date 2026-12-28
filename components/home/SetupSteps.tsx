@@ -54,7 +54,7 @@ export function SetupSteps({ steps = home.setup.steps }: { steps?: SetupStep[] }
             <span
               aria-hidden="true"
               className={cn(
-                "font-dot text-[52px] leading-none font-extrabold tracking-[-0.02em] lg:text-[64px]",
+                "font-display text-[52px] leading-none font-medium tracking-[-0.035em] lg:text-[64px]",
                 last ? "text-signal" : "text-ember",
               )}
             >

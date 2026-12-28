@@ -1,9 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import SignalRings from "@/components/brand/SignalRings";
 import { home, type ConsoleAgent } from "@/content/home";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useSimulatedVoice } from "@/hooks/useSimulatedVoice";
 import { cn } from "@/lib/cn";
 import { Led } from "@/components/ui/Led";
 import { Panel } from "@/components/ui/Panel";
@@ -11,37 +13,17 @@ import { MicIcon } from "./MicIcon";
 
 const { console: content } = home;
 const SEGMENTS = 6;
-const COUNT_DELAY = 250;
-const COUNT_DURATION = 1100;
+/** Added to the voice level per meter, so the three bars do not move in lockstep. */
+const METER_OFFSET = [0.07, 0, -0.07];
+const FLICKER_MS = 15;
+const TALKING = 0.3;
 
-const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
+const litSegments = (level: number, meter: number) =>
+  Math.min(SEGMENTS, Math.max(0, Math.round((level + METER_OFFSET[meter % METER_OFFSET.length]) * SEGMENTS)));
 
-/**
- * 0 → 1 once after mount, for the meter count-up. Jumps straight to 1
- * under prefers-reduced-motion.
- */
-function useLoadProgress() {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    let frame = 0;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      frame = requestAnimationFrame(() => setProgress(1));
-      return () => cancelAnimationFrame(frame);
-    }
-    let start: number | null = null;
-    const tick = (now: number) => {
-      start ??= now + COUNT_DELAY;
-      const t = Math.min(Math.max((now - start) / COUNT_DURATION, 0), 1);
-      setProgress(easeOutCubic(t));
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
-  return progress;
-}
+/** Within ±15 ms, and different per meter. Changes when the level moves a step, not on every tick. */
+const flicker = (level: number, meter: number) =>
+  Math.round(FLICKER_MS * Math.sin(Math.round(level * 20) * 2.3 + meter * 1.7));
 
 export type LiveConsoleProps = {
   className?: string;
@@ -63,9 +45,22 @@ export function LiveConsole({
   tryLabel,
 }: LiveConsoleProps) {
   const [selected, setSelected] = useState(agents[0].id);
-  const progress = useLoadProgress();
+  const screenRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(true);
+  const reduced = useReducedMotion();
+  const level = useSimulatedVoice(inView);
+  const talking = level > TALKING && !reduced;
   const large = size === "lg";
   const current = agents.find((agent) => agent.id === selected) ?? agents[0];
+
+  // Stop the voice once the whole console, meters included, has scrolled away.
+  useEffect(() => {
+    const node = screenRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { rootMargin: "400px" });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <Panel
@@ -77,9 +72,9 @@ export function LiveConsole({
       className={cn(large ? "px-3.5 pt-4 pb-4 sm:p-[26px]" : "px-3.5 pt-4 pb-[22px] sm:p-[22px]", className)}
     >
       {/* Header */}
-      <div className="flex items-center px-2 pt-1.5 pb-3 font-mono text-[12px] leading-[1.35] uppercase text-tan sm:px-3 sm:pb-3.5">
-        <span className="tracking-[0.08em]">{content.title}</span>
-        <span className="ml-auto flex items-center gap-2 tracking-[0.06em]">
+      <div className="flex items-center px-2 pt-1.5 pb-3 text-[14px] leading-[1.35] text-tan sm:px-3 sm:pb-3.5">
+        <span>{content.title}</span>
+        <span className="ml-auto flex items-center gap-2">
           <Led tone="live" pulse />
           {content.status}
         </span>
@@ -88,26 +83,20 @@ export function LiveConsole({
       <div className={cn(large && "grid gap-3 lg:grid-cols-[minmax(0,1fr)_340px]")}>
       {/* Screen */}
       <div
+        ref={screenRef}
         className={cn(
           "relative isolate overflow-hidden rounded-[20px] bg-espresso",
           large ? "h-[300px] sm:h-[420px] lg:h-auto lg:min-h-[440px]" : "h-[280px] sm:h-[330px]",
         )}
       >
-        <div className="absolute inset-0 -z-10 animate-breathe motion-reduce:animate-none">
-          <Image
-            src="/images/brand/signal-rings-dark.webp"
-            alt=""
-            width={2400}
-            height={2400}
-            preload
-            loading="eager"
-            fetchPriority="high"
-            sizes={large ? "820px" : "620px"}
-            className={cn(
-              "absolute top-1/2 left-1/2 max-w-none -translate-x-1/2 -translate-y-1/2",
-              large ? "w-[560px] sm:w-[760px] lg:w-[820px]" : "w-[540px] sm:w-[620px]",
-            )}
-          />
+        {/* Larger than the screen, so the outer rings bleed off its edges */}
+        <div
+          className={cn(
+            "pointer-events-none absolute top-1/2 left-1/2 -z-10 aspect-square -translate-x-1/2 -translate-y-1/2",
+            large ? "w-[560px] sm:w-[760px] lg:w-[820px]" : "w-[540px] sm:w-[620px]",
+          )}
+        >
+          <SignalRings level={level} />
         </div>
         <Link
           href={talkHref}
@@ -152,7 +141,7 @@ export function LiveConsole({
               </span>
               <span
                 className={cn(
-                  "mt-1.5 block font-mono text-[10px] leading-[1.3] sm:truncate sm:text-[11px]",
+                  "mt-1.5 block text-[11.5px] leading-[1.3] sm:truncate sm:text-[13px]",
                   // Unselected: dust lifted to #9E8F81 for 4.5:1 on the roast card.
                   active ? "text-tan" : "text-[#9e8f81]",
                 )}
@@ -170,18 +159,14 @@ export function LiveConsole({
       <div className={cn("rounded-[14px] bg-roast px-3.5 py-3.5 sm:px-4", large ? "mt-3 sm:px-5 sm:py-4" : "mt-2")}>
         <p className="sr-only">{content.metersLabel}</p>
         <ul className="grid grid-cols-3 gap-3 sm:gap-4">
-          {content.meters.map((meter) => {
-            const lit = Math.ceil(meter.level * progress);
-            const ms = Math.round(meter.ms * progress);
+          {content.meters.map((meter, m) => {
+            const lit = litSegments(level, m);
+            const ms = meter.ms + (talking ? flicker(level, m) : 0);
             return (
               <li key={meter.layer} className="min-w-0">
-                <p className="font-mono text-[10.5px] leading-[1.35] uppercase text-tan">
-                  <span>{meter.layer}</span>
-                  <span aria-hidden="true" className="hidden sm:inline">
-                    {" · "}
-                  </span>
-                  <span className="sr-only sm:hidden">: </span>
-                  <span className="block truncate sm:inline">{meter.provider}</span>
+                <p className="flex flex-col text-[13px] leading-[1.35] sm:flex-row sm:justify-between sm:gap-2">
+                  <span className="truncate text-cream">{meter.provider}</span>{" "}
+                  <span className="text-tan">{meter.layer}</span>
                 </p>
                 <span aria-hidden="true" className="mt-2 flex gap-0.5">
                   {Array.from({ length: SEGMENTS }, (_, i) => (
@@ -247,7 +232,7 @@ function LargePicker({
               <span className={cn("text-[16px] leading-tight font-medium", active ? "text-cream" : "text-oat")}>
                 {agent.name}
               </span>
-              <span className={cn("ml-auto font-mono text-[11px] leading-[1.3] uppercase", active ? "text-tan" : "text-[#9e8f81]")}>
+              <span className={cn("ml-auto text-[13px] leading-[1.3]", active ? "text-tan" : "text-[#9e8f81]")}>
                 {agent.task}
               </span>
             </span>
