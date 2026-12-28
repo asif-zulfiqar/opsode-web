@@ -167,6 +167,13 @@
   mask-image: radial-gradient(circle, #000 50%, transparent 70%);
 }
 
+/* Below the fold: skip layout and paint until the block nears the screen. The
+   height is a stand-in until then; the browser remembers the real one. */
+@utility defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 /* ------------------------------------------------------------------
    Components that need multi-part shadows or pseudo-elements
    ------------------------------------------------------------------ */
@@ -473,6 +480,160 @@
     transition-delay: calc(var(--i, 0) * 220ms + var(--s, 0) * 90ms + 200ms);
   }
 
+  /* Horizontal story. Three layouts share one markup:
+     - default (reduced motion, no JS): panels stack vertically
+     - under 768px: native swipe carousel with scroll-snap
+     - 768px and up: a tall section with a sticky viewport; GSAP moves the
+       track sideways with the scroll (components/home/HorizontalStory.tsx).
+     --story-step and --story-hold are read by the component's scroll maths. */
+  .story-panel {
+    position: relative;
+    min-width: 0; /* overflow: clip does not reset it, and panels must be equal */
+    overflow: clip;
+  }
+  .story-art-fade {
+    /* The renders sit flush with the panel edge, where their floor shadow is
+       cut. This softens the cut while parallax moves them off the edge. */
+    -webkit-mask-image: linear-gradient(90deg, #000 96%, transparent);
+    mask-image: linear-gradient(90deg, #000 96%, transparent);
+  }
+  .story-progress {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @media (max-width: 767.98px) {
+      .story-track {
+        display: flex;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      .story-track::-webkit-scrollbar {
+        display: none;
+      }
+      /* The next panel's colour shows at the edge: there is more to swipe to. */
+      .story-panel {
+        flex: 0 0 94%;
+        scroll-snap-align: start;
+      }
+      .story-progress {
+        display: block;
+      }
+    }
+    @media (min-width: 768px) and (scripting: enabled) {
+      .story {
+        --story-panels: 7;
+        height: calc(100vh + (var(--story-panels) - 1) * 85vh + 40vh);
+      }
+      .story-viewport {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: clip;
+      }
+      .story-track {
+        display: flex;
+        height: 100%;
+      }
+      .story-panel {
+        flex: 0 0 100%;
+        height: 100%;
+      }
+      /* Until the first scroll the panels off to the side cost nothing; after
+         it they are kept ready, so none of them renders mid-slide. */
+      .story:not([data-ready]) .story-panel {
+        content-visibility: auto;
+      }
+      .story[data-ready] :is(.story-track, .story-art) {
+        will-change: transform;
+      }
+      .story-progress {
+        display: block;
+        position: absolute;
+        inset: auto 0 24px;
+      }
+    }
+  }
+
+  /* Progress keys. The tray keeps the espresso keys readable on every panel. */
+  .story-key {
+    flex: none;
+    height: 44px;
+    padding-inline: 16px;
+    border-radius: 12px;
+    background: var(--color-bark);
+    color: var(--color-cream);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow:
+      inset 0 -3px 0 rgb(0 0 0 / 0.35),
+      inset 0 1px 0 rgb(255 255 255 / 0.08);
+    transition:
+      transform 120ms var(--ease-out-soft),
+      background-color 160ms var(--ease-out-soft),
+      color 160ms var(--ease-out-soft);
+  }
+  .story-key:hover {
+    background: var(--color-umber);
+  }
+  .story-key:active,
+  .story-key[aria-current] {
+    transform: translateY(1px);
+  }
+  .story-key[aria-current] {
+    background: var(--color-signal);
+    color: var(--color-espresso);
+    box-shadow:
+      inset 0 -1px 0 rgb(0 0 0 / 0.18),
+      inset 0 1px 0 rgb(255 255 255 / 0.35);
+  }
+
+  /* The base render drawn as two clipped layers of the same file: everything
+     but the lifted LLM cartridge, and that cartridge alone. The cut runs
+     through transparent pixels only. */
+  .base-rest {
+    clip-path: polygon(
+      evenodd,
+      0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%,
+      39.7% 12.5%, 54.8% 12.5%, 54.8% 44.7%, 39.7% 44.7%, 39.7% 12.5%
+    );
+  }
+  .base-llm {
+    clip-path: inset(12.5% 45.2% 55.3% 39.7%);
+    animation: cartridge-bob 3s ease-in-out infinite;
+  }
+  .heard-wave {
+    opacity: 0;
+  }
+
+  /* Hearing panel: each word is a short burst of waveform that resolves into
+     text. --w is the word, --b the bar. */
+  .heard-word {
+    animation: heard-word 7s linear calc(var(--w) * 0.5s) infinite both;
+  }
+  .heard-wave {
+    animation: heard-wave 7s linear calc(var(--w) * 0.5s) infinite both;
+  }
+  .heard-wave > span {
+    height: var(--h);
+    animation: heard-bar 520ms ease-in-out calc(var(--b) * -130ms) infinite alternate;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .heard-word,
+    .heard-wave,
+    .heard-wave > span,
+    .base-llm {
+      animation: none;
+    }
+  }
+  /* Only the panel on screen spends frames on its loops. */
+  .story-panel:not([data-active="true"]) :is(.heard-word, .heard-wave, .heard-wave > span, .base-llm) {
+    animation-play-state: paused;
+  }
+
   /* FAQ answer: collapses to zero height through grid rows. Closed answers are
      visibility: hidden so they leave the tab order and the accessibility tree;
      the visibility switch waits for the close animation to finish. */
@@ -517,6 +678,45 @@
   }
 }
 
+@keyframes cartridge-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes heard-word {
+  0%,
+  12% {
+    visibility: hidden;
+  }
+  12.1%,
+  100% {
+    visibility: visible;
+  }
+}
+@keyframes heard-wave {
+  0%,
+  8% {
+    opacity: 1;
+    transform: none;
+  }
+  12%,
+  100% {
+    opacity: 0;
+    transform: scaleY(0.1);
+  }
+}
+@keyframes heard-bar {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
 @keyframes reveal-up {
   from {
     opacity: 0;

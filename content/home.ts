@@ -98,6 +98,33 @@ export type FaqItem = {
   answer: string;
 };
 
+export type StoryLayer = {
+  id: string;
+  /** Two-digit step number, set in Doto. */
+  number: string;
+  name: string;
+  /** Panel background. */
+  tone: "espresso" | "cream" | "signal";
+  title: string;
+  body?: string;
+  /** Provider chips. */
+  providers: string[];
+  /** Words the mini waveform turns into (Hearing panel only). */
+  transcript?: string;
+  src: string;
+  alt: string;
+};
+
+export type NumberStat = {
+  /** Text before the number that counts, e.g. "<" or "$". */
+  prefix?: string;
+  value: number;
+  decimals?: number;
+  /** Set smaller, after the number. */
+  suffix?: string;
+  label: string;
+};
+
 export type PlatformScreen = {
   id: string;
   label: string;
@@ -156,6 +183,90 @@ export const home = {
       { name: "Telnyx", role: "Phone line" },
       { name: "AWS S3", role: "Remembering" },
     ],
+  },
+
+  story: {
+    intro: {
+      chip: "Start",
+      // One claim per line.
+      title: ["One call.", "Five cartridges."],
+      lead: "Every Opsode call runs through five layers. Each one is a cartridge you choose, and you can swap it without stopping the line.",
+      src: "/images/hardware/base-unit.webp",
+      alt: "Opsode base unit holding SIP, STT, TTS and S3 cartridges, with the orange LLM cartridge lifted out of its slot.",
+    },
+    layers: [
+      {
+        id: "phone-line",
+        number: "01",
+        name: "Phone line",
+        tone: "espresso",
+        title: "Bring your SIP trunk.",
+        body: "Twilio, Telnyx or your own carrier; your numbers stay yours.",
+        providers: ["Twilio", "Telnyx", "Your own carrier"],
+        src: "/images/hardware/cart-sip.webp",
+        alt: "White SIP cartridge with an orange fallback cartridge behind it.",
+      },
+      {
+        id: "hearing",
+        number: "02",
+        name: "Hearing",
+        tone: "cream",
+        title: "Speech-to-text from Deepgram, AssemblyAI or any provider you trust.",
+        providers: ["Deepgram", "AssemblyAI"],
+        transcript: "I need to move Friday's appointment.",
+        src: "/images/hardware/cart-stt.webp",
+        alt: "Dark STT cartridge with an orange fallback cartridge behind it.",
+      },
+      {
+        id: "thinking",
+        number: "03",
+        name: "Thinking",
+        tone: "signal",
+        title: "Any model, from OpenAI to Anthropic to your own.",
+        body: "Set a fallback and it switches mid-call.",
+        providers: ["OpenAI", "Anthropic", "Your own model"],
+        src: "/images/hardware/cart-llm.webp",
+        alt: "Orange LLM cartridge with a dark fallback cartridge behind it.",
+      },
+      {
+        id: "speaking",
+        number: "04",
+        name: "Speaking",
+        tone: "espresso",
+        title: "Your voices from ElevenLabs, Cartesia and others.",
+        providers: ["ElevenLabs", "Cartesia"],
+        src: "/images/hardware/cart-tts.webp",
+        alt: "White TTS cartridge with an orange fallback cartridge behind it.",
+      },
+      {
+        id: "remembering",
+        number: "05",
+        name: "Remembering",
+        tone: "cream",
+        title: "Recordings and transcripts go to your own bucket.",
+        body: "Nothing stays with us unless you want it to.",
+        providers: ["AWS S3"],
+        src: "/images/hardware/cart-store.webp",
+        alt: "Dark S3 storage cartridge.",
+      },
+    ] satisfies StoryLayer[],
+    outro: {
+      chip: "Total",
+      total: { value: "612", unit: "ms" }, // TODO confirm
+      line: "Hello to answer, all five layers.",
+      cta: { label: "See how BYOK works", href: "/byok/" },
+    },
+    progressLabel: "Jump to a layer",
+  },
+
+  numbers: {
+    title: "Opsode in numbers",
+    stats: [
+      { prefix: "<", value: 500, suffix: "ms", label: "response" },
+      { value: 99.9, decimals: 1, suffix: "%", label: "uptime" },
+      { prefix: "$", value: 0.04, decimals: 2, label: "per minute" },
+      { value: 5, suffix: "of 5", label: "layers yours" },
+    ] satisfies NumberStat[],
   },
 
   patchBay: {

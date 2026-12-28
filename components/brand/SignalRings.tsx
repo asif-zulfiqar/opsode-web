@@ -11,6 +11,7 @@
  *   AnalyserNode during a live call) to drive it for real.
  * - Pauses when off-screen or when the tab is hidden. With prefers-reduced-motion it
  *   draws one still frame.
+ * - Starts when the page has loaded and is idle, then fades in.
  *
  * Usage:
  *   <SignalRings className="absolute inset-0" />
@@ -162,24 +163,40 @@ export default function SignalRings({
       raf = requestAnimationFrame(loop);
     };
 
-    resize();
     const ro = new ResizeObserver(() => { resize(); draw(reduce ? 0 : performance.now()); });
-    ro.observe(canvas);
     const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { rootMargin: "100px" });
     io.observe(canvas);
     const onVis = () => { tabVisible = document.visibilityState === "visible"; };
     document.addEventListener("visibilitychange", onVis);
 
-    if (reduce) draw(0);
-    else raf = requestAnimationFrame(loop);
+    // The first ring frame is heavy for a small GPU. Start once the page itself
+    // has painted, so the two do not compete, and fade the ring in.
+    const start = () => {
+      if (!running) return;
+      resize();
+      ro.observe(canvas);
+      canvas.style.opacity = "1";
+      if (reduce) draw(0);
+      else raf = requestAnimationFrame(loop);
+    };
+    let idle = 0, delay = 0;
+    const whenIdle = () => {
+      if ("requestIdleCallback" in window) idle = window.requestIdleCallback(start, { timeout: 1000 });
+      else delay = setTimeout(start, 200) as unknown as number;
+    };
+    if (document.readyState === "complete") whenIdle();
+    else window.addEventListener("load", whenIdle, { once: true });
 
     return () => {
       running = false;
+      window.removeEventListener("load", whenIdle);
+      if (idle) window.cancelIdleCallback(idle);
+      clearTimeout(delay);
       cancelAnimationFrame(raf);
       ro.disconnect(); io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
     };
   }, [tone, rings, inner]);
 
-  return <canvas ref={canvasRef} className={className} style={{ width: "100%", height: "100%", display: "block" }} aria-hidden="true" />;
+  return <canvas ref={canvasRef} className={className} style={{ width: "100%", height: "100%", display: "block", opacity: 0, transition: "opacity 400ms ease-out" }} aria-hidden="true" />;
 }
