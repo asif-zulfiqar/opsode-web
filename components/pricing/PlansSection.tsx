@@ -5,7 +5,7 @@ import { PricingCards } from "@/components/home/PricingCards";
 
 const { plans: content, providerCosts } = pricing;
 
-/** 01 · Plans: the homepage pricing cards, then the large fee calculator. */
+/** 01 · Plans: plan cards, then the large fee calculator. */
 export function PlansSection() {
   return (
     <DotGrid
@@ -25,7 +25,7 @@ export function PlansSection() {
           </div>
           <p className="max-w-[560px] text-[17px] leading-[1.6] text-oat lg:text-lead">{content.lead}</p>
         </div>
-        <PricingCards layout="stacked" providerCosts={providerCosts} />
+        <PricingCards providerCosts={providerCosts} />
       </div>
     </DotGrid>
   );

@@ -23,6 +23,13 @@ export type PlanGroup = {
   rows: PlanRow[];
 };
 
+export type CompareRow = {
+  feature: string;
+  opsode: string;
+  /** In the order of compare.competitors. */
+  others: [string, string, string];
+};
+
 export type ProviderCosts = {
   toggleLabel: string;
   label: string;
@@ -121,6 +128,38 @@ export const pricing = {
         ],
       },
     ] satisfies PlanGroup[],
+  },
+
+  compare: {
+    title: "Every layer, your choice.",
+    featureHeader: "Feature",
+    scrollLabel: "Opsode compared with Retell AI, Vapi and ElevenLabs Agents",
+    competitors: ["Retell AI", "Vapi", "ElevenLabs Agents"],
+    // Rows and values from the current opsode.com comparison table.
+    rows: [
+      {
+        feature: "Platform pricing model",
+        opsode: "Per-minute billing",
+        others: ["Per-minute markup", "Per-minute markup", "Per-character markup"],
+      },
+      { feature: "BYOK · STT", opsode: "Full BYOK", others: ["Limited", "Limited", "No"] },
+      { feature: "BYOK · TTS", opsode: "Full BYOK", others: ["Partial", "Partial", "Platform only"] },
+      { feature: "BYOK · LLM", opsode: "Any provider", others: ["Partial", "Partial", "No"] },
+      { feature: "BYOK · SIP trunks", opsode: "Any SIP", others: ["Twilio only", "Twilio/Vonage", "No"] },
+      {
+        feature: "BYOK · Storage",
+        opsode: "Your bucket",
+        others: ["Platform storage", "Platform storage", "Platform storage"],
+      },
+      { feature: "Uptime", opsode: "99.9% uptime", others: ["Best effort", "99.5%", "Best effort"] },
+      {
+        feature: "Est. cost for 10k min/mo",
+        opsode: "Per-minute + vendor bills",
+        others: ["~$800–1,200", "~$700–1,000", "~$600–900"],
+      },
+    ] satisfies CompareRow[],
+    footnote:
+      "Estimates based on publicly available pricing as of early 2026. Your actual API costs depend on providers chosen.",
   },
 
   faq: {

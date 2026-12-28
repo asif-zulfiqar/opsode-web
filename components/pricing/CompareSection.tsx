@@ -1,9 +1,9 @@
-import { home } from "@/content/home";
+import { pricing } from "@/content/pricing";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { Led } from "@/components/ui/Led";
 
-const { compare: content } = home;
+const { compare: content } = pricing;
 
 /* Under md the feature and Opsode columns stay put and the competitors
    scroll sideways inside the card. LABEL_W must match the first <col>. */
@@ -19,18 +19,16 @@ function Check() {
   );
 }
 
-/** Compare: centred heading, comparison table in a bone card. */
+/** Compare: Opsode against three platforms, in a bone card. */
 export function CompareSection() {
   const lastRow = content.rows.length - 1;
 
   return (
-    <section id="compare" aria-labelledby="compare-title" className="py-[88px] lg:py-[140px]">
+    <section id="compare" aria-labelledby="compare-title" className="pb-[88px] lg:pb-[140px]">
       <div className="wrap">
-        <div className="text-center">
-          <h2 id="compare-title" className="font-display text-display-s font-medium lg:text-display-l">
-            {content.title}
-          </h2>
-        </div>
+        <h2 id="compare-title" className="font-display text-display-s font-medium lg:text-display-l">
+          {content.title}
+        </h2>
 
         <div className="mt-10 overflow-hidden rounded-card bg-bone shadow-[inset_0_0_0_1px_var(--color-line)] lg:mt-14">
           <div

@@ -72,6 +72,8 @@ export type PricingPlan = {
   /** Numerals only, set in Doto. */
   price: string;
   unit: string;
+  /** The same price as a number, for the monthly total. */
+  perMinute: number;
   features: string[];
   cta: { label: string; href: string };
 };
@@ -83,13 +85,6 @@ export type FeeRate = {
   perMinute: number;
   /** Opsode's own bar: signal fill and semibold label. */
   highlight?: boolean;
-};
-
-export type CompareRow = {
-  feature: string;
-  opsode: string;
-  /** In the order of compare.competitors. */
-  others: [string, string, string];
 };
 
 export type FaqItem = {
@@ -127,9 +122,28 @@ export type NumberStat = {
 
 export type PlatformScreen = {
   id: string;
-  label: string;
+  /** One sentence of the section heading. */
+  title: string;
+  body: string;
   src: string;
   alt: string;
+  /** Phone crop: image width as a share of the frame, and how far it starts to the left. */
+  crop: { width: string; left: string };
+};
+
+export type UseCase = {
+  id: string;
+  name: string;
+  /** Original icon file in public/images/brand. */
+  icon: string;
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** object-position of the photo inside the tall card. */
+  focus: string;
+  caller: string;
+  agent: string;
 };
 
 export const home = {
@@ -322,36 +336,118 @@ export const home = {
 
   platform: {
     title: "Build it. Call it. Measure it.",
-    lead: "A no-code builder and a REST API on the same agents, with every call, cost and millisecond on record.",
-    switchLabel: "Product screens",
-    // The approved mockup opens on Calls.
-    defaultScreen: "calls",
     screens: [
       {
         id: "build",
-        label: "Build",
+        title: "Build it.",
+        body: "Write the prompt, connect your tools and pick a provider for each layer, in the builder or through the API.",
         src: "/images/product/screen-agent-builder.webp",
         alt: "Opsode agent builder: system prompt, tools, the provider stack for each layer and a test call.",
+        crop: { width: "212%", left: "-31%" },
       },
       {
         id: "calls",
-        label: "Calls",
+        title: "Call it.",
+        body: "Point a number at your agent or dial out. Every call keeps its recording, transcript and fee.",
         src: "/images/product/screen-calls.webp",
         alt: "Opsode call log: a list of calls, and one call open with its waveform, transcript, tool calls and fee.",
+        crop: { width: "208%", left: "-108%" },
       },
       {
         id: "analytics",
-        label: "Analytics",
+        title: "Measure it.",
+        body: "See how many calls get resolved, why they end and how long each layer takes to answer.",
         src: "/images/product/screen-analytics.webp",
         alt: "Opsode analytics: call KPIs, a call volume chart, why calls ended and latency by layer.",
-      },
-      {
-        id: "providers",
-        label: "Providers",
-        src: "/images/product/screen-providers.webp",
-        alt: "Opsode providers: bring-your-own-key provider cards, the key vault and routing rules.",
+        crop: { width: "178%", left: "-26%" },
       },
     ] satisfies PlatformScreen[],
+  },
+
+  useCases: {
+    title: "Built for calls that matter",
+    lead: "Appointments, payments, deliveries, returns. Each call ends with something done.",
+    rowLabel: "Example calls by industry",
+    previous: "Previous calls",
+    next: "More calls",
+    callerLabel: "Caller:",
+    agentLabel: "Agent:",
+    // The original icon set has no logistics or insurance icon: logistics uses
+    // the building, insurance shares the financial-services icon.
+    items: [
+      {
+        id: "healthcare",
+        name: "Healthcare",
+        icon: "/images/brand/icon-healthcare-bag.svg",
+        src: "/images/usecases/usecase-healthcare.webp",
+        width: 1600,
+        height: 1058,
+        alt: "Two clinicians reading a patient file at a clinic front desk.",
+        focus: "74% 50%",
+        caller: "I need to move Friday's appointment.",
+        agent: "Tuesday afternoon works. Booked.",
+      },
+      {
+        id: "collections",
+        name: "Collections",
+        icon: "/images/brand/icon-financial-service.svg",
+        src: "/images/usecases/usecase-collections.webp",
+        width: 1600,
+        height: 1067,
+        alt: "A person using a cash machine on a quiet street.",
+        focus: "62% 50%",
+        caller: "I can't pay it all today.",
+        agent: "Three payments of $80. All set.",
+      },
+      {
+        id: "support",
+        name: "Support",
+        icon: "/images/brand/icon-phone.svg",
+        src: "/images/usecases/usecase-support.webp",
+        width: 1600,
+        height: 1067,
+        alt: "A support agent with a headset working across several monitors.",
+        focus: "14% 50%",
+        caller: "Where is my order?",
+        agent: "Out for delivery. It arrives by 6 pm.",
+      },
+      {
+        id: "logistics",
+        name: "Logistics",
+        icon: "/images/brand/icon-realstate-building.svg",
+        src: "/images/usecases/usecase-logistics.webp",
+        width: 1600,
+        height: 1067,
+        alt: "Warehouse staff walking between tall storage racks.",
+        focus: "42% 50%",
+        caller: "Can the driver come after four?",
+        agent: "Yes. You're booked for 4 to 6 pm.",
+      },
+      {
+        id: "retail",
+        name: "Retail",
+        icon: "/images/brand/icon-ecomerce-basket.svg",
+        src: "/images/usecases/usecase-retail.webp",
+        width: 1600,
+        height: 1067,
+        alt: "A shopkeeper behind the counter of a small jewellery shop.",
+        focus: "52% 50%",
+        caller: "I'd like to return this bracelet.",
+        agent: "No problem. I've sent you a label.",
+      },
+      {
+        id: "insurance",
+        name: "Insurance",
+        icon: "/images/brand/icon-financial-service.svg",
+        src: "/images/usecases/usecase-insurance.webp",
+        width: 1600,
+        height: 900,
+        alt: "A customer going through paperwork at a desk with an adviser.",
+        focus: "34% 50%",
+        caller: "Someone hit my parked car.",
+        agent: "Claim opened. We'll call by noon.",
+      },
+    ] satisfies UseCase[],
   },
 
   setup: {
@@ -419,7 +515,7 @@ export const home = {
   },
 
   pricing: {
-    // Two lines; the second is set in signal.
+    // One sentence per line.
     title: ["Pay providers direct.", "Pay us $0.04 a minute."],
     lead: "No bundles and no markup on models. Your speech, model and phone bills stay with the providers you already chose.",
     // Prices and features from the current opsode.com pricing section.
@@ -429,6 +525,7 @@ export const home = {
         name: "Standard BYOC",
         price: "$0.04",
         unit: "/ min",
+        perMinute: 0.04,
         features: ["All BYOK providers", "Unlimited concurrent calls", "Standard support access"],
         cta: { label: "Request access", href: "/early-access/" },
       },
@@ -437,6 +534,7 @@ export const home = {
         name: "Enterprise",
         price: "$0.02",
         unit: "/ min",
+        perMinute: 0.02,
         features: [
           "Everything in Standard",
           "On-premises deployment",
@@ -447,6 +545,8 @@ export const home = {
         cta: { label: "Talk to sales", href: "/enterprise/" },
       },
     ] satisfies PricingPlan[],
+    /** Follows the slider value on each plan card: "50,000 minutes a month". */
+    monthly: "minutes a month",
     calculator: {
       title: "Platform fee calculator",
       sliderLabel: "Minutes per month",
@@ -456,6 +556,8 @@ export const home = {
       max: 200_000,
       step: 1_000,
       initial: 50_000,
+      /** Labels under the slider. */
+      ticks: [1_000, 50_000, 100_000, 150_000, 200_000],
       totalsLabel: "Platform fee per month",
       rates: [
         { id: "opsode", label: "Opsode", perMinute: 0.04, highlight: true },
@@ -466,42 +568,14 @@ export const home = {
     },
   },
 
-  compare: {
-    title: "Every layer, your choice.",
-    featureHeader: "Feature",
-    scrollLabel: "Opsode compared with Retell AI, Vapi and ElevenLabs Agents",
-    competitors: ["Retell AI", "Vapi", "ElevenLabs Agents"],
-    // Rows and values from the current opsode.com comparison table.
-    rows: [
-      {
-        feature: "Platform pricing model",
-        opsode: "Per-minute billing",
-        others: ["Per-minute markup", "Per-minute markup", "Per-character markup"],
-      },
-      { feature: "BYOK · STT", opsode: "Full BYOK", others: ["Limited", "Limited", "No"] },
-      { feature: "BYOK · TTS", opsode: "Full BYOK", others: ["Partial", "Partial", "Platform only"] },
-      { feature: "BYOK · LLM", opsode: "Any provider", others: ["Partial", "Partial", "No"] },
-      { feature: "BYOK · SIP trunks", opsode: "Any SIP", others: ["Twilio only", "Twilio/Vonage", "No"] },
-      {
-        feature: "BYOK · Storage",
-        opsode: "Your bucket",
-        others: ["Platform storage", "Platform storage", "Platform storage"],
-      },
-      { feature: "Uptime", opsode: "99.9% uptime", others: ["Best effort", "99.5%", "Best effort"] },
-      {
-        feature: "Est. cost for 10k min/mo",
-        opsode: "Per-minute + vendor bills",
-        others: ["~$800–1,200", "~$700–1,000", "~$600–900"],
-      },
-    ] satisfies CompareRow[],
-    footnote:
-      "Estimates based on publicly available pricing as of early 2026. Your actual API costs depend on providers chosen.",
-  },
-
-  enterprise: {
-    // Two lines on desktop.
-    title: ["Run the whole stack", "on your own servers."],
-    lead: "Dedicated infrastructure or fully on-premises, with SOC 2, HIPAA and GDPR controls and an engineer who knows your setup.",
+  onPrem: {
+    title: "Run the whole stack on your own servers.",
+    facts: [
+      { title: "Your network", body: "Calls, recordings and transcripts stay on infrastructure you control." }, // TODO confirm
+      { title: "Your keys in your KMS", body: "Provider keys are held in your own cloud KMS, not ours." },
+      { title: "Same dashboard", body: "Build agents, read call logs and check analytics exactly as you would in our cloud." }, // TODO confirm
+    ],
+    image: { src: "/images/hardware/rack.webp", alt: "Three stacked Opsode server nodes with lit status LEDs." },
     primaryCta: { label: "Talk to sales", href: "/enterprise/#contact" }, // TODO confirm URL: sales contact
     secondaryCta: { label: "Enterprise overview", href: "/enterprise/" },
   },

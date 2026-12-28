@@ -452,6 +452,17 @@
       0 0 0 4.5px var(--color-espresso);
   }
 
+  /* Labels under the slider, centred on where the thumb stops (--p). */
+  .fee-ticks {
+    position: relative;
+    height: 18px;
+  }
+  .fee-ticks > span {
+    position: absolute;
+    left: calc(13px + var(--p) * (100% - 26px));
+    transform: translateX(-50%);
+  }
+
   /* Fee bars follow the slider, and fill from zero once in view. */
   .fee-bar {
     transition: width 160ms var(--ease-out-soft);
@@ -634,6 +645,248 @@
     animation-play-state: paused;
   }
 
+  /* Platform stack. One markup, two layouts:
+     - default (phones, tablets, short windows, reduced motion, no JS): a list,
+       each screen with its text
+     - wide windows: a tall section with a sticky viewport. Text blocks sit in
+       the left column, the screens share one cell and slide over each other
+       (components/home/PlatformScreens.tsx, which reads the same query).
+     The section is 1 viewport plus 3 rests of 0.3 and 2 slides of 0.75. */
+  .stack-list {
+    display: grid;
+    gap: 64px;
+  }
+  .stack-item {
+    display: grid;
+    gap: 24px;
+  }
+  .stack-screen {
+    position: relative;
+    aspect-ratio: 1.15;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--color-espresso);
+    box-shadow:
+      0 0 0 1px var(--color-espresso),
+      0 30px 60px -34px rgb(30 22 18 / 0.7);
+  }
+  .stack-screen > img {
+    position: absolute;
+    top: 0;
+    left: var(--crop-left);
+    width: var(--crop-width);
+    max-width: none;
+    height: auto;
+  }
+  .stack-copy > p {
+    color: var(--color-cocoa);
+  }
+  .stack-shade,
+  .stack-rail {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .stack-item {
+      grid-template-columns: 7fr 4fr;
+      align-items: center;
+      gap: 40px;
+    }
+    /* Everything but the app's own sidebar (14.5% of the image). */
+    .stack-screen {
+      aspect-ratio: 1.555;
+    }
+    .stack-screen > img {
+      left: -16.96%;
+      width: 116.96%;
+    }
+  }
+  @media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .stack {
+      height: 340vh;
+    }
+    .stack-viewport {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: clip;
+    }
+    .stack-list {
+      --screen-w: min(63vw, 1240px, (100vh - 190px) * 1.555);
+      height: 100%;
+      grid-template-columns: minmax(0, 1fr) var(--screen-w);
+      grid-template-rows: repeat(3, auto);
+      align-content: center;
+      gap: 0 clamp(32px, 4vw, 72px);
+      padding-top: 56px;
+    }
+    .stack-item {
+      display: contents;
+    }
+    .stack-copy {
+      grid-column: 1;
+      position: relative;
+      padding: 18px 0 18px 26px;
+    }
+    .stack-screen {
+      grid-area: 1 / 2 / -1 / 3;
+      align-self: center;
+      border-radius: 20px;
+      transform-origin: 50% 0;
+      will-change: transform;
+    }
+    .stack-item:not(:first-child) .stack-screen {
+      transform: translateY(110vh);
+    }
+    .stack-shade {
+      display: block;
+      position: absolute;
+      inset: 0;
+      background: #0d0907;
+      opacity: 0;
+    }
+    .stack-copy > * {
+      transition: color 260ms var(--ease-out-soft);
+    }
+    .stack-item[data-active="true"] .stack-copy > p {
+      color: var(--color-espresso);
+    }
+    .stack-item:not([data-active="true"]) .stack-copy > :is(h3, p) {
+      color: #75665a; /* 4.8:1 on cream */
+    }
+    .stack-rail {
+      display: block;
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: var(--color-sand);
+    }
+    .stack-rail > span {
+      display: block;
+      height: 100%;
+      background: var(--color-signal);
+      transform: scaleY(0);
+      transform-origin: 50% 0;
+    }
+  }
+
+  /* Use-case row: a native scroller (touch, trackpad, snap). The component
+     adds mouse drag, wheel, keys and glide; snapping is off while it moves
+     the row itself. --edge lines the first card up with the page column. */
+  .calls-row {
+    --edge: max(20px, 50% - 620px);
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-inline: var(--edge);
+    scroll-padding-inline: var(--edge);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    cursor: grab;
+  }
+  .calls-row::-webkit-scrollbar {
+    display: none;
+  }
+  .calls-row:focus-visible {
+    outline-offset: -4px;
+  }
+  .calls-row[data-moving] {
+    scroll-snap-type: none;
+  }
+  .calls-row[data-dragging] {
+    cursor: grabbing;
+  }
+  .call-card {
+    flex: 0 0 min(90%, 400px);
+    aspect-ratio: 4 / 5;
+    scroll-snap-align: start;
+    user-select: none;
+  }
+  @media (min-width: 768px) {
+    .calls-row {
+      gap: 20px;
+    }
+  }
+  /* The photo is wider than its card; the spare width is the parallax. */
+  .call-photo {
+    position: absolute;
+    inset: 0 -9%;
+    width: 118%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* The centred card is lit; its neighbours wait in the dark. */
+  .call-dim {
+    position: absolute;
+    inset: 0;
+    background: var(--color-espresso);
+    opacity: 0.5;
+    transition: opacity 320ms var(--ease-out-soft);
+  }
+  .call-card:is([data-live="true"], :hover) .call-dim {
+    opacity: 0;
+  }
+  .call-bar {
+    flex: 1 1 0;
+    max-width: 4px;
+    height: var(--h);
+    border-radius: 4px;
+    background: #a8998b;
+    transform: scaleY(0.3);
+    animation: call-bar var(--d) ease-in-out infinite alternate paused;
+    transition: background-color 200ms linear;
+  }
+  .call-card:is([data-live="true"], :hover) .call-bar {
+    background: var(--color-signal);
+    animation-play-state: running;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .call-bar {
+      transform: none;
+      animation: none;
+    }
+  }
+
+  /* On-prem rack: the render floats, the glow over its LEDs breathes. Resting
+     values are the reduced-motion state. */
+  .rack-float {
+    margin-inline: -17% -10%;
+    animation: rack-float 6s ease-in-out infinite;
+  }
+  @media (min-width: 1024px) {
+    /* Reaches into the page margin, but never far enough to lose the LEDs. */
+    .rack-float {
+      margin-left: calc(-17% - clamp(0px, 50vw - 644px, 110px));
+    }
+  }
+  .rack-fade {
+    /* The floor shadow is cut at the image edge. The fade starts on a line
+       along the right-hand side of the servers, so only the shadow fades. */
+    --fade: linear-gradient(96deg, #000 89.8%, rgb(0 0 0 / 0.45) 92.8%, rgb(0 0 0 / 0.12) 95.2%, transparent 97%);
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+  }
+  .rack-glows {
+    position: absolute;
+    inset: 0;
+    -webkit-mask: var(--rack) 0 0 / 100% 100%;
+    mask: var(--rack) 0 0 / 100% 100%;
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+  .rack-glows > span {
+    position: absolute;
+    width: 14%;
+    height: 12%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(255 90 31 / 0.95), rgb(255 90 31 / 0.35) 45%, transparent);
+    opacity: 0.8;
+    translate: -50% -50%;
+    rotate: 20deg;
+    animation: rack-glow 2.6s ease-in-out infinite;
+  }
+
   /* FAQ answer: collapses to zero height through grid rows. Closed answers are
      visibility: hidden so they leave the tab order and the accessibility tree;
      the visibility switch waits for the close animation to finish. */
@@ -678,6 +931,14 @@
   }
 }
 
+@keyframes call-bar {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
 @keyframes cartridge-bob {
   0%,
   100% {
@@ -685,6 +946,22 @@
   }
   50% {
     transform: translateY(-10px);
+  }
+}
+@keyframes rack-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes rack-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
   }
 }
 @keyframes heard-word {

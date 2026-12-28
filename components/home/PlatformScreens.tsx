@@ -1,152 +1,150 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { home } from "@/content/home";
-import { cn } from "@/lib/cn";
-import { ProductFrame, productScreenSizes } from "@/components/ui/ProductFrame";
 
-const { platform: content } = home;
-const { screens } = content;
-const ADVANCE_MS = 6000;
-const initialIndex = Math.max(
-  0,
-  screens.findIndex((s) => s.id === content.defaultScreen),
-);
+const { screens } = home.platform;
+
+/** Must match the pinned query of .stack in app/globals.css. */
+const PINNED =
+  "(min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)";
+
+/** Scroll distances in viewport heights: each screen rests, then the next one
+    slides over it. 3 rests + 2 slides + the viewport itself = 340vh in CSS. */
+const REST = 0.3;
+const SLIDE = 0.75;
+
+/** A covered screen shrinks to this and darkens by this much. */
+const COVERED_SCALE = 0.94;
+const COVERED_SHADE = 0.45;
+/** Each screen lands this much lower, so the one behind shows its top edge. */
+const LEDGE = 18;
+
+const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
 /**
- * Segmented switch over the four product screens. Crossfades 250ms and
- * auto-advances every 6s while in view, until the visitor picks a screen.
- * Pauses on hover or focus; never auto-advances under reduced motion.
+ * "Build it. Call it. Measure it.": three text blocks and three product
+ * screens. Wide windows pin them and stack the screens with the scroll; CSS
+ * lays everything else out as a plain list.
  */
 export function PlatformScreens() {
-  const uid = useId();
   const rootRef = useRef<HTMLDivElement>(null);
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const [active, setActive] = useState(initialIndex);
-  const [stopped, setStopped] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const [inView, setInView] = useState(false);
+  const [active, setActive] = useState(0);
+  const [near, setNear] = useState(false);
 
+  // Screens wait below the window until they slide in, too late for native lazy
+  // loading. Load all three one viewport before the section arrives.
   useEffect(() => {
-    const node = rootRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
-      threshold: 0.25,
-    });
-    observer.observe(node);
+    const root = rootRef.current;
+    if (!root) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        observer.disconnect();
+      },
+      { rootMargin: "100% 0px" },
+    );
+    observer.observe(root);
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    if (stopped || paused || !inView) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setTimeout(() => setActive((i) => (i + 1) % screens.length), ADVANCE_MS);
-    return () => window.clearTimeout(timer);
-  }, [active, stopped, paused, inView]);
+    const root = rootRef.current;
+    if (!root) return;
+    const pinned = window.matchMedia(PINNED);
+    const items = Array.from(root.querySelectorAll<HTMLElement>("[data-stack-item]"), (item) => ({
+      screen: item.querySelector<HTMLElement>(".stack-screen")!,
+      shade: item.querySelector<HTMLElement>(".stack-shade")!,
+      fill: item.querySelector<HTMLElement>(".stack-rail > span")!,
+    }));
+    let frame = 0;
 
-  const choose = (index: number, focus = false) => {
-    setActive(index);
-    setStopped(true);
-    if (focus) tabRefs.current[index]?.focus();
-  };
+    const render = () => {
+      frame = 0;
+      const vh = window.innerHeight;
+      const at = -root.getBoundingClientRect().top / vh;
+      // How far screen i has slid in: 0 below the fold, 1 in place.
+      const arrived = items.map((_, i) => (i === 0 ? 1 : clamp01((at - i * REST - (i - 1) * SLIDE) / SLIDE)));
 
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const last = screens.length - 1;
-    const next =
-      event.key === "ArrowRight"
-        ? active === last ? 0 : active + 1
-        : event.key === "ArrowLeft"
-          ? active === 0 ? last : active - 1
-          : event.key === "Home"
-            ? 0
-            : event.key === "End"
-              ? last
-              : null;
-    if (next === null) return;
-    event.preventDefault();
-    choose(next, true);
-  };
+      items.forEach(({ screen, shade, fill }, i) => {
+        const covered = arrived.slice(i + 1).reduce((sum, n) => sum + n, 0);
+        const y = i * LEDGE - ((items.length - 1) * LEDGE) / 2 + (1 - arrived[i]) * vh;
+        screen.style.transform = `translate3d(0, ${y}px, 0) scale(${COVERED_SCALE ** covered})`;
+        shade.style.opacity = String(Math.min(1, covered) * COVERED_SHADE);
+        const start = i * (REST + SLIDE) - (i > 0 ? SLIDE / 2 : 0);
+        const end = (i + 1) * (REST + SLIDE) - (i < items.length - 1 ? SLIDE / 2 : SLIDE);
+        fill.style.transform = `scaleY(${clamp01((at - start) / (end - start))})`;
+      });
+      setActive(arrived.filter((n) => n >= 0.5).length - 1);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(render);
+    };
+    const clear = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      items.forEach(({ screen, shade, fill }) => {
+        screen.style.transform = "";
+        shade.style.opacity = "";
+        fill.style.transform = "";
+      });
+    };
+    const start = () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (!pinned.matches) return clear();
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+      schedule();
+    };
 
-  const tabId = (id: string) => `${uid}-tab-${id}`;
-  const panelId = `${uid}-panel`;
+    start();
+    pinned.addEventListener("change", start);
+    return () => {
+      pinned.removeEventListener("change", start);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      clear();
+    };
+  }, []);
 
   return (
-    <div
-      ref={rootRef}
-      onPointerEnter={() => setPaused(true)}
-      onPointerLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
-      }}
-    >
-      <div className="wrap text-center">
-        <div
-          role="tablist"
-          aria-label={content.switchLabel}
-          onKeyDown={onKeyDown}
-          className="mt-8 inline-flex gap-1 rounded-key bg-espresso p-[5px] lg:mt-9"
-        >
-          {screens.map((screen, i) => {
-            const selected = i === active;
-            return (
-              <button
-                key={screen.id}
-                ref={(el) => {
-                  tabRefs.current[i] = el;
-                }}
-                type="button"
-                role="tab"
-                id={tabId(screen.id)}
-                aria-selected={selected}
-                aria-controls={panelId}
-                tabIndex={selected ? 0 : -1}
-                onClick={() => choose(i)}
-                className={cn(
-                  "cursor-pointer rounded-[10px] px-3.5 py-[11px] text-[14px] leading-[1.25] transition-colors duration-200 sm:px-5 sm:text-[15px]",
-                  selected
-                    ? "bg-signal font-semibold text-espresso"
-                    : "text-oat hover:bg-bark/60 hover:text-cream",
-                )}
-              >
-                {screen.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="mt-10 px-5 lg:mt-12">
-        <ProductFrame className="max-sm:mx-0 max-sm:w-[640px] max-sm:max-w-none">
-          <div
-            role="tabpanel"
-            id={panelId}
-            aria-labelledby={tabId(screens[active].id)}
-            className="absolute inset-0"
-          >
-            {screens.map((screen, i) => (
+    <div ref={rootRef} className="stack">
+      <div className="stack-viewport">
+        <div className="stack-list mx-auto w-[calc(100%-40px)] max-w-[1840px] lg:w-[calc(100%-7vw)]">
+          {screens.map((screen, i) => (
+            <div key={screen.id} data-stack-item data-active={i === active} className="stack-item">
               <div
-                key={screen.id}
-                aria-hidden={i !== active}
-                className={cn(
-                  "absolute inset-x-0 top-0 transition-opacity duration-250 ease-out",
-                  i === active ? "opacity-100" : "opacity-0",
-                )}
+                className="stack-screen"
+                style={{ "--crop-width": screen.crop.width, "--crop-left": screen.crop.left } as CSSProperties}
               >
+                {/* Decoded with the frame: async decoding slides in an empty screen first. */}
                 <Image
                   src={screen.src}
                   alt={screen.alt}
                   width={3200}
                   height={1760}
-                  loading="lazy"
-                  sizes={productScreenSizes}
-                  className="block h-auto w-full"
+                  loading={near ? "eager" : "lazy"}
+                  decoding="sync"
                 />
+                <span aria-hidden="true" className="stack-shade" />
               </div>
-            ))}
-          </div>
-        </ProductFrame>
+              <div className="stack-copy">
+                <span aria-hidden="true" className="stack-rail">
+                  <span />
+                </span>
+                <h3 className="font-display text-[40px] leading-none font-medium tracking-[-0.035em] lg:text-[clamp(40px,4.5vw,76px)]">
+                  {screen.title}
+                </h3>
+                <p className="mt-3 max-w-[400px] text-[17px] leading-[1.55] text-pretty lg:mt-4">
+                  {screen.body}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

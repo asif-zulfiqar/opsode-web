@@ -66,34 +66,28 @@ const providerBarStyle = {
 export type FeeCalculatorProps = {
   className?: string;
   style?: CSSProperties;
-  /** compact: the homepage card. large: two columns on wide screens. */
-  size?: "compact" | "large";
   /** Adds an off-by-default toggle that shows provider usage as its own bar. */
   providerCosts?: ProviderCosts;
 };
 
-/** Bone card: minutes slider and the monthly platform fee on three bars. */
-export function FeeCalculator({ className, style, size = "compact", providerCosts }: FeeCalculatorProps) {
+/** /pricing. Bone card: minutes slider and the monthly platform fee on three bars. */
+export function FeeCalculator({ className, style, providerCosts }: FeeCalculatorProps) {
   const id = useId();
   const [minutes, setMinutes] = useState(calculator.initial);
   const [withProviders, setWithProviders] = useState(false);
   const progress = (minutes - calculator.min) / (calculator.max - calculator.min);
-  const large = size === "large";
   const showProviders = Boolean(providerCosts && withProviders);
   const axisMax = calculator.max * Math.max(MAX_RATE, showProviders ? providerCosts!.perMinute : 0);
 
   const minutesControl = (
     <div>
-      <div className={cn("flex items-baseline justify-between gap-4", large && "lg:flex-col lg:gap-1")}>
+      <div className="flex items-baseline justify-between gap-4 lg:flex-col lg:gap-1">
         <label htmlFor={id} className="text-[15px] leading-[normal]">
           {calculator.sliderLabel}
         </label>
         <span
           aria-hidden="true"
-          className={cn(
-            "font-display leading-[1.2] font-medium tracking-[-0.035em] tabular-nums",
-            large ? "text-[40px] sm:text-[56px] lg:text-[72px]" : "text-[34px] sm:text-[40px]",
-          )}
+          className="font-display text-[40px] leading-[1.2] font-medium tracking-[-0.035em] tabular-nums sm:text-[56px] lg:text-[72px]"
         >
           {minutesFormat.format(minutes)}
         </span>
@@ -115,15 +109,14 @@ export function FeeCalculator({ className, style, size = "compact", providerCost
 
   const bars = (
     <div className="flex flex-col gap-3.5">
-      <ul aria-label={calculator.totalsLabel} className={cn("flex flex-col", large ? "gap-5" : "gap-3.5")}>
+      <ul aria-label={calculator.totalsLabel} className="flex flex-col gap-5">
         {calculator.rates.map((rate, i) => {
           const fee = minutes * rate.perMinute;
           return (
             <li key={rate.id}>
               <div
                 className={cn(
-                  "flex items-baseline justify-between gap-4 leading-[normal]",
-                  large ? "text-[16px]" : "text-[15px]",
+                  "flex items-baseline justify-between gap-4 text-[16px] leading-[normal]",
                   rate.highlight && "font-semibold",
                 )}
               >
@@ -132,7 +125,7 @@ export function FeeCalculator({ className, style, size = "compact", providerCost
               </div>
               <div
                 aria-hidden="true"
-                className={cn("mt-[7px] rounded-[4px] bg-sand/45", large ? "h-4" : "h-3")}
+                className="mt-[7px] h-4 rounded-[4px] bg-sand/45"
               >
                 <div
                   className={cn("fee-bar h-full rounded-[4px]", rate.highlight ? "bg-signal" : "bg-oat")}
@@ -161,20 +154,6 @@ export function FeeCalculator({ className, style, size = "compact", providerCost
       )}
     </div>
   );
-
-  if (!large) {
-    return (
-      <div
-        className={cn("flex flex-col gap-[18px] rounded-card bg-bone p-6 text-espresso sm:p-8", className)}
-        style={style}
-      >
-        <h3 className="font-mono text-label tracking-[0.08em] text-cocoa uppercase">{calculator.title}</h3>
-        {minutesControl}
-        {bars}
-        <p className="mt-auto text-[12.5px] leading-[1.5] text-cocoa">{calculator.footnote}</p>
-      </div>
-    );
-  }
 
   return (
     <div

@@ -1,5 +1,5 @@
-// /platform copy. Screen images and alt text are shared with the homepage
-// platform switch (content/home.ts). Numbers marked "TODO confirm" are
+// /platform copy. The build, calls and analytics screens are shared with
+// the homepage platform stack (content/home.ts). Numbers marked "TODO confirm" are
 // illustrative.
 
 import { home, type HeroStat, type PlatformScreen } from "./home";
@@ -12,7 +12,7 @@ export type PlatformFeature = {
   title: string;
   lead: string;
   points: string[];
-  screen: PlatformScreen;
+  screen: Pick<PlatformScreen, "src" | "alt">;
 };
 
 function screen(id: string): PlatformScreen {
@@ -82,7 +82,10 @@ export const platform = {
         "Keys encrypted at rest in the vault",
         "Routing rules and fallbacks per layer",
       ],
-      screen: screen("providers"),
+      screen: {
+        src: "/images/product/screen-providers.webp",
+        alt: "Opsode providers: bring-your-own-key provider cards, the key vault and routing rules.",
+      },
     },
   ] satisfies PlatformFeature[],
 

@@ -3,6 +3,7 @@ import { pricing } from "@/content/pricing";
 import { site } from "@/content/site";
 import { FaqSection } from "@/components/home/FaqSection";
 import { FinalCta } from "@/components/home/FinalCta";
+import { CompareSection } from "@/components/pricing/CompareSection";
 import { PlanFeatureTable } from "@/components/pricing/PlanFeatureTable";
 import { PlansSection } from "@/components/pricing/PlansSection";
 import { HeroRing } from "@/components/site/HeroRing";
@@ -27,6 +28,7 @@ export default function PricingPage() {
       />
       <PlansSection />
       <PlanFeatureTable />
+      <CompareSection />
       <FaqSection content={pricing.faq} />
       <FinalCta />
     </main>
