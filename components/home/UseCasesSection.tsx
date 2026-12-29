@@ -66,7 +66,7 @@ function CallCard({ item, index, live }: { item: UseCase; index: number; live: b
       <div className="absolute inset-0 flex flex-col justify-between p-3 md:p-4">
         <div className="flex items-center gap-3 p-1">
           <span className="grid size-11 flex-none place-items-center rounded-[12px] bg-cream shadow-[inset_0_-3px_0_rgb(30_22_18/0.14)]">
-            <Image src={item.icon} alt="" width={22} height={22} loading="lazy" draggable={false} className="size-[22px] object-contain" />
+            <Image src={item.icon} alt="" width={22} height={22} loading="lazy" draggable={false} className={cn("size-[22px] object-contain", item.iconIsWhite && "opacity-65 brightness-0")} />
           </span>
           <h3 className="font-display text-[28px] leading-none font-medium tracking-[-0.03em] text-cream md:text-[32px]">
             {item.name}

@@ -9,8 +9,8 @@
  * - `level` (0..1) controls how loud the "voice" is. Leave it undefined to let the
  *   component simulate speech bursts on its own; pass a value (e.g. from a Web Audio
  *   AnalyserNode during a live call) to drive it for real.
- * - Pauses when off-screen or when the tab is hidden. With prefers-reduced-motion it
- *   draws one still frame.
+ * - Stops its frame loop when off-screen or when the tab is hidden. With
+ *   prefers-reduced-motion it draws one still frame, also when the setting changes.
  * - Starts when the page has loaded and is idle, then fades in.
  *
  * Usage:
@@ -49,7 +49,8 @@ export default function SignalRings({
   useEffect(() => {
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext("2d", { alpha: true })!;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduce = motion.matches;
 
     const POINTS = 300;
     const cos = new Float32Array(POINTS);
@@ -66,7 +67,7 @@ export default function SignalRings({
     const ringColor = tone === "dark" ? [255, 90, 31] : [201, 54, 5];
     const hot = tone === "dark" ? [255, 196, 168] : [255, 90, 31];
 
-    let w = 0, h = 0, dpr = 1, raf = 0, inView = true, tabVisible = true, running = true;
+    let w = 0, h = 0, dpr = 1, raf = 0, inView = false, tabVisible = !document.hidden, running = true, started = false;
     let smooth = 0.2;          // smoothed voice level
     let sim = 0.2, simTarget = 0.2, simUntil = 0;
 
@@ -158,16 +159,30 @@ export default function SignalRings({
     };
 
     const loop = (t: number) => {
-      if (!running) return;
-      if (inView && tabVisible) draw(t);
+      draw(t);
       raf = requestAnimationFrame(loop);
+    };
+    /** Run the loop only while someone can see it move. */
+    const sync = () => {
+      const run = started && running && inView && tabVisible && !reduce;
+      if (run && !raf) raf = requestAnimationFrame(loop);
+      else if (!run && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
     };
 
     const ro = new ResizeObserver(() => { resize(); draw(reduce ? 0 : performance.now()); });
-    const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { rootMargin: "100px" });
+    const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { rootMargin: "100px" });
     io.observe(canvas);
-    const onVis = () => { tabVisible = document.visibilityState === "visible"; };
+    const onVis = () => { tabVisible = document.visibilityState === "visible"; sync(); };
     document.addEventListener("visibilitychange", onVis);
+    const onMotion = () => {
+      reduce = motion.matches;
+      if (started) draw(reduce ? 0 : performance.now());
+      sync();
+    };
+    motion.addEventListener("change", onMotion);
 
     // The first ring frame is heavy for a small GPU. Start once the page itself
     // has painted, so the two do not compete, and fade the ring in.
@@ -176,8 +191,9 @@ export default function SignalRings({
       resize();
       ro.observe(canvas);
       canvas.style.opacity = "1";
+      started = true;
       if (reduce) draw(0);
-      else raf = requestAnimationFrame(loop);
+      sync();
     };
     let idle = 0, delay = 0;
     const whenIdle = () => {
@@ -195,6 +211,7 @@ export default function SignalRings({
       cancelAnimationFrame(raf);
       ro.disconnect(); io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
+      motion.removeEventListener("change", onMotion);
     };
   }, [tone, rings, inner]);
 

@@ -136,6 +136,8 @@ export type UseCase = {
   name: string;
   /** Original icon file in public/images/brand. */
   icon: string;
+  /** The file is drawn in white: darken it for the cream tile. */
+  iconIsWhite?: boolean;
   src: string;
   width: number;
   height: number;
@@ -373,7 +375,7 @@ export const home = {
     callerLabel: "Caller:",
     agentLabel: "Agent:",
     // The original icon set has no logistics or insurance icon: logistics uses
-    // the building, insurance shares the financial-services icon.
+    // the building, insurance the badge. No icon appears twice.
     items: [
       {
         id: "healthcare",
@@ -438,7 +440,8 @@ export const home = {
       {
         id: "insurance",
         name: "Insurance",
-        icon: "/images/brand/icon-financial-service.svg",
+        icon: "/images/brand/icon-badge.svg",
+        iconIsWhite: true,
         src: "/images/usecases/usecase-insurance.webp",
         width: 1600,
         height: 900,
@@ -581,56 +584,55 @@ export const home = {
   },
 
   faq: {
-    title: "Questions engineers ask first.",
-    docsCta: { label: "Read the docs", href: "#" }, // TODO confirm URL: docs site
-    // The first answer is the mockup copy. Answers 2–6 are drafted from facts
-    // used elsewhere on this page (providers, pricing, compare table).
-    // TODO confirm answers 2–6 with product.
+    title: "Before you plug in.",
+    cta: { label: "All questions", href: "/faq/" },
     items: [
       {
-        id: "byok",
-        question: "What does bring your own keys mean?",
+        id: "first-call",
+        question: "How fast can I get my first call running?",
+        // TODO confirm: "under ten minutes" once keys are connected
         answer:
-          "You connect your own accounts for speech-to-text, the language model, text-to-speech, storage and SIP. Calls run on those accounts and each provider bills you directly. Opsode charges only the platform fee.",
+          "Under ten minutes once your keys are connected. Write the prompt, pick a provider for each layer and run a test call from the builder. Opsode is in private beta, so request access first.",
       },
       {
         id: "providers",
-        question: "Which providers can I connect?",
+        question: "Which providers can I plug in today?",
+        // TODO confirm: the full list of supported providers
         answer:
-          "Speech-to-text from Deepgram or AssemblyAI, language models from OpenAI or Anthropic, voices from ElevenLabs or Cartesia, storage in AWS S3, and any SIP trunk, including Twilio and Telnyx. Each layer can also have a fallback.",
+          "Deepgram and AssemblyAI for hearing, OpenAI and Anthropic for thinking, ElevenLabs and Cartesia for speaking, AWS S3 for storage. For phone lines, any SIP trunk works, including Twilio and Telnyx.",
       },
       {
-        id: "markup",
-        question: "Do you mark up provider usage?",
+        id: "cost",
+        question: "What exactly do I pay Opsode, and what do I pay providers?",
         answer:
-          "No. Speech, model and phone minutes are billed by each provider at your own rates. Opsode charges a flat platform fee of $0.04 a minute, or $0.02 on Enterprise.",
-      },
-      {
-        id: "on-prem",
-        question: "Can I run Opsode on-premises?",
-        answer:
-          "Yes, on the Enterprise plan. Run the whole stack on your own servers or on dedicated infrastructure, with SOC 2, HIPAA and GDPR controls.",
+          "Opsode charges $0.04 a minute, or $0.02 on Enterprise. Speech, model, voice, storage and phone usage is billed by each provider, on your account and at your rates. We add no markup.",
       },
       {
         id: "switch",
-        question: "How do I switch providers later?",
+        question: "Can I switch providers without rebuilding the agent?",
         answer:
-          "Change the provider for a layer in the dashboard or through the API. The agent keeps running, and a fallback can take over mid-call if a provider slows down or fails.",
+          "Yes. Change the provider on any layer in the dashboard or through the API, and the agent keeps running. Set a fallback and the call moves to it if the first provider slows down or fails.",
       },
       {
         id: "data",
-        question: "Where is call data stored?",
+        question: "Where do recordings and transcripts live?",
+        // TODO confirm: what call metadata Opsode keeps, and for how long
         answer:
-          "Recordings and transcripts go to your own storage bucket, such as AWS S3. Provider keys are encrypted at rest, and Enterprise keeps them in its own cloud KMS.",
+          "In your own storage bucket, such as AWS S3. You decide how long they are kept and who can read them. Opsode keeps call metadata, such as duration, cost and latency, for your logs and analytics.",
+      },
+      {
+        id: "on-prem",
+        question: "Can it run fully on-premises?",
+        // TODO confirm: self-hosted speech and model endpoints for calls that never leave the site
+        answer:
+          "Yes, on Enterprise. The whole stack runs on your own servers, with SOC 2, HIPAA and GDPR controls. To keep every layer on site, connect speech and model endpoints you host yourself.",
       },
     ] satisfies FaqItem[],
   },
 
   finalCta: {
-    // Two lines on desktop.
-    title: ["Hear it before", "you believe it."],
-    lead: "Talk to a live agent in your browser. No signup, about a minute.",
+    // Two lines, set inside the ring.
+    title: ["Hear it", "for yourself."],
     primaryCta: { label: "Talk to a live agent", href: "/demo/" },
-    secondaryCta: { label: "Request early access", href: "/early-access/" },
   },
 };

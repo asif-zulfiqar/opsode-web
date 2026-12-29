@@ -1,13 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { home, type NumberStat } from "@/content/home";
 import { cn } from "@/lib/cn";
+import { useCountUp } from "@/lib/useCountUp";
 import { useRevealOnce } from "@/lib/useRevealOnce";
 
 const { numbers } = home;
-
-const DURATION = 1400;
 
 function Counter({ stat, t }: { stat: NumberStat; t: number }) {
   const final = stat.value.toFixed(stat.decimals ?? 0);
@@ -35,21 +33,7 @@ function Counter({ stat, t }: { stat: NumberStat; t: number }) {
 /** Full-bleed signal band: four figures that count up once, when in view. */
 export function NumbersBand() {
   const { ref, phase } = useRevealOnce<HTMLDListElement>(0.4);
-  const [t, setT] = useState(0);
-
-  useEffect(() => {
-    if (phase !== "played") return;
-    let frame = 0;
-    let start = 0;
-    const tick = (now: number) => {
-      start ||= now;
-      const p = Math.min(1, (now - start) / DURATION);
-      setT(1 - (1 - p) ** 4);
-      if (p < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [phase]);
+  const t = useCountUp(phase === "played");
 
   return (
     <section aria-labelledby="numbers-title" className="bg-signal text-espresso">

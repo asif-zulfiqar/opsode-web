@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { home, type StoryLayer } from "@/content/home";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/cn";
+import { useCountUp } from "@/lib/useCountUp";
 import { Button } from "@/components/ui/Button";
 import { DotNumber } from "@/components/ui/DotNumber";
 
@@ -120,10 +122,36 @@ function LayerPanel({ layer, loading }: { layer: StoryLayer; loading: "eager" | 
           width={1400}
           height={1400}
           loading={loading}
-          className="story-art-fade -my-[14%] block h-auto w-full md:my-0"
+          className="story-art-fade cart-float -my-[14%] block h-auto w-full md:my-0"
         />
       </div>
     </div>
+  );
+}
+
+/** The outro total: counts up the first time its panel arrives. */
+function StoryTotal({ arrived, armed }: { arrived: boolean; armed: boolean }) {
+  const { value, unit } = story.outro.total;
+  const reduced = useReducedMotion();
+  const [run, setRun] = useState(false);
+  if (arrived && !run) setRun(true);
+  const t = useCountUp(run && !reduced, 1100);
+  const shown = !armed || reduced ? value : String(Math.round(Number(value) * t));
+
+  return (
+    <p className="text-[min(38vw,168px)] text-signal md:text-[min(38vw,66vh)]">
+      <span className="sr-only">
+        {value} {unit}
+      </span>
+      <span aria-hidden="true" className="flex items-baseline gap-[0.02em]">
+        {/* The final value holds the width, so the unit stays put while counting. */}
+        <span className="relative">
+          <DotNumber value={value} className="invisible tracking-[-0.06em] md:leading-[0.8]" />
+          <DotNumber value={shown} className="absolute right-0 bottom-0 tracking-[-0.06em] md:leading-[0.8]" />
+        </span>
+        <DotNumber value={unit} className="text-[0.4em] tracking-[-0.06em]" />
+      </span>
+    </p>
   );
 }
 
@@ -366,10 +394,7 @@ export function HorizontalStory() {
               data-story-copy
               className="mx-auto flex h-full w-full max-w-[1600px] flex-col justify-center px-6 py-14 md:px-[5vw] md:pt-0 md:pb-[96px]"
             >
-              <p className="flex items-baseline gap-[0.02em] text-[min(38vw,168px)] text-signal md:text-[min(38vw,66vh)]">
-                <DotNumber value={story.outro.total.value} className="tracking-[-0.06em] md:leading-[0.8]" />{" "}
-                <DotNumber value={story.outro.total.unit} className="text-[0.4em] tracking-[-0.06em]" />
-              </p>
+              <StoryTotal arrived={active === LAST} armed={near} />
               <div className="mt-8 flex flex-col items-start gap-7 md:mt-[6vh] md:flex-row md:items-center md:justify-between">
                 <p className="font-display text-[28px] leading-[1.1] font-medium tracking-[-0.03em] md:text-[min(3.4vw,52px)]">
                   {story.outro.line}

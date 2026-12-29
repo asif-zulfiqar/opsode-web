@@ -31,8 +31,20 @@ function ToggleKey({ open }: { open: boolean }) {
 /**
  * One-open-at-a-time accordion. The first item starts open unless
  * initialOpen names another item, or is null for all closed.
+ *
+ * layout "list" opens the answer under its question. "board" sets large
+ * questions on the left and opens the answer beside them on wide screens.
  */
-export function FaqAccordion({ items, initialOpen }: { items: FaqItem[]; initialOpen?: string | null }) {
+export function FaqAccordion({
+  items,
+  initialOpen,
+  layout = "list",
+}: {
+  items: FaqItem[];
+  initialOpen?: string | null;
+  layout?: "list" | "board";
+}) {
+  const board = layout === "board";
   const [openId, setOpenId] = useState<string | null>(initialOpen === undefined ? (items[0]?.id ?? null) : initialOpen);
   const baseId = useId();
 
@@ -44,8 +56,14 @@ export function FaqAccordion({ items, initialOpen }: { items: FaqItem[]; initial
         const panelId = `${baseId}-${item.id}-panel`;
 
         return (
-          <div key={item.id} className="border-t border-line">
-            <h3>
+          <div
+            key={item.id}
+            className={cn(
+              "border-t border-line",
+              board && "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)_34px] lg:gap-x-14",
+            )}
+          >
+            <h3 className={cn(board && "lg:col-span-full lg:row-start-1 lg:grid lg:grid-cols-subgrid")}>
               <button
                 type="button"
                 id={buttonId}
@@ -55,15 +73,30 @@ export function FaqAccordion({ items, initialOpen }: { items: FaqItem[]; initial
                 className={cn(
                   "group flex w-full cursor-pointer items-center gap-5 rounded-md pt-[22px] text-left text-[18px] leading-[1.35] font-medium transition-[padding] duration-300 ease-out-soft sm:pt-[26px] sm:text-[21px]",
                   open ? "pb-3 sm:pb-[14px]" : "pb-[22px] sm:pb-[26px]",
+                  board &&
+                    "lg:col-span-full lg:grid lg:grid-cols-subgrid lg:items-start lg:gap-x-14 lg:py-8 lg:text-balance lg:font-display lg:text-[32px] lg:leading-[1.12] lg:tracking-[-0.03em]",
                 )}
               >
                 <span className="min-w-0 flex-1">{item.question}</span>
-                <ToggleKey open={open} />
+                <span className={cn(board && "lg:col-start-3")}>
+                  <ToggleKey open={open} />
+                </span>
               </button>
             </h3>
-            <div id={panelId} role="region" aria-labelledby={buttonId} data-open={open} className="faq-panel">
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              data-open={open}
+              className={cn("faq-panel", board && "lg:relative lg:col-start-2 lg:row-start-1 lg:self-start")}
+            >
               <div className="min-h-0 overflow-hidden">
-                <p className="max-w-[640px] pb-[22px] text-[16px] leading-[1.65] text-cocoa sm:pb-[26px] sm:text-[16.5px]">
+                <p
+                  className={cn(
+                    "max-w-[640px] pb-[22px] text-[16px] leading-[1.65] text-cocoa sm:pb-[26px] sm:text-[16.5px]",
+                    board && "lg:py-8 lg:text-[18px] lg:leading-[1.6]",
+                  )}
+                >
                   {item.answer}
                 </p>
               </div>

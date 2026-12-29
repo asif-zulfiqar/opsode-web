@@ -8,7 +8,7 @@ const { onPrem: content } = home;
 /** On-premises: the server render large on the left, three facts on the right. */
 export function OnPremSection() {
   return (
-    <section id="on-prem" aria-labelledby="on-prem-title" className="overflow-x-clip pt-10 pb-[88px] lg:py-[96px]">
+    <section id="on-prem" aria-labelledby="on-prem-title" className="overflow-x-clip bg-cream pt-10 pb-[88px] lg:py-[96px]">
       <div className="wrap grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div className="rack-float relative">
           <Image

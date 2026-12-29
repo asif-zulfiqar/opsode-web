@@ -1,10 +1,9 @@
-import { home, type FaqItem } from "@/content/home";
+import type { FaqItem } from "@/content/home";
 import { Button } from "@/components/ui/Button";
 import { SectionIndex } from "@/components/ui/SectionIndex";
 import { FaqAccordion } from "./FaqAccordion";
 
 export type FaqSectionContent = {
-  /** Inner pages only. The homepage has no section index. */
   index?: string;
   label?: string;
   title: string;
@@ -12,10 +11,8 @@ export type FaqSectionContent = {
   items: FaqItem[];
 };
 
-const homeFaq: FaqSectionContent = { ...home.faq, cta: home.faq.docsCta };
-
-/** FAQ: sticky heading and a dark button left, accordion right. Defaults to the homepage FAQ. */
-export function FaqSection({ content = homeFaq }: { content?: FaqSectionContent }) {
+/** FAQ: sticky heading and a dark button left, accordion right. Inner pages; the homepage uses HomeFaq. */
+export function FaqSection({ content }: { content: FaqSectionContent }) {
   return (
     <section id="faq" aria-labelledby="faq-title" className="border-t border-line bg-bone py-[88px] lg:py-[130px]">
       <div className="wrap grid gap-10 lg:grid-cols-[340px_1fr] lg:gap-16 xl:grid-cols-[420px_1fr] xl:gap-20">

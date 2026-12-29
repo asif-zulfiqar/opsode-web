@@ -167,6 +167,12 @@
   mask-image: radial-gradient(circle, #000 50%, transparent 70%);
 }
 
+/* Live ring on an open background: let the outer rings run out softly */
+@utility ring-fade {
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent);
+}
+
 /* Below the fold: skip layout and paint until the block nears the screen. The
    height is a stand-in until then; the browser remembers the real one. */
 @utility defer-render {
@@ -616,6 +622,10 @@
     clip-path: inset(12.5% 45.2% 55.3% 39.7%);
     animation: cartridge-bob 3s ease-in-out infinite;
   }
+  /* The layer cartridges hover while their panel is on screen. */
+  .cart-float {
+    animation: cart-float 5s ease-in-out infinite;
+  }
   .heard-wave {
     opacity: 0;
   }
@@ -636,12 +646,13 @@
     .heard-word,
     .heard-wave,
     .heard-wave > span,
-    .base-llm {
+    .base-llm,
+    .cart-float {
       animation: none;
     }
   }
   /* Only the panel on screen spends frames on its loops. */
-  .story-panel:not([data-active="true"]) :is(.heard-word, .heard-wave, .heard-wave > span, .base-llm) {
+  .story-panel:not([data-active="true"]) :is(.heard-word, .heard-wave, .heard-wave > span, .base-llm, .cart-float) {
     animation-play-state: paused;
   }
 
@@ -946,6 +957,11 @@
   }
   50% {
     transform: translateY(-10px);
+  }
+}
+@keyframes cart-float {
+  50% {
+    transform: translateY(-14px) rotate(-1.2deg);
   }
 }
 @keyframes rack-float {

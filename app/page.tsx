@@ -1,6 +1,6 @@
-import { FaqSection } from "@/components/home/FaqSection";
 import { FinalCta } from "@/components/home/FinalCta";
 import { Hero } from "@/components/home/Hero";
+import { HomeFaq } from "@/components/home/HomeFaq";
 import { HorizontalStory } from "@/components/home/HorizontalStory";
 import { NumbersBand } from "@/components/home/NumbersBand";
 import { OnPremSection } from "@/components/home/OnPremSection";
@@ -29,7 +29,7 @@ export default function HomePage() {
         <OnPremSection />
       </div>
       <div className="defer-render">
-        <FaqSection />
+        <HomeFaq />
       </div>
       <div className="defer-render">
         <FinalCta />
