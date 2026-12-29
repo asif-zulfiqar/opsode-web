@@ -20,7 +20,7 @@ type Geometry = {
   jack: (b: Box) => Point;
   /** Cable path from the socket to a jack. */
   path: (a: Point, b: Point) => string;
-  /** Where the PRIMARY / FALLBACK tag sits above a module box. */
+  /** Where the Primary / Fallback tag sits above a module box. */
   tag: (b: Box) => Point & { anchor?: "end" };
   /** Text positions inside a module box. */
   name: (b: Box) => Point & { anchor?: "end" };
@@ -123,7 +123,7 @@ function Diagram({ g, className }: { g: Geometry; className: string }) {
         fill={C.layerFill}
         stroke="var(--color-bark)"
       />
-      <text x={g.layer.x + 22} y={g.layer.y + 27} fill="var(--color-tan)" fontSize={11} letterSpacing={1} className="font-mono">
+      <text x={g.layer.x + 22} y={g.layer.y + 27} fill="var(--color-tan)" fontSize={13} className="font-sans">
         {content.layer.tag}
       </text>
       <text x={g.layer.x + 22} y={g.layer.y + 48} fill="var(--color-cream)" fontSize={17} fontWeight={500} className="font-sans">
@@ -140,7 +140,7 @@ function Diagram({ g, className }: { g: Geometry; className: string }) {
         const tag = g.tag(m.box);
         return (
           <g key={m.name}>
-            <text x={tag.x} y={tag.y} textAnchor={tag.anchor} fill={C.dimText} fontSize={10.5} letterSpacing={1} className="font-mono">
+            <text x={tag.x} y={tag.y} textAnchor={tag.anchor} fill={C.dimText} fontSize={13} className="font-sans">
               {m.tag}
             </text>
             <rect
@@ -169,8 +169,8 @@ function Diagram({ g, className }: { g: Geometry; className: string }) {
               y={detail.y}
               textAnchor={detail.anchor}
               fill={m.fallback ? C.dimText : "var(--color-tan)"}
-              fontSize={11.5}
-              className="font-mono"
+              fontSize={13}
+              className="font-sans"
             >
               {m.detail}
             </text>
@@ -194,9 +194,6 @@ export function FallbackCable() {
         <Diagram g={wide} className="hidden h-auto w-full sm:block" />
         <Diagram g={narrow} className="mx-auto block h-auto w-full max-w-[400px] sm:hidden" />
       </div>
-      <figcaption className="mt-6 text-center font-mono text-[11px] leading-[1.4] tracking-[0.08em] text-dust sm:text-[11.5px]">
-        {content.caption}
-      </figcaption>
     </figure>
   );
 }

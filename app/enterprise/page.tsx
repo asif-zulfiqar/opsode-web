@@ -5,8 +5,8 @@ import { ContactSection } from "@/components/enterprise/ContactSection";
 import { DeploymentSection } from "@/components/enterprise/DeploymentSection";
 import { SupportSection } from "@/components/enterprise/SupportSection";
 import { TermsSection } from "@/components/enterprise/TermsSection";
+import { Rack } from "@/components/home/Rack";
 import { ReliabilitySection } from "@/components/home/ReliabilitySection";
-import { HeroRing } from "@/components/site/HeroRing";
 import { PageHero } from "@/components/site/PageHero";
 
 export const metadata: Metadata = { title: site.pages.enterprise, description: enterprise.description };
@@ -17,15 +17,12 @@ export default function EnterprisePage() {
   return (
     <main>
       <PageHero
+        {...hero}
         tone="dark"
-        badge={hero.badge}
-        title={hero.title}
-        subline={hero.subline}
-        primaryCta={hero.primaryCta}
-        secondaryCta={hero.secondaryCta}
-        stats={hero.stats}
-        visual={<HeroRing tone="dark" />}
-        columnsClassName="xl:grid-cols-[1fr_560px]"
+        columnsClassName="xl:grid-cols-[500px_1fr]"
+        visual={
+          <Rack loading="eager" className="rack-hero -mr-[10%] -ml-[16%] -my-[8%] xl:-my-[14%] xl:mr-[calc(600px-50vw)] xl:-ml-[13%]" />
+        }
       />
       <DeploymentSection />
       <ReliabilitySection content={enterprise.reliability} />

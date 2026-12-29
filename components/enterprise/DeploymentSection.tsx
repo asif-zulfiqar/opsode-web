@@ -1,7 +1,10 @@
+"use client";
+
+import { useId, useState } from "react";
 import { enterprise, type DeploymentNode, type DeploymentOption } from "@/content/enterprise";
+import { cn } from "@/lib/cn";
 import { Led } from "@/components/ui/Led";
 import { Panel } from "@/components/ui/Panel";
-import { SectionIndex } from "@/components/ui/SectionIndex";
 
 const { deployment: content } = enterprise;
 
@@ -24,34 +27,26 @@ function BoundaryDiagram({ option }: { option: DeploymentOption }) {
   const label = content.diagramLabel(option.title, option.boundary, names(option.inside), names(outside));
 
   return (
-    <svg role="img" aria-label={label} viewBox="0 0 300 312" className="block h-auto w-full">
+    <svg role="img" aria-label={label} viewBox="0 6 300 306" className="mx-auto block h-auto w-full max-w-[450px]">
       {/* Boundary: the infrastructure Opsode runs on */}
       <rect
         x="12"
         y={BOUNDARY_TOP}
         width="276"
-        height={boundaryBottom - BOUNDARY_TOP}
         rx="16"
-        fill="rgb(255 90 31 / 0.06)"
+        fill="rgb(255 90 31 / 0.1)"
         stroke="var(--color-signal)"
-        strokeOpacity="0.75"
         strokeWidth="1.5"
         strokeDasharray="6 5"
+        className="boundary"
+        style={{ height: boundaryBottom - BOUNDARY_TOP }}
       />
-      <text x="30" y={BOUNDARY_TOP + 24} className="fill-signal font-mono text-[11px] tracking-[0.06em] uppercase">
+      <text x="30" y={BOUNDARY_TOP + 25} className="fill-[#ff8a5c] font-sans text-[13px] font-medium">
         {option.boundary}
       </text>
 
       {/* Cable from Opsode down through the other nodes */}
-      <line
-        x1={CABLE_X}
-        y1={NODE_Y[0] + NODE_H}
-        x2={CABLE_X}
-        y2={NODE_Y[2]}
-        stroke="var(--color-signal)"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
+      <line x1={CABLE_X} y1={NODE_Y[0] + NODE_H} x2={CABLE_X} y2={NODE_Y[2]} stroke="var(--color-signal)" strokeWidth="3" strokeLinecap="round" />
 
       {ORDER.map((id, i) => {
         const node = content.nodes[id];
@@ -65,17 +60,18 @@ function BoundaryDiagram({ option }: { option: DeploymentOption }) {
               width={NODE_W}
               height={NODE_H}
               rx="12"
-              fill={isInside ? "var(--color-roast)" : "transparent"}
+              fill={isInside ? "var(--color-bark)" : "var(--color-espresso)"}
               stroke={isInside ? "var(--color-umber)" : "var(--color-bark)"}
               strokeWidth="1.5"
+              className="boundary-node"
             />
             {/* Socket where the cable plugs in */}
             <circle cx={CABLE_X} cy={y + NODE_H / 2} r="7" fill="var(--color-espresso)" stroke="var(--color-umber)" strokeWidth="1.5" />
             <circle cx={CABLE_X} cy={y + NODE_H / 2} r="3.5" fill="var(--color-signal)" />
-            <text x={CABLE_X + 22} y={y + 23} className={`font-sans text-[14px] font-semibold ${isInside ? "fill-cream" : "fill-oat"}`}>
+            <text x={CABLE_X + 22} y={y + 23} className="fill-cream font-sans text-[14.5px] font-semibold">
               {node.name}
             </text>
-            <text x={CABLE_X + 22} y={y + 39} className="fill-tan font-mono text-[10.5px] tracking-[0.02em]">
+            <text x={CABLE_X + 22} y={y + 39} className="fill-oat font-sans text-[11.5px]">
               {node.detail}
             </text>
           </g>
@@ -85,63 +81,60 @@ function BoundaryDiagram({ option }: { option: DeploymentOption }) {
   );
 }
 
-function Check() {
-  return (
-    <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14" className="mt-[0.4em] flex-none text-signal">
-      <path d="M2.5 7.4l3 3 6-6.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-/** 01 · Deployment: three tall panels, each with a boundary diagram. */
+/** Three places to run it. Choosing one opens its details and moves the boundary in the diagram. */
 export function DeploymentSection() {
+  const [selected, setSelected] = useState(content.options[0].id);
+  const id = useId();
+  const current = content.options.find((option) => option.id === selected) ?? content.options[0];
+
   return (
-    <section id="deployment" aria-labelledby="deployment-title" className="py-[88px] lg:py-[130px]">
+    <section id="deployment" aria-labelledby="deployment-title" className="bg-cream py-[88px] lg:py-[130px]">
       <div className="wrap">
-        <div className="grid items-end gap-5 lg:grid-cols-2 lg:gap-[60px]">
-          <div className="leading-5">
-            <SectionIndex index={content.index} label={content.label} className="leading-4" />
-            <h2 id="deployment-title" className="mt-5 font-display text-display-s font-medium lg:text-display-l">
-              {content.title}
-            </h2>
-          </div>
-          <p className="max-w-[540px] text-[17px] leading-[1.6] text-pretty text-cocoa lg:text-lead">{content.lead}</p>
+        <h2 id="deployment-title" className="font-display text-display-m font-medium sm:text-display-l lg:text-[84px] lg:leading-[0.96]">
+          {content.title}
+        </h2>
+        <p className="mt-5 max-w-[620px] text-[17px] leading-[1.6] text-pretty text-cocoa lg:mt-7 lg:text-lead">{content.lead}</p>
+
+        <div className="mt-10 grid items-start gap-8 lg:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+          <ul className="order-last border-b border-line lg:order-none">
+            {content.options.map((option) => {
+              const open = option.id === current.id;
+              return (
+                <li key={option.id} className="border-t border-line">
+                  <h3>
+                    <button
+                      type="button"
+                      id={`${id}-${option.id}`}
+                      aria-expanded={open}
+                      aria-controls={`${id}-${option.id}-panel`}
+                      onClick={() => setSelected(option.id)}
+                      className={cn(
+                        "flex w-full cursor-pointer items-center justify-between gap-5 rounded-md py-6 text-left font-display text-[32px] leading-none font-medium tracking-[-0.03em] transition-colors duration-200 lg:text-[42px]",
+                        open ? "text-espresso" : "text-cocoa hover:text-espresso",
+                      )}
+                    >
+                      {option.title}
+                      <Led tone={open ? "signal" : "off"} size={12} className="mr-1" />
+                    </button>
+                  </h3>
+                  <div id={`${id}-${option.id}-panel`} role="region" aria-labelledby={`${id}-${option.id}`} data-open={open} className="faq-panel">
+                    <div className="min-h-0 overflow-hidden">
+                      <p className="max-w-[460px] text-[17px] leading-[1.6] text-cocoa">{option.body}</p>
+                      <ul className="mt-4 list-disc space-y-1.5 pb-7 pl-5 text-[17px] leading-[1.5] font-medium marker:text-signal">
+                        {option.points.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <Panel screws className="px-3 py-8 sm:px-10 sm:py-10 lg:sticky lg:top-[110px]">
+            <BoundaryDiagram option={current} />
+          </Panel>
         </div>
-
-        <ul className="mt-10 grid gap-[14px] lg:mt-16 lg:grid-cols-3">
-          {content.options.map((option) => (
-            <Panel
-              key={option.id}
-              as="li"
-              screws
-              screwInset={14}
-              screwSize={8}
-              className="flex flex-col px-6 pt-9 pb-7 sm:px-7"
-            >
-              <p className="flex items-center gap-2 font-mono text-[11px] leading-4 tracking-[0.06em] text-tan uppercase">
-                <Led size={7} />
-                {option.tag}
-              </p>
-              <h3 className="mt-4 font-display text-[30px] leading-none font-medium tracking-[-0.03em] sm:text-[34px]">
-                {option.title}
-              </h3>
-              <p className="mt-3 text-[16px] leading-[1.55] text-tan">{option.body}</p>
-
-              <div className="mt-6 rounded-[18px] bg-[#17110E] p-3 shadow-[inset_0_0_0_1px_#2C221C] sm:p-4">
-                <BoundaryDiagram option={option} />
-              </div>
-
-              <ul className="mt-auto border-b border-bark pt-6 text-[15.5px] leading-[1.5] text-[#E6DCCB]">
-                {option.points.map((point) => (
-                  <li key={point} className="flex gap-2.5 border-t border-bark py-3">
-                    <Check />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </Panel>
-          ))}
-        </ul>
       </div>
     </section>
   );

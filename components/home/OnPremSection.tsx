@@ -1,7 +1,6 @@
-import Image from "next/image";
-import type { CSSProperties } from "react";
 import { home } from "@/content/home";
 import { Button } from "@/components/ui/Button";
+import { Rack } from "./Rack";
 
 const { onPrem: content } = home;
 
@@ -10,22 +9,7 @@ export function OnPremSection() {
   return (
     <section id="on-prem" aria-labelledby="on-prem-title" className="overflow-x-clip bg-cream pt-10 pb-[88px] lg:py-[96px]">
       <div className="wrap grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-        <div className="rack-float relative">
-          <Image
-            src={content.image.src}
-            alt={content.image.alt}
-            width={2400}
-            height={1600}
-            loading="lazy"
-            className="rack-fade block h-auto w-full"
-          />
-          {/* One glow per node, over its row of LEDs, kept on the hardware by the render's own outline. */}
-          <div aria-hidden="true" className="rack-glows" style={{ "--rack": `url(${content.image.src})` } as CSSProperties}>
-            <span style={{ left: "20.4%", top: "35.6%" }} />
-            <span style={{ left: "21.2%", top: "51.2%", animationDelay: "-0.9s" }} />
-            <span style={{ left: "21.9%", top: "65.9%", animationDelay: "-1.7s" }} />
-          </div>
-        </div>
+        <Rack loading="lazy" className="rack-float" imageClassName="rack-fade" />
 
         <div>
           <h2

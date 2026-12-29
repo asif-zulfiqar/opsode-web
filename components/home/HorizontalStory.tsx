@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn";
 import { useCountUp } from "@/lib/useCountUp";
 import { Button } from "@/components/ui/Button";
 import { DotNumber } from "@/components/ui/DotNumber";
+import { BaseUnit } from "./BaseUnit";
 
 const { story } = home;
 
@@ -363,22 +364,7 @@ export function HorizontalStory() {
                 </p>
               </div>
               <div data-story-art className="story-art relative max-md:-mx-6 md:-mr-[8vw] md:w-[60vw] md:max-w-[1080px] md:flex-none">
-                <Image
-                  src={story.intro.src}
-                  alt={story.intro.alt}
-                  width={2400}
-                  height={1600}
-                  loading={loading}
-                  className="base-rest block h-auto w-full"
-                />
-                <Image
-                  src={story.intro.src}
-                  alt=""
-                  width={2400}
-                  height={1600}
-                  loading={loading}
-                  className="base-llm absolute inset-0 block h-auto w-full"
-                />
+                <BaseUnit src={story.intro.src} alt={story.intro.alt} loading={loading} />
               </div>
             </div>,
           )}

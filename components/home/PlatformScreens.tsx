@@ -2,16 +2,20 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { home } from "@/content/home";
+import type { PlatformScreen } from "@/content/home";
+import { cn } from "@/lib/cn";
 
-const { screens } = home.platform;
+export type StackScreen = PlatformScreen & {
+  /** Short facts under the body. */
+  points?: string[];
+};
 
 /** Must match the pinned query of .stack in app/globals.css. */
 const PINNED =
   "(min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)";
 
 /** Scroll distances in viewport heights: each screen rests, then the next one
-    slides over it. 3 rests + 2 slides + the viewport itself = 340vh in CSS. */
+    slides over it. n rests + n - 1 slides + the viewport itself is the .stack height in CSS. */
 const REST = 0.3;
 const SLIDE = 0.75;
 
@@ -24,17 +28,17 @@ const LEDGE = 18;
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
 /**
- * "Build it. Call it. Measure it.": three text blocks and three product
- * screens. Wide windows pin them and stack the screens with the scroll; CSS
- * lays everything else out as a plain list.
+ * Text blocks and product screens. Wide windows pin them and stack the screens
+ * with the scroll; CSS lays everything else out as a plain list. fold keeps
+ * only the current block open, for longer titles and text (/platform).
  */
-export function PlatformScreens() {
+export function PlatformScreens({ screens, fold = false }: { screens: StackScreen[]; fold?: boolean }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [near, setNear] = useState(false);
 
   // Screens wait below the window until they slide in, too late for native lazy
-  // loading. Load all three one viewport before the section arrives.
+  // loading. Load them all one viewport before the section arrives.
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -111,7 +115,7 @@ export function PlatformScreens() {
   }, []);
 
   return (
-    <div ref={rootRef} className="stack">
+    <div ref={rootRef} className="stack" style={{ "--n": screens.length } as CSSProperties}>
       <div className="stack-viewport">
         <div className="stack-list mx-auto w-[calc(100%-40px)] max-w-[1840px] lg:w-[calc(100%-7vw)]">
           {screens.map((screen, i) => (
@@ -131,16 +135,34 @@ export function PlatformScreens() {
                 />
                 <span aria-hidden="true" className="stack-shade" />
               </div>
-              <div className="stack-copy">
+              <div className={cn("stack-copy", fold && "max-md:order-first")}>
                 <span aria-hidden="true" className="stack-rail">
                   <span />
                 </span>
-                <h3 className="font-display text-[40px] leading-none font-medium tracking-[-0.035em] lg:text-[clamp(40px,4.5vw,76px)]">
+                <h3
+                  className={cn(
+                    "font-display text-[40px] leading-none font-medium tracking-[-0.035em]",
+                    fold ? "text-balance lg:text-[clamp(30px,2.7vw,44px)]" : "lg:text-[clamp(40px,4.5vw,76px)]",
+                  )}
+                >
                   {screen.title}
                 </h3>
-                <p className="mt-3 max-w-[400px] text-[17px] leading-[1.55] text-pretty lg:mt-4">
-                  {screen.body}
-                </p>
+                {fold ? (
+                  <div className="stack-fold">
+                    <div className="min-h-0 overflow-hidden">
+                      <p className="mt-3 max-w-[440px] text-[17px] leading-[1.55] text-pretty text-cocoa">{screen.body}</p>
+                      <ul className="mt-4 max-w-[440px] text-[16px] leading-[1.45] font-medium">
+                        {screen.points?.map((point) => (
+                          <li key={point} className="border-t border-line py-2.5">
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="mt-3 max-w-[400px] text-[17px] leading-[1.55] text-pretty lg:mt-4">{screen.body}</p>
+                )}
               </div>
             </div>
           ))}

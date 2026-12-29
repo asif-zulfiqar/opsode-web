@@ -19,9 +19,9 @@ export function SecurityToc({ label, entries }: { label: string; entries: TocEnt
 
   return (
     <nav aria-label={label} className="self-start lg:sticky lg:top-[120px]">
-      <p className="font-mono text-label text-cocoa uppercase">{label}</p>
+      <p className="text-[15px] font-semibold">{label}</p>
       <ol className="mt-4 border-l border-line max-lg:grid max-lg:grid-cols-2 max-lg:border-l-0 max-lg:border-t max-lg:pt-1">
-        {entries.map((entry, i) => {
+        {entries.map((entry) => {
           const current = entry.id === active;
           return (
             <li key={entry.id}>
@@ -35,7 +35,6 @@ export function SecurityToc({ label, entries }: { label: string; entries: TocEnt
                     : "border-transparent text-cocoa hover:text-espresso",
                 )}
               >
-                <span className="font-mono text-[11px] tracking-[0.06em] text-cocoa">{String(i + 1).padStart(2, "0")}</span>
                 {entry.label}
               </a>
             </li>

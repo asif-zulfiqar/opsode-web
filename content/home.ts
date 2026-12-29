@@ -1,6 +1,8 @@
 // Homepage copy. Draft copy comes from docs/design-refs/opsode-home-mockup.html.
 // Numbers marked "TODO confirm" are illustrative until product confirms them.
 
+import type { ProviderLayer } from "./providers";
+
 export type HeroStat = {
   value: string;
   /** Short unit after the numerals. */
@@ -28,9 +30,7 @@ export type ConsoleMeter = {
 };
 
 export type PatchLayer = {
-  id: string;
-  /** Short mono tag on the socket card. */
-  tag: string;
+  id: ProviderLayer;
   name: string;
 };
 
@@ -46,13 +46,6 @@ export type PatchLink = {
   provider: string;
   /** Drawn as a dashed cable: the call switches to it mid-call. */
   fallback?: boolean;
-};
-
-export type SetupStep = {
-  /** Two-digit step number. */
-  number: string;
-  title: string;
-  body: string;
 };
 
 export type ReliabilityGauge = {
@@ -293,18 +286,18 @@ export const home = {
     connectedTo: "connected to",
     fallbackTo: "falls back to",
     layers: [
-      { id: "stt", tag: "STT", name: "Speech-to-text" },
-      { id: "llm", tag: "LLM", name: "Language model" },
-      { id: "tts", tag: "TTS", name: "Text-to-speech" },
-      { id: "storage", tag: "STORE", name: "Storage" },
-      { id: "sip", tag: "SIP", name: "Telephony" },
+      { id: "stt", name: "Speech-to-text" },
+      { id: "llm", name: "Language model" },
+      { id: "tts", name: "Text-to-speech" },
+      { id: "storage", name: "Storage" },
+      { id: "sip", name: "Telephony" },
     ] satisfies PatchLayer[],
     // Order is the order of modules in the bay, top to bottom.
     providers: [
       { id: "deepgram", name: "Deepgram", detail: "Nova-3" },
       { id: "assemblyai", name: "AssemblyAI", detail: "Universal" },
       { id: "openai", name: "OpenAI", detail: "GPT-4o mini" },
-      { id: "anthropic", name: "Anthropic", detail: "Claude · fallback" },
+      { id: "anthropic", name: "Anthropic", detail: "Claude, fallback" },
       { id: "elevenlabs", name: "ElevenLabs", detail: "Flash v2.5" },
       { id: "cartesia", name: "Cartesia", detail: "Sonic" },
       { id: "s3", name: "AWS S3", detail: "your bucket" },
@@ -319,7 +312,7 @@ export const home = {
       { layer: "storage", provider: "s3" },
       { layer: "sip", provider: "twilio" },
     ] satisfies PatchLink[],
-    caption: "DASHED = FALLBACK · SWITCHES MID-CALL",
+    caption: "The dashed cable is the fallback. Calls move to it mid-conversation.",
     facts: [
       {
         title: "Your keys, your vault",
@@ -451,33 +444,6 @@ export const home = {
         agent: "Claim opened. We'll call by noon.",
       },
     ] satisfies UseCase[],
-  },
-
-  setup: {
-    title: "Live in an afternoon.",
-    lead: "No engineering team needed. Connect keys in the dashboard and your first agent answers in under ten minutes.",
-    steps: [
-      {
-        number: "01",
-        title: "Get API access",
-        body: "We onboard private-beta teams in stages.",
-      },
-      {
-        number: "02",
-        title: "Connect your keys",
-        body: "Add STT, TTS, LLM, storage and SIP keys to the vault.",
-      },
-      {
-        number: "03",
-        title: "Build the agent",
-        body: "Prompt, tools and voice, in the builder or by API.",
-      },
-      {
-        number: "04",
-        title: "Go live",
-        body: "Point a number at it, or start outbound calls.",
-      },
-    ] satisfies SetupStep[],
   },
 
   reliability: {

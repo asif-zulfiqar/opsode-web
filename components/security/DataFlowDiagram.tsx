@@ -29,7 +29,7 @@ function HorizontalFlow() {
   return (
     <svg aria-hidden="true" focusable="false" viewBox="0 0 1020 260" className="hidden h-auto w-full sm:block">
       <rect {...H.bracket} rx="18" fill="rgb(244 238 227 / 0.03)" stroke="var(--color-tan)" strokeOpacity="0.7" strokeWidth="1.5" strokeDasharray="6 5" />
-      <text x={H.bracket.x + 20} y={H.bracket.y + 30} className="fill-tan font-mono text-[13px] tracking-[0.06em] uppercase">
+      <text x={H.bracket.x + 20} y={H.bracket.y + 30} className="fill-tan font-sans text-[15px] font-medium">
         {flow.yoursLabel}
       </text>
 
@@ -40,7 +40,7 @@ function HorizontalFlow() {
           <g key={label}>
             <line x1={x1} y1={cy} x2={x2 - 3} y2={cy} stroke="var(--color-signal)" strokeWidth="3" strokeLinecap="round" />
             <path d={`M${x2 - 13},${cy - 7} L${x2 - 3},${cy} L${x2 - 13},${cy + 7}`} fill="none" stroke="var(--color-signal)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-            <text x={(x1 + x2) / 2} y={cy - 18} textAnchor="middle" style={knockout} className="fill-oat font-mono text-[12.5px]">
+            <text x={i === 1 ? (x1 + H.bracket.x) / 2 : (x1 + x2) / 2} y={cy - 18} textAnchor="middle" style={knockout} className="fill-oat font-sans text-[14px]">
               {label}
             </text>
           </g>
@@ -55,7 +55,7 @@ function HorizontalFlow() {
             <text x={H.x[i] + 20} y={H.y + 43} className={`${c.name} font-sans text-[19px] font-semibold`}>
               {node.name}
             </text>
-            <text x={H.x[i] + 20} y={H.y + 67} className={`${c.detail} font-mono text-[12.5px]`}>
+            <text x={H.x[i] + 20} y={H.y + 67} className={`${c.detail} font-sans text-[14px]`}>
               {node.detail}
             </text>
           </g>
@@ -76,7 +76,7 @@ function VerticalFlow() {
   return (
     <svg aria-hidden="true" focusable="false" viewBox="0 0 320 528" className="h-auto w-full sm:hidden">
       <rect {...V.bracket} rx="18" fill="rgb(244 238 227 / 0.03)" stroke="var(--color-tan)" strokeOpacity="0.7" strokeWidth="1.5" strokeDasharray="6 5" />
-      <text x={V.bracket.x + 16} y={V.bracket.y + 25} className="fill-tan font-mono text-[11px] tracking-[0.06em] uppercase">
+      <text x={V.bracket.x + 16} y={V.bracket.y + 25} className="fill-tan font-sans text-[13px] font-medium">
         {flow.yoursLabel}
       </text>
 
@@ -88,7 +88,7 @@ function VerticalFlow() {
           <g key={label}>
             <line x1={cx} y1={y1} x2={cx} y2={y2 - 3} stroke="var(--color-signal)" strokeWidth="3" strokeLinecap="round" />
             <path d={`M${cx - 7},${y2 - 13} L${cx},${y2 - 3} L${cx + 7},${y2 - 13}`} fill="none" stroke="var(--color-signal)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-            <text x={cx + 16} y={labelY} style={knockout} className="fill-oat font-mono text-[11.5px]">
+            <text x={cx + 16} y={labelY} style={knockout} className="fill-oat font-sans text-[13px]">
               {label}
             </text>
           </g>
@@ -103,7 +103,7 @@ function VerticalFlow() {
             <text x={cx} y={V.y[i] + 32} textAnchor="middle" className={`${c.name} font-sans text-[16px] font-semibold`}>
               {node.name}
             </text>
-            <text x={cx} y={V.y[i] + 51} textAnchor="middle" className={`${c.detail} font-mono text-[11px]`}>
+            <text x={cx} y={V.y[i] + 51} textAnchor="middle" className={`${c.detail} font-sans text-[13px]`}>
               {node.detail}
             </text>
           </g>
@@ -124,7 +124,7 @@ export function DataFlowDiagram() {
         <HorizontalFlow />
         <VerticalFlow />
       </div>
-      <figcaption className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2.5 font-mono text-[11px] leading-4 tracking-[0.06em] text-tan uppercase">
+      <figcaption className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[14px] leading-5 text-tan">
         <span className="flex items-center gap-2.5">
           <svg aria-hidden="true" focusable="false" width="26" height="12" viewBox="0 0 26 12">
             <rect x="1" y="1" width="24" height="10" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 3" />

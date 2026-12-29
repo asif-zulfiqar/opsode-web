@@ -146,7 +146,7 @@ export function EarlyAccessForm() {
   const field = ({ name, children, className }: { name: EarlyAccessField; children: ReactNode; className?: string }) => (
     <div className={className}>
       <div className="mb-2 flex items-center gap-2">
-        <label htmlFor={fieldId(name)} className="font-mono text-[11.5px] leading-4 tracking-[0.06em] text-tan uppercase">
+        <label htmlFor={fieldId(name)} className="text-[15px] leading-5 text-oat">
           {fields[name].label}
           {!REQUIRED.has(name) && <span className="normal-case tracking-normal"> ({form.optional})</span>}
         </label>

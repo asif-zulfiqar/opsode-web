@@ -24,7 +24,6 @@ export const earlyAccess = {
     "Request early access to Opsode, the voice AI platform that runs on your own speech-to-text, LLM, text-to-speech and SIP accounts.",
 
   header: {
-    badge: "Private beta · BYOK voice infrastructure",
     title: { lead: "Request", accent: "early access." },
     subline:
       "Opsode is in private beta. Tell us about your calls and we’ll bring your team on as capacity opens.",

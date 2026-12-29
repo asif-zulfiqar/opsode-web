@@ -1,42 +1,35 @@
 import type { Metadata } from "next";
 import { byok } from "@/content/byok";
+import { home } from "@/content/home";
 import { site } from "@/content/site";
 import { BillingSplit } from "@/components/byok/BillingSplit";
+import { StepsSection } from "@/components/byok/StepsSection";
 import { SwitchingSection } from "@/components/byok/SwitchingSection";
+import { BaseUnit } from "@/components/home/BaseUnit";
+import { ByokSection } from "@/components/home/ByokSection";
 import { FaqSection } from "@/components/home/FaqSection";
 import { FinalCta } from "@/components/home/FinalCta";
-import { PatchBay } from "@/components/home/PatchBay";
-import { SetupSection } from "@/components/home/SetupSection";
 import { PageHero } from "@/components/site/PageHero";
-import { Panel } from "@/components/ui/Panel";
 
 export const metadata: Metadata = { title: site.pages.byok, description: byok.description };
 
-const { hero } = byok;
+const { src, alt } = home.story.intro;
 
 export default function ByokPage() {
   return (
     <main>
       <PageHero
-        tone="dark"
-        layout="stacked"
-        badge={hero.badge}
-        title={hero.title}
-        subline={hero.subline}
-        primaryCta={hero.primaryCta}
-        secondaryCta={hero.secondaryCta}
+        {...byok.hero}
+        columnsClassName="xl:grid-cols-[480px_1fr]"
         visual={
-          // The homepage patch bay, on a bark edge so it lifts off the espresso hero.
-          <Panel
-            screws
-            screwInset={16}
-            className="bg-[#17110E]! px-4 pt-9 pb-7 shadow-[inset_0_0_0_1px_#2C221C,0_40px_80px_-30px_rgb(0_0_0/0.75)]! sm:px-7 lg:px-11 lg:pt-10 lg:pb-11"
-          >
-            <PatchBay />
-          </Panel>
+          // The render has about 10% of empty margin on each side.
+          <div className="relative -mx-[8%] -my-[6%] xl:-my-[12%] xl:-mr-[clamp(120px,50vw-540px,300px)] xl:-ml-[10%]">
+            <BaseUnit src={src} alt={alt} loading="eager" />
+          </div>
         }
       />
-      <SetupSection content={byok.steps} id="steps" />
+      <ByokSection />
+      <StepsSection />
       <BillingSplit />
       <SwitchingSection />
       <FaqSection content={byok.faq} />

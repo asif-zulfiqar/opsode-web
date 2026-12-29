@@ -481,22 +481,6 @@
     animation-delay: calc(var(--i, 0) * 140ms + 450ms);
   }
 
-  /* Layer meters (/demo): lit segments switch on one by one, once in view.
-     --i is the meter, --s the segment. */
-  .meter-seg {
-    background: var(--color-socket);
-  }
-  .meter-seg[data-lit="true"] {
-    background: var(--color-signal);
-  }
-  [data-reveal="armed"] .meter-seg[data-lit="true"] {
-    background: var(--color-socket);
-  }
-  [data-reveal="played"] .meter-seg[data-lit="true"] {
-    transition: background-color 120ms linear;
-    transition-delay: calc(var(--i, 0) * 220ms + var(--s, 0) * 90ms + 200ms);
-  }
-
   /* Horizontal story. Three layouts share one markup:
      - default (reduced motion, no JS): panels stack vertically
      - under 768px: native swipe carousel with scroll-snap
@@ -626,6 +610,11 @@
   .cart-float {
     animation: cart-float 5s ease-in-out infinite;
   }
+  /* /providers: the render's floor shadow is cut at the image edge. */
+  .layer-cart {
+    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 99%);
+    mask-image: linear-gradient(90deg, #000 88%, transparent 99%);
+  }
   .heard-wave {
     opacity: 0;
   }
@@ -659,10 +648,11 @@
   /* Platform stack. One markup, two layouts:
      - default (phones, tablets, short windows, reduced motion, no JS): a list,
        each screen with its text
+     --n is the number of screens.
      - wide windows: a tall section with a sticky viewport. Text blocks sit in
        the left column, the screens share one cell and slide over each other
        (components/home/PlatformScreens.tsx, which reads the same query).
-     The section is 1 viewport plus 3 rests of 0.3 and 2 slides of 0.75. */
+     The section is 1 viewport plus n rests of 0.3 and n - 1 slides of 0.75. */
   .stack-list {
     display: grid;
     gap: 64px;
@@ -713,7 +703,7 @@
   }
   @media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
     .stack {
-      height: 340vh;
+      height: calc(100vh + var(--n) * 30vh + (var(--n) - 1) * 75vh);
     }
     .stack-viewport {
       position: sticky;
@@ -725,7 +715,7 @@
       --screen-w: min(63vw, 1240px, (100vh - 190px) * 1.555);
       height: 100%;
       grid-template-columns: minmax(0, 1fr) var(--screen-w);
-      grid-template-rows: repeat(3, auto);
+      grid-template-rows: repeat(var(--n), auto);
       align-content: center;
       gap: 0 clamp(32px, 4vw, 72px);
       padding-top: 56px;
@@ -763,6 +753,18 @@
     }
     .stack-item:not([data-active="true"]) .stack-copy > :is(h3, p) {
       color: #75665a; /* 4.8:1 on cream */
+    }
+    /* Text that is only open while its screen shows (/platform). */
+    .stack-fold {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition:
+        grid-template-rows 420ms var(--ease-out-soft),
+        opacity 260ms var(--ease-out-soft);
+    }
+    .stack-item:not([data-active="true"]) .stack-fold {
+      grid-template-rows: 0fr;
+      opacity: 0;
     }
     .stack-rail {
       display: block;
@@ -871,6 +873,14 @@
       margin-left: calc(-17% - clamp(0px, 50vw - 644px, 110px));
     }
   }
+  /* /security: close enough to read the front of the nodes. */
+  .rack-close {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(1180px, 118vw);
+    transform: translate(-31%, -51%);
+  }
   .rack-fade {
     /* The floor shadow is cut at the image edge. The fade starts on a line
        along the right-hand side of the servers, so only the shadow fades. */
@@ -896,6 +906,63 @@
     translate: -50% -50%;
     rotate: 20deg;
     animation: rack-glow 2.6s ease-in-out infinite;
+  }
+
+  /* /byok steps: one cable runs through every step, then goes on dashed as the
+     fallback. It is pulled through once in view, down on phones, across on
+     wide windows. */
+  .run-cable {
+    clip-path: inset(-20px -60vw);
+  }
+  [data-reveal="armed"] .run-cable {
+    clip-path: inset(-20px -60vw 100%);
+  }
+  [data-reveal="played"] .run-cable {
+    transition: clip-path 1600ms cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  @media (min-width: 1024px) {
+    [data-reveal="armed"] .run-cable {
+      clip-path: inset(-20px calc(100% + 60vw) -20px -60vw);
+    }
+  }
+
+  /* /pricing comparison: the Opsode column switches on row by row. */
+  .plug-row {
+    transition:
+      color 200ms linear calc(var(--i, 0) * 110ms + 200ms),
+      opacity 200ms linear calc(var(--i, 0) * 110ms + 200ms);
+  }
+  [data-reveal="armed"] .plug-row {
+    color: var(--color-umber);
+  }
+
+  /* /enterprise deployment: the boundary grows around what it takes in. */
+  .boundary {
+    transition: height 520ms var(--ease-out-soft);
+  }
+  .boundary-node {
+    transition:
+      fill 300ms linear,
+      stroke 300ms linear;
+  }
+
+  /* /demo console: fills the first screen on wide windows. */
+  @media (min-width: 1024px) {
+    .demo-console {
+      height: calc(100svh - 124px);
+      min-height: 720px;
+    }
+  }
+
+  /* /demo waterfall: each bar grows from the moment its layer starts. */
+  .fall-bar {
+    transform-origin: 0 50%;
+  }
+  [data-reveal="armed"] .fall-bar {
+    transform: scaleX(0);
+  }
+  [data-reveal="played"] .fall-bar {
+    transition: transform var(--d) linear var(--from);
   }
 
   /* FAQ answer: collapses to zero height through grid rows. Closed answers are

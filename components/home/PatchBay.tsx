@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { home } from "@/content/home";
 import { cn } from "@/lib/cn";
+import { LayerIcon, layerIcons } from "@/components/ui/LayerIcon";
 import { Led } from "@/components/ui/Led";
 
 const { patchBay: content } = home;
@@ -32,7 +33,7 @@ export const bayColors = {
   highlight: "#FFB08A",
   hot: "#FF7A45",
   dimText: "#8F7F72",
-  dimDetail: "#5A4A3E",
+  dimDetail: "#8F7F72",
 } as const;
 const C = bayColors;
 
@@ -185,10 +186,8 @@ function BayDiagram() {
               stroke={isHover ? C.socketRing : "var(--color-bark)"}
               style={{ transition: "stroke 200ms ease" }}
             />
-            <text x={22} y={y + 27} fill="var(--color-tan)" fontSize={11} letterSpacing={1} className="font-mono">
-              {layer.tag}
-            </text>
-            <text x={22} y={y + 48} fill="var(--color-cream)" fontSize={17} fontWeight={500} className="font-sans">
+            <image href={`/images/brand/${layerIcons[layer.id].file}`} x={20} y={y + 20} width={24} height={24} preserveAspectRatio="xMidYMid meet" />
+            <text x={58} y={y + 38} fill="var(--color-cream)" fontSize={17} fontWeight={500} className="font-sans">
               {layer.name}
             </text>
             <circle cx={SOCKET_X} cy={y + 32} r={13} fill={C.socketFill} stroke={C.socketRing} strokeWidth={2} />
@@ -233,8 +232,8 @@ function BayDiagram() {
               y={y + 27}
               textAnchor="end"
               fill={on ? "var(--color-tan)" : C.dimDetail}
-              fontSize={11.5}
-              className="font-mono"
+              fontSize={13}
+              className="font-sans"
             >
               {provider.detail}
             </text>
@@ -242,7 +241,7 @@ function BayDiagram() {
         );
       })}
 
-      <text x={VIEW_W / 2} y={462} textAnchor="middle" fill={C.dimText} fontSize={11.5} letterSpacing={1} className="font-mono">
+      <text x={VIEW_W / 2} y={462} textAnchor="middle" fill={C.dimText} fontSize={14} className="font-sans">
         {content.caption}
       </text>
     </svg>
@@ -281,8 +280,10 @@ function BayList() {
           const links = content.links.filter((l) => l.layer === layer.id);
           return (
             <li key={layer.id} className="rounded-[14px] bg-[#221A15] p-4 shadow-[inset_0_0_0_1px_var(--color-bark)]">
-              <p className="font-mono text-[11px] leading-none tracking-[0.09em] text-tan">{layer.tag}</p>
-              <p className="mt-2 text-[17px] leading-tight font-medium text-cream">{layer.name}</p>
+              <p className="flex items-center gap-3 text-[17px] leading-tight font-medium text-cream">
+                <LayerIcon layer={layer.id} className="size-5" />
+                {layer.name}
+              </p>
               <ul className="mt-3.5 grid grid-cols-1 gap-2">
                 {links.map((link) => {
                   const provider = content.providers.find((p) => p.id === link.provider)!;
@@ -313,7 +314,7 @@ function BayList() {
                         >
                           {provider.name}
                         </span>
-                        <span className="ml-auto truncate pl-2 font-mono text-[11.5px] text-tan">{provider.detail}</span>
+                        <span className="ml-auto truncate pl-2 text-[13px] text-tan">{provider.detail}</span>
                       </span>
                     </li>
                   );
@@ -323,7 +324,7 @@ function BayList() {
           );
         })}
       </ul>
-      <p className="mt-5 text-center font-mono text-[11px] leading-[1.4] tracking-[0.08em] text-dust lg:hidden">
+      <p className="mt-5 text-center text-[14px] leading-[1.4] text-tan lg:hidden">
         {content.caption}
       </p>
     </>

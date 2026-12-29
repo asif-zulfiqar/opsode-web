@@ -3,24 +3,57 @@
 // compare table's "Any SIP").
 // TODO confirm: the full list of supported providers and models with product.
 
-import type { HeroStat } from "./home";
-
 export type ProviderLayer = "stt" | "tts" | "llm" | "storage" | "sip";
 
 export type ProviderModule = {
   id: string;
   name: string;
   layer: ProviderLayer;
-  /** Model, product or note, shown in mono under the name. */
+  /** Model, product or note, shown beside the name. */
   detail: string;
 };
 
-export const providerLayers: { id: ProviderLayer; label: string; name: string }[] = [
-  { id: "stt", label: "STT", name: "Speech-to-text" },
-  { id: "tts", label: "TTS", name: "Text-to-speech" },
-  { id: "llm", label: "LLM", name: "Language model" },
-  { id: "storage", label: "Storage", name: "Storage" },
-  { id: "sip", label: "SIP", name: "Telephony" },
+export type ProviderLayerInfo = {
+  id: ProviderLayer;
+  name: string;
+  /** What the layer does on a call. */
+  body: string;
+  /** Cartridge render, 1400 x 1400. */
+  render: { src: string; alt: string };
+};
+
+// In the order a call passes through them, as in the homepage story.
+export const providerLayers: ProviderLayerInfo[] = [
+  {
+    id: "sip",
+    name: "Phone line",
+    body: "Carries the call. Bring your SIP trunk and keep your numbers. The orange ALT cartridge is a fallback: most layers can hold one.",
+    render: { src: "/images/hardware/cart-sip.webp", alt: "White SIP cartridge with an orange fallback cartridge behind it." },
+  },
+  {
+    id: "stt",
+    name: "Speech-to-text",
+    body: "Turns what the caller says into text while they are still talking.",
+    render: { src: "/images/hardware/cart-stt.webp", alt: "Dark STT cartridge with an orange fallback cartridge behind it." },
+  },
+  {
+    id: "llm",
+    name: "Language model",
+    body: "Reads the transcript, uses your tools and decides what to say.",
+    render: { src: "/images/hardware/cart-llm.webp", alt: "Orange LLM cartridge with a dark fallback cartridge behind it." },
+  },
+  {
+    id: "tts",
+    name: "Text-to-speech",
+    body: "Speaks the reply down the line in the voice you picked.",
+    render: { src: "/images/hardware/cart-tts.webp", alt: "White TTS cartridge with an orange fallback cartridge behind it." },
+  },
+  {
+    id: "storage",
+    name: "Storage",
+    body: "Keeps recordings and transcripts in a bucket you own.",
+    render: { src: "/images/hardware/cart-store.webp", alt: "Dark S3 storage cartridge." },
+  },
 ];
 
 export const providerModules: ProviderModule[] = [
@@ -41,30 +74,15 @@ export const providers = {
     "The speech-to-text, LLM, text-to-speech, storage and SIP providers you can plug into Opsode with your own keys.",
 
   hero: {
-    badge: "Providers · bring your own keys",
     title: { lead: "Your stack,", accent: "plugged in." },
     subline:
       "Connect your own speech-to-text, LLM, text-to-speech, storage and SIP accounts. Each provider bills you directly, and every layer can have a fallback.",
     primaryCta: { label: "Request access", href: "/early-access/" },
     secondaryCta: { label: "How BYOK works", href: "/byok/" },
-    stats: [
-      { value: "5", unit: "layers", label: "all bring-your-own" },
-      { value: String(providerModules.length), label: "providers" },
-      { value: "$0.04", label: "per minute, flat" },
-    ] satisfies HeroStat[],
   },
 
-  directory: {
-    index: "01",
-    label: "Provider modules",
-    title: "Pick a layer.",
-    lead: "Each module connects with your own API key. Filter by the layer of the call it plugs into.",
-    filterLabel: "Filter providers by layer",
-    allLabel: "All",
-    connect: "Connected in minutes",
-    /** Read out after a filter changes: "Showing 2 providers". */
-    showing: (count: number) => `Showing ${count} ${count === 1 ? "provider" : "providers"}`,
-  },
+  /** Names the layer keys in the hero, which jump to each layer. */
+  layerNavLabel: "Jump to a layer",
 
   missing: {
     title: "Don't see yours?",

@@ -2,12 +2,13 @@
 // used on the homepage (content/home.ts), which come from the current
 // opsode.com pricing section. Numbers marked "TODO confirm" are illustrative.
 
-import type { FaqItem, HeroStat } from "./home";
+import type { FaqItem } from "./home";
+import type { ProviderLayer } from "./providers";
 
 export type PlanCell =
   /** Included: a check mark. */
   | true
-  /** Not included: a dash. */
+  /** Not included, in words. */
   | false
   /** Included, with a short qualifier. */
   | string;
@@ -26,6 +27,8 @@ export type PlanGroup = {
 export type CompareRow = {
   feature: string;
   opsode: string;
+  /** The call layer this row is about, for its icon. */
+  layer?: ProviderLayer;
   /** In the order of compare.competitors. */
   others: [string, string, string];
 };
@@ -43,22 +46,14 @@ export const pricing = {
     "Opsode charges a flat platform fee of $0.04 a minute, or $0.02 on Enterprise. Speech, model and phone usage is billed by your own providers.",
 
   hero: {
-    badge: "Pricing · billed per minute",
     title: { lead: "One flat fee.", accent: "No markup." },
     subline:
       "A flat fee per minute for the platform. Speech, model and phone usage stays on your own provider accounts, billed at your rates.",
     primaryCta: { label: "Request access", href: "/early-access/" },
     secondaryCta: { label: "Talk to sales", href: "/enterprise/#contact" }, // TODO confirm URL: sales contact
-    stats: [
-      { value: "$0.04", unit: "/min", label: "Standard" },
-      { value: "$0.02", unit: "/min", label: "Enterprise" },
-      { value: "99.9", unit: "%", label: "uptime" },
-    ] satisfies HeroStat[],
   },
 
   plans: {
-    index: "01",
-    label: "Plans",
     title: "Two plans, one platform.",
     lead: "Both plans run every layer on your own provider accounts. Enterprise adds your own infrastructure and a lower fee.",
   },
@@ -72,14 +67,12 @@ export const pricing = {
   } satisfies ProviderCosts,
 
   features: {
-    index: "02",
-    label: "Plan features",
     title: "What each plan includes.",
     featureHeader: "Feature",
     scrollLabel: "Features of the Standard and Enterprise plans",
     plans: [
-      { id: "standard", name: "Standard BYOC", price: "$0.04", unit: "/ min" },
-      { id: "enterprise", name: "Enterprise", price: "$0.02", unit: "/ min" },
+      { id: "standard", name: "Standard BYOC" },
+      { id: "enterprise", name: "Enterprise" },
     ],
     included: "Included",
     notIncluded: "Not included",
@@ -131,7 +124,8 @@ export const pricing = {
   },
 
   compare: {
-    title: "Every layer, your choice.",
+    // One line each.
+    title: ["Every layer,", "your choice."],
     featureHeader: "Feature",
     scrollLabel: "Opsode compared with Retell AI, Vapi and ElevenLabs Agents",
     competitors: ["Retell AI", "Vapi", "ElevenLabs Agents"],
@@ -142,12 +136,13 @@ export const pricing = {
         opsode: "Per-minute billing",
         others: ["Per-minute markup", "Per-minute markup", "Per-character markup"],
       },
-      { feature: "BYOK · STT", opsode: "Full BYOK", others: ["Limited", "Limited", "No"] },
-      { feature: "BYOK · TTS", opsode: "Full BYOK", others: ["Partial", "Partial", "Platform only"] },
-      { feature: "BYOK · LLM", opsode: "Any provider", others: ["Partial", "Partial", "No"] },
-      { feature: "BYOK · SIP trunks", opsode: "Any SIP", others: ["Twilio only", "Twilio/Vonage", "No"] },
+      { feature: "Speech-to-text", layer: "stt", opsode: "Full BYOK", others: ["Limited", "Limited", "No"] },
+      { feature: "Text-to-speech", layer: "tts", opsode: "Full BYOK", others: ["Partial", "Partial", "Platform only"] },
+      { feature: "Language model", layer: "llm", opsode: "Any provider", others: ["Partial", "Partial", "No"] },
+      { feature: "SIP trunks", layer: "sip", opsode: "Any SIP", others: ["Twilio only", "Twilio/Vonage", "No"] },
       {
-        feature: "BYOK · Storage",
+        feature: "Storage",
+        layer: "storage",
         opsode: "Your bucket",
         others: ["Platform storage", "Platform storage", "Platform storage"],
       },
@@ -163,8 +158,6 @@ export const pricing = {
   },
 
   faq: {
-    index: "03",
-    label: "Pricing FAQ",
     title: "Questions finance asks first.",
     cta: { label: "Talk to sales", href: "/enterprise/#contact" }, // TODO confirm URL: sales contact
     items: [

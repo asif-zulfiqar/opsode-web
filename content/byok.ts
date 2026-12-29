@@ -2,10 +2,11 @@
 // (content/home.ts, content/pricing.ts). The patch bay itself reads
 // home.patchBay. Numbers marked "TODO confirm" are illustrative.
 
-import type { FaqItem, PatchLayer, SetupStep } from "./home";
+import type { FaqItem } from "./home";
+import type { ProviderLayer } from "./providers";
 
 export type BillingLine = {
-  layer: PatchLayer["tag"];
+  layer: ProviderLayer;
   name: string;
   /** Example provider for this layer: the same stack as the patch bay. */
   provider: string;
@@ -13,12 +14,13 @@ export type BillingLine = {
   unit: string;
 };
 
+export type ByokStep = { title: string; body: string };
+
 export const byok = {
   description:
     "Plug your own speech-to-text, LLM, text-to-speech, storage and SIP accounts into every layer of the call. Providers bill you directly; Opsode charges a flat $0.04 a minute.",
 
   hero: {
-    badge: "Bring your own keys · 5 layers",
     title: { lead: "Your keys.", accent: "Your rates." },
     subline:
       "Plug your own speech-to-text, LLM, text-to-speech, storage and SIP accounts into each layer of the call. Every provider bills you directly, and Opsode charges a flat $0.04 a minute.",
@@ -27,60 +29,50 @@ export const byok = {
   },
 
   steps: {
-    index: "01",
-    label: "The four steps",
     title: "From keys to calls.",
     lead: "Bring the accounts you already have. Connecting every layer takes one sitting in the dashboard.",
     steps: [
       {
-        number: "01",
         title: "Open your accounts",
         body: "Use the provider accounts you already pay for.",
       },
       {
-        number: "02",
         title: "Add keys to the vault",
         body: "Encrypted at rest, or in your own cloud KMS on Enterprise.",
       },
       {
-        number: "03",
         title: "Plug in each layer",
         body: "Choose a provider and model for every layer.",
       },
       {
-        number: "04",
         title: "Set a fallback",
         body: "If one provider fails, a second takes over mid-call.",
       },
-    ] satisfies SetupStep[],
+    ] satisfies ByokStep[],
   },
 
   billing: {
-    index: "02",
-    label: "What you pay, to whom",
     title: "Two bills, kept apart.",
     lead: "Usage goes to the providers you chose, at your rates. Opsode adds one flat fee per minute, with no markup on top.",
-    dividerLabel: "No markup",
     providers: {
-      eyebrow: "Billed by your providers",
-      title: "Your providers",
+      title: "Your providers bill you",
       body: "Usage on your own accounts, at your own rates.",
       lines: [
-        { layer: "STT", name: "Speech-to-text", provider: "Deepgram", unit: "audio minute" },
-        { layer: "LLM", name: "Language model", provider: "OpenAI", unit: "token" },
-        { layer: "TTS", name: "Text-to-speech", provider: "ElevenLabs", unit: "character" },
-        { layer: "STORE", name: "Storage", provider: "AWS S3", unit: "GB stored" },
-        { layer: "SIP", name: "Telephony", provider: "Twilio", unit: "phone minute" },
+        { layer: "stt", name: "Speech-to-text", provider: "Deepgram", unit: "audio minute" },
+        { layer: "llm", name: "Language model", provider: "OpenAI", unit: "token" },
+        { layer: "tts", name: "Text-to-speech", provider: "ElevenLabs", unit: "character" },
+        { layer: "storage", name: "Storage", provider: "AWS S3", unit: "GB stored" },
+        { layer: "sip", name: "Telephony", provider: "Twilio", unit: "phone minute" },
       ] satisfies BillingLine[],
       per: "per",
       note: "Example stack. Each provider bills on its own terms.",
     },
     opsode: {
-      eyebrow: "Billed by Opsode",
-      title: "Opsode",
+      title: "Opsode bills you",
       price: "$0.04",
-      unit: "/ min",
-      body: "Flat platform fee. $0.02 a minute on Enterprise.",
+      unit: "a minute, flat",
+      body: "$0.02 on Enterprise.",
+      coversLabel: "What the fee covers",
       covers: [
         "Agent builder and REST API",
         "Call routing and failover",
@@ -91,15 +83,13 @@ export const byok = {
   },
 
   switching: {
-    index: "03",
-    label: "Switching providers",
     // Two lines on desktop.
     title: ["Swap a provider.", "Keep the call."],
     lead: "Change the provider on any layer from the dashboard or the API, and the agent keeps running.",
     points: [
       {
-        title: "Swap in one click",
-        body: "Pick a new provider or model for a layer. No agent rebuild, no redeploy.",
+        title: "Same agent",
+        body: "Pick a new provider or model for a layer. No rebuild, no redeploy.",
       },
       {
         title: "Health checks",
@@ -112,14 +102,11 @@ export const byok = {
     ],
     diagramLabel: "The language model layer, plugged into OpenAI with Anthropic as its fallback",
     layer: { tag: "LLM", name: "Language model" },
-    primary: { name: "OpenAI", detail: "GPT-4o mini", tag: "PRIMARY" },
-    fallback: { name: "Anthropic", detail: "Claude", tag: "FALLBACK" },
-    caption: "DASHED = FALLBACK · SWITCHES MID-CALL",
+    primary: { name: "OpenAI", detail: "GPT-4o mini", tag: "Primary" },
+    fallback: { name: "Anthropic", detail: "Claude", tag: "Fallback" },
   },
 
   faq: {
-    index: "04",
-    label: "BYOK FAQ",
     title: "Questions about your keys.",
     cta: { label: "See all providers", href: "/providers/" },
     // Answers repeat facts from the homepage FAQ and patch bay.

@@ -2,17 +2,14 @@
 // the homepage platform stack (content/home.ts). Numbers marked "TODO confirm" are
 // illustrative.
 
-import { home, type HeroStat, type PlatformScreen } from "./home";
+import { home, type PlatformScreen } from "./home";
 
 export type PlatformFeature = {
   id: string;
-  /** Two-digit section number. */
-  index: string;
-  label: string;
   title: string;
   lead: string;
   points: string[];
-  screen: Pick<PlatformScreen, "src" | "alt">;
+  screen: Pick<PlatformScreen, "src" | "alt" | "crop">;
 };
 
 function screen(id: string): PlatformScreen {
@@ -26,20 +23,19 @@ export const platform = {
     "A no-code agent builder and a REST API on the same agents, with every call, cost and millisecond on record, on your own speech, model, voice and phone providers.",
 
   hero: {
-    badge: "No-code builder · REST API",
     title: { lead: "Build it. Call it.", accent: "Measure it." },
     subline:
       "A no-code builder and a REST API on the same agents. Every call, cost and millisecond is on record, and every layer runs on your own provider accounts.",
     primaryCta: { label: "Talk to a live agent", href: "/demo/" },
     secondaryCta: { label: "Request early access", href: "/early-access/" },
-    stats: home.hero.stats satisfies HeroStat[],
   },
+
+  // Read out before the screen stack; each screen has its own heading.
+  screensTitle: "The dashboard, screen by screen",
 
   features: [
     {
       id: "builder",
-      index: "01",
-      label: "Agent builder",
       title: "Build the agent once.",
       lead: "Write the prompt, add tools and choose a provider for every layer. Test it with a call in the browser before it answers a real number.",
       points: [
@@ -51,8 +47,6 @@ export const platform = {
     },
     {
       id: "calls",
-      index: "02",
-      label: "Calls",
       title: "Every call, on the record.",
       lead: "Each call keeps its waveform, transcript, tool calls and fee, so you can see what the agent heard, said and did.",
       points: [
@@ -64,8 +58,6 @@ export const platform = {
     },
     {
       id: "analytics",
-      index: "03",
-      label: "Analytics",
       title: "See where calls go wrong.",
       lead: "Call volume, why calls ended and latency for each layer, so a slow provider shows up before your customers notice it.",
       points: ["Call KPIs and volume over time", "Why calls ended", "Latency by layer"],
@@ -73,8 +65,6 @@ export const platform = {
     },
     {
       id: "providers",
-      index: "04",
-      label: "Providers",
       title: "Your keys, in one vault.",
       lead: "Connect your speech, model, voice, storage and SIP accounts, then set routing rules and a fallback for each layer.",
       points: [
@@ -85,13 +75,12 @@ export const platform = {
       screen: {
         src: "/images/product/screen-providers.webp",
         alt: "Opsode providers: bring-your-own-key provider cards, the key vault and routing rules.",
+        crop: { width: "190%", left: "-30%" },
       },
     },
   ] satisfies PlatformFeature[],
 
   api: {
-    index: "05",
-    label: "REST API",
     title: "Everything in the builder, over HTTP.",
     lead: "Create agents, start outbound calls and read transcripts from your own code. The API runs the same agents as the dashboard.",
     cta: { label: "Read the API reference", href: "#" }, // TODO confirm URL: API reference

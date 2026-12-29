@@ -70,7 +70,7 @@ export type FeeCalculatorProps = {
   providerCosts?: ProviderCosts;
 };
 
-/** /pricing. Bone card: minutes slider and the monthly platform fee on three bars. */
+/** The /pricing hero visual: minutes slider and the monthly platform fee on three bars. */
 export function FeeCalculator({ className, style, providerCosts }: FeeCalculatorProps) {
   const id = useId();
   const [minutes, setMinutes] = useState(calculator.initial);
@@ -81,13 +81,13 @@ export function FeeCalculator({ className, style, providerCosts }: FeeCalculator
 
   const minutesControl = (
     <div>
-      <div className="flex items-baseline justify-between gap-4 lg:flex-col lg:gap-1">
+      <div className="flex items-baseline justify-between gap-4">
         <label htmlFor={id} className="text-[15px] leading-[normal]">
           {calculator.sliderLabel}
         </label>
         <span
           aria-hidden="true"
-          className="font-display text-[40px] leading-[1.2] font-medium tracking-[-0.035em] tabular-nums sm:text-[56px] lg:text-[72px]"
+          className="font-display text-[40px] leading-[1.2] font-medium tracking-[-0.035em] tabular-nums sm:text-[60px]"
         >
           {minutesFormat.format(minutes)}
         </span>
@@ -121,7 +121,7 @@ export function FeeCalculator({ className, style, providerCosts }: FeeCalculator
                 )}
               >
                 <span>{rate.label}</span>
-                <span className="font-mono tabular-nums">{moneyFormat.format(fee)}</span>
+                <span className="font-semibold tabular-nums">{moneyFormat.format(fee)}</span>
               </div>
               <div
                 aria-hidden="true"
@@ -141,7 +141,7 @@ export function FeeCalculator({ className, style, providerCosts }: FeeCalculator
         <div className="mt-2 animate-fade-up border-t border-dashed border-line pt-5">
           <div className="flex items-baseline justify-between gap-4 text-[16px] leading-[normal]">
             <span>{providerCosts.label}</span>
-            <span className="font-mono tabular-nums">{moneyFormat.format(minutes * providerCosts.perMinute)}</span>
+            <span className="font-semibold tabular-nums">{moneyFormat.format(minutes * providerCosts.perMinute)}</span>
           </div>
           <div aria-hidden="true" className="mt-[7px] h-4 rounded-[4px] bg-sand/45">
             <div
@@ -158,23 +158,20 @@ export function FeeCalculator({ className, style, providerCosts }: FeeCalculator
   return (
     <div
       className={cn(
-        "grid gap-8 rounded-card bg-bone p-6 text-espresso sm:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[1fr_auto] lg:gap-x-14 lg:gap-y-6 lg:p-12",
+        "grid gap-7 rounded-panel bg-bone p-6 text-espresso shadow-[0_0_0_1px_var(--color-line),0_40px_70px_-45px_rgb(30_22_18/0.55)] sm:p-10",
         className,
       )}
       style={style}
     >
       <div className="flex flex-col gap-6">
-        <h3 className="font-mono text-label tracking-[0.08em] text-cocoa uppercase">{calculator.title}</h3>
+        <h2 className="text-[19px] leading-none font-semibold">{calculator.title}</h2>
         {minutesControl}
         {providerCosts && (
           <Toggle checked={withProviders} onChange={setWithProviders} label={providerCosts.toggleLabel} />
         )}
       </div>
-      <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:justify-center lg:border-l lg:border-line lg:pl-14">
-        {bars}
-      </div>
-      {/* Under the bars on small screens, under the controls on wide ones. */}
-      <p className="-mt-2 text-[12.5px] leading-[1.5] text-cocoa lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-end">
+      {bars}
+      <p className="text-[13px] leading-[1.5] text-cocoa">
         {calculator.footnote}
       </p>
     </div>

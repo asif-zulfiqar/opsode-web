@@ -49,7 +49,6 @@ export const security = {
     "How Opsode handles call audio, provider keys and recordings: your providers, your storage bucket and your keys, encrypted at rest and in transit.",
 
   header: {
-    badge: "Security · your data, your keys",
     title: { lead: "Your data, your keys,", accent: "your control." },
     subline:
       "Calls run on your own provider accounts and recordings land in your own storage. This page explains what Opsode touches, what it keeps and how it is protected.",
@@ -74,10 +73,10 @@ export const security = {
     nodes: [
       { id: "caller", name: "Caller", detail: "phone or browser" },
       { id: "opsode", name: "Opsode", detail: "agent and routing" },
-      { id: "providers", name: "Your providers", detail: "STT · LLM · TTS", yours: true },
+      { id: "providers", name: "Your providers", detail: "speech, model, voice", yours: true },
       { id: "storage", name: "Your storage", detail: "your own bucket", yours: true },
     ] satisfies FlowNode[],
-    edges: ["Call audio", "Your API keys", "Recordings"],
+    edges: ["Call audio", "Your keys", "Recordings"],
     inTransit: "Encrypted in transit on every hop", // TODO confirm: every hop, not only storage
   },
 

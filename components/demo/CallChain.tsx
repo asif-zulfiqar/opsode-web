@@ -3,123 +3,79 @@
 import type { CSSProperties } from "react";
 import { demo } from "@/content/demo";
 import { useRevealOnce } from "@/lib/useRevealOnce";
-import { DotNumber } from "@/components/ui/DotNumber";
-import { Led } from "@/components/ui/Led";
+import { LayerIcon } from "@/components/ui/LayerIcon";
 
 const { call } = demo;
-const SEGMENTS = 6;
 
-/** Round arrow between two stage cards: right on desktop, down on mobile. */
-function Connector() {
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      width="20"
-      height="20"
-      viewBox="0 0 20 20"
-      className="absolute -bottom-[17px] left-[calc(50%-10px)] z-[2] rotate-90 lg:top-[38px] lg:-right-[17px] lg:bottom-auto lg:left-auto lg:rotate-0"
-    >
-      <circle cx="10" cy="10" r="9" fill="var(--color-espresso)" stroke="var(--color-bark)" />
-      <path d="M8 6l4 4-4 4" fill="none" stroke="var(--color-tan)" strokeWidth="1.6" />
-    </svg>
-  );
-}
+/** The bars play at a third of real speed, so each hand-over can be seen. */
+const SLOWDOWN = 3;
+
+let elapsed = 0;
+const stages = call.stages.map((stage) => {
+  const meter = call.meters.find((m) => m.layer.toLowerCase() === stage.layer);
+  if (!meter) throw new Error(`No console meter for ${stage.layer}`);
+  const from = elapsed;
+  elapsed += meter.ms;
+  return { ...stage, provider: meter.provider, ms: meter.ms, from };
+});
+const total = elapsed;
 
 /**
- * The three layers a reply passes through, each with the console's meter
- * explained, then the round trip they add up to. Meters fill once in view.
+ * One reply as a waterfall: each layer's bar starts where the one before it
+ * ends, to scale, so the three rows add up to the round trip.
  */
 export function CallChain() {
-  const { ref, phase } = useRevealOnce<HTMLDivElement>(0.25);
-  const stages = call.stages.map((stage) => {
-    const meter = call.meters.find((m) => m.layer === stage.layer);
-    if (!meter) throw new Error(`No console meter for ${stage.layer}`);
-    return { ...stage, meter };
-  });
-  const total = stages.reduce((sum, stage) => sum + stage.meter.ms, 0);
+  const { ref, phase } = useRevealOnce<HTMLOListElement>(0.35);
 
   return (
-    <section aria-labelledby="call-title" className="border-t border-bark pt-14 lg:pt-[88px]">
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_480px] lg:items-end lg:gap-[60px]">
-        <h2
-          id="call-title"
-          className="font-display text-display-s font-medium text-balance sm:text-[52px] sm:leading-none sm:tracking-[-0.035em]"
-        >
+    <section aria-labelledby="call-title" className="overflow-hidden bg-cream py-[88px] lg:py-[130px]">
+      <div className="wrap">
+        <h2 id="call-title" className="max-w-[900px] font-display text-display-m font-medium text-balance sm:text-display-l lg:text-[84px] lg:leading-[0.96]">
           {call.title}
         </h2>
-        <p className="max-w-[520px] text-[17px] leading-[1.6] text-tan lg:pb-1">{call.lead}</p>
-      </div>
+        <p className="mt-5 max-w-[560px] text-[17px] leading-[1.6] text-cocoa lg:mt-7 lg:text-lead">{call.lead}</p>
 
-      <div ref={ref} data-reveal={phase}>
-        <ol aria-label={call.chainLabel} className="mt-10 grid gap-[14px] lg:mt-14 lg:grid-cols-3">
-          {stages.map((stage, i) => {
-            const last = i === stages.length - 1;
-            return (
-              <li
-                key={stage.layer}
-                className="relative flex flex-col rounded-[22px] bg-roast p-6 shadow-[inset_0_0_0_1px_var(--color-bark)] sm:p-7"
-              >
-                <p className="font-mono text-label text-tan uppercase">
-                  {stage.layer}
-                  <span aria-hidden="true"> · </span>
-                  <span className="sr-only">, </span>
-                  {stage.name}
+        <ol ref={ref} data-reveal={phase} aria-label={call.chainLabel} className="mt-12 lg:mt-16">
+          {stages.map((stage) => (
+            <li
+              key={stage.layer}
+              className="border-t border-line py-7 lg:py-9"
+              style={
+                {
+                  "--start": `${(stage.from / total) * 100}%`,
+                  "--width": `${(stage.ms / total) * 100}%`,
+                  "--from": `${stage.from * SLOWDOWN}ms`,
+                  "--d": `${stage.ms * SLOWDOWN}ms`,
+                } as CSSProperties
+              }
+            >
+              <div aria-hidden="true" className="fall-bar ml-(--start) h-5 w-(--width) rounded-[5px] bg-signal shadow-[inset_0_-4px_0_rgb(0_0_0/0.16),inset_0_1px_0_rgb(255_255_255/0.35)] lg:h-9 lg:rounded-[8px]" />
+              <div className="mt-5 grid gap-x-10 gap-y-3 lg:mt-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_220px] lg:items-start">
+                <h3 className="flex items-center gap-3.5 font-display text-[28px] leading-none font-medium tracking-[-0.03em] lg:text-[36px]">
+                  <LayerIcon layer={stage.layer} className="size-7 lg:size-8" />
+                  {stage.title}
+                </h3>
+                <p className="max-w-[560px] text-[17px] leading-[1.6] text-cocoa">{stage.body}</p>
+                <p className="lg:text-right">
+                  <span className="font-display text-[28px] leading-none font-medium tracking-[-0.03em] lg:text-[36px]">
+                    {stage.ms} {call.unit}
+                  </span>
+                  <span className="ml-3 text-[15px] text-cocoa lg:mt-1.5 lg:ml-0 lg:block">{stage.provider}</span>
                 </p>
-
-                <div className="mt-6 flex items-end justify-between gap-4">
-                  <DotNumber value={String(stage.meter.ms)} unit={call.unit} className="text-[48px] text-cream" unitClassName="text-[18px]" />
-                  <span className="mb-2 font-mono text-[11px] tracking-[0.06em] text-tan uppercase">{stage.meter.provider}</span>
-                </div>
-                <span aria-hidden="true" className="mt-3 flex gap-1">
-                  {Array.from({ length: SEGMENTS }, (_, s) => (
-                    <i
-                      key={s}
-                      data-lit={s < stage.meter.level}
-                      style={{ "--i": i, "--s": s } as CSSProperties}
-                      className="meter-seg h-2 flex-1 rounded-[2px]"
-                    />
-                  ))}
-                </span>
-
-                <h3 className="mt-7 text-[21px] leading-[normal] font-semibold">{stage.title}</h3>
-                <p className="mt-2 text-[15.5px] leading-[1.55] text-tan">{stage.body}</p>
-                {!last && <Connector />}
-              </li>
-            );
-          })}
+              </div>
+            </li>
+          ))}
         </ol>
 
-        {/* Round trip: the three layers side by side, to scale. */}
-        <div className="mt-[14px] grid gap-6 rounded-[22px] bg-roast p-6 shadow-[inset_0_0_0_1px_var(--color-bark)] sm:p-7 lg:grid-cols-[240px_1fr] lg:items-center lg:gap-10">
-          <div>
-            <p className="font-mono text-label text-tan uppercase">{call.total.label}</p>
-            <DotNumber as="p" value={String(total)} unit={call.unit} className="mt-3 text-[56px] text-signal" unitClassName="text-[20px]" />
+        <div className="grid gap-x-10 gap-y-4 border-t-2 border-espresso pt-7 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_220px] lg:pt-9">
+          <p className="font-display text-[28px] leading-none font-medium tracking-[-0.03em] lg:text-[36px]">{call.total.label}</p>
+          <div className="max-w-[560px] text-[17px] leading-[1.6]">
+            <p>{call.total.body}</p>
+            <p className="mt-2 text-cocoa">{call.fallback}</p>
           </div>
-          <div className="min-w-0">
-            <div aria-hidden="true" className="flex h-3 gap-1">
-              {stages.map((stage, i) => (
-                <span key={stage.layer} className="h-full" style={{ width: `${(stage.meter.ms / total) * 100}%` }}>
-                  <i
-                    className="fee-bar block h-full rounded-[3px] bg-signal"
-                    style={{ width: "100%", "--i": i } as CSSProperties}
-                  />
-                </span>
-              ))}
-            </div>
-            <div aria-hidden="true" className="mt-2.5 flex gap-1 font-mono text-[11px] tracking-[0.06em] text-tan uppercase">
-              {stages.map((stage) => (
-                <span key={stage.layer} className="truncate" style={{ width: `${(stage.meter.ms / total) * 100}%` }}>
-                  {stage.layer} {stage.meter.ms}
-                </span>
-              ))}
-            </div>
-            <p className="mt-5 text-[15.5px] leading-[1.55] text-oat">{call.total.body}</p>
-            <p className="mt-2 flex items-baseline gap-2.5 text-[15.5px] leading-[1.55] text-tan">
-              <Led tone="signal" size={7} className="relative -top-px flex-none" />
-              {call.fallback}
-            </p>
-          </div>
+          <p className="font-display text-[56px] leading-[0.8] font-medium tracking-[-0.05em] whitespace-nowrap text-ember lg:text-right lg:text-[84px]">
+            {total} <span className="text-[0.45em] tracking-[-0.03em]">{call.unit}</span>
+          </p>
         </div>
       </div>
     </section>

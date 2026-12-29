@@ -2,39 +2,47 @@ import type { Metadata } from "next";
 import { platform } from "@/content/platform";
 import { site } from "@/content/site";
 import { FinalCta } from "@/components/home/FinalCta";
-import { LiveConsole } from "@/components/home/LiveConsole";
+import { MicIcon } from "@/components/home/MicIcon";
+import { PlatformScreens } from "@/components/home/PlatformScreens";
 import { ApiSection } from "@/components/platform/ApiSection";
-import { FeatureSection } from "@/components/platform/FeatureSection";
-import { PageHero } from "@/components/site/PageHero";
+import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = { title: site.pages.platform, description: platform.description };
 
 const { hero, features } = platform;
 
+const screens = features.map(({ screen, lead, ...feature }) => ({ ...screen, ...feature, body: lead }));
+
 export default function PlatformPage() {
   return (
     <main>
-      <PageHero
-        tone="dark"
-        badge={hero.badge}
-        title={hero.title}
-        subline={hero.subline}
-        primaryCta={{ ...hero.primaryCta, mic: true }}
-        secondaryCta={hero.secondaryCta}
-        stats={hero.stats}
-        visual={
-          // On espresso the panel needs a bark edge and a deeper shadow to lift off the page.
-          <LiveConsole className="w-full shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_0_0_1px_var(--color-bark),0_40px_80px_-30px_rgb(0_0_0/0.75)]! max-xl:max-w-[640px]" />
-        }
-      />
-      {features.map((feature, i) => (
-        <FeatureSection
-          key={feature.id}
-          feature={feature}
-          flip={i % 2 === 1}
-          surface={i % 2 === 1 ? "bone" : "cream"}
-        />
-      ))}
+      {/* Type only: the screens that follow are the picture. */}
+      <section aria-labelledby="page-title" className="bg-espresso pt-[128px] pb-16 text-cream lg:pt-[200px] lg:pb-[96px]">
+        {/* The width of the screen stack below, so the two line up. */}
+        <div className="mx-auto w-[calc(100%-40px)] max-w-[1840px] lg:w-[calc(100%-7vw)]">
+          <h1 id="page-title" className="font-display text-[clamp(50px,11.6vw,212px)] leading-[0.9] font-medium tracking-[-0.055em]">
+            <span className="block">{hero.title.lead}</span> <span className="block text-signal">{hero.title.accent}</span>
+          </h1>
+          <div className="mt-9 grid gap-8 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+            <p className="max-w-[560px] text-[17px] leading-[1.6] text-oat lg:text-lead">{hero.subline}</p>
+            <div className="flex flex-wrap gap-3">
+              <Button href={hero.primaryCta.href} className="max-sm:w-full">
+                <MicIcon />
+                {hero.primaryCta.label}
+              </Button>
+              <Button href={hero.secondaryCta.href} variant="ghost" tone="dark" className="max-sm:w-full">
+                {hero.secondaryCta.label}
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="screens-title" className="bg-cream py-20 lg:py-0">
+        <h2 id="screens-title" className="sr-only">
+          {platform.screensTitle}
+        </h2>
+        <PlatformScreens screens={screens} fold />
+      </section>
       <ApiSection />
       <FinalCta />
     </main>

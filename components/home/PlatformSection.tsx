@@ -8,7 +8,7 @@ export function PlatformSection() {
       <h2 id="platform-title" className="sr-only">
         {home.platform.title}
       </h2>
-      <PlatformScreens />
+      <PlatformScreens screens={home.platform.screens} />
     </section>
   );
 }

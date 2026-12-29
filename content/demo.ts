@@ -3,11 +3,11 @@
 // Latency figures come from home.console.meters and are marked TODO confirm there.
 
 import { home, type ConsoleAgent } from "./home";
+import type { ProviderLayer } from "./providers";
 
 export type CallStage = {
-  /** Matches a home.console.meters layer: STT, LLM or TTS. */
-  layer: string;
-  name: string;
+  /** The layer, which also finds its home.console meter. */
+  layer: Extract<ProviderLayer, "stt" | "llm" | "tts">;
   title: string;
   body: string;
 };
@@ -24,7 +24,6 @@ export const demo = {
     "Talk to a sample Opsode voice agent in your browser and watch speech-to-text, the language model and text-to-speech respond, layer by layer.",
 
   header: {
-    badge: "Live demo · sample agents",
     title: { lead: "Talk to a", accent: "live agent." },
     subline:
       "Pick a sample agent, tap the mic and talk the way a caller would. The meters show how long each layer of the call takes to answer.",
@@ -42,25 +41,22 @@ export const demo = {
   },
 
   call: {
-    title: "What happens on the call",
+    title: "What happens on the call.",
     lead: "Every reply makes the same trip through three of your providers. The console meters time each one.",
     chainLabel: "The three layers a reply passes through, in order",
     stages: [
       {
-        layer: "STT",
-        name: "Speech-to-text",
+        layer: "stt",
         title: "It hears you",
         body: "Your speech-to-text provider turns the caller’s audio into text as they talk, and marks the moment they finish.",
       },
       {
-        layer: "LLM",
-        name: "Language model",
+        layer: "llm",
         title: "It decides the reply",
         body: "Your model reads the transcript, the agent’s instructions and its tools, then writes what to say. Tool calls, like booking a slot, happen here.",
       },
       {
-        layer: "TTS",
-        name: "Text-to-speech",
+        layer: "tts",
         title: "It answers out loud",
         body: "Your voice provider turns the reply into speech and plays it down the line in the agent’s voice.",
       },

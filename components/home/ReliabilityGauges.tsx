@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { home, type ReliabilityGauge } from "@/content/home";
+import type { ReliabilityGauge } from "@/content/home";
 import { useRevealOnce } from "@/lib/useRevealOnce";
 import { Panel } from "@/components/ui/Panel";
 
@@ -71,20 +71,17 @@ function Gauge({ level, index }: { level: number; index: number }) {
   );
 }
 
-/** 2×2 instrument tiles. The gauges sweep from zero once in view. Defaults to the homepage gauges. */
-export function ReliabilityGauges({ gauges = home.reliability.gauges }: { gauges?: ReliabilityGauge[] }) {
+/** One instrument panel with four gauges. They sweep from zero once in view. */
+export function ReliabilityGauges({ gauges }: { gauges: ReliabilityGauge[] }) {
   const { ref, phase } = useRevealOnce<HTMLUListElement>(0.3);
 
   return (
-    <ul ref={ref} data-reveal={phase} className="grid gap-[14px] sm:grid-cols-2">
+    <Panel screws>
+      <ul ref={ref} data-reveal={phase} className="grid sm:grid-cols-2">
       {gauges.map((g, i) => (
-        <Panel
+        <li
           key={g.title}
-          as="li"
-          screws={["tr"]}
-          screwInset={12}
-          screwSize={8}
-          className="flex flex-col rounded-[22px]! p-[26px] sm:min-h-[250px]"
+          className="flex flex-col border-bark p-7 not-first:border-t sm:p-9 sm:nth-2:border-t-0 sm:even:border-l"
         >
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -93,16 +90,17 @@ export function ReliabilityGauges({ gauges = home.reliability.gauges }: { gauges
                 <span className="block font-display text-[40px] leading-[1.2] font-medium tracking-[-0.035em] text-signal">
                   {g.value}
                 </span>
-                <span className="block font-mono text-[11px] leading-[1.4] tracking-[0.06em] text-dust uppercase">
+                <span className="block text-[15px] leading-[1.4] text-tan">
                   {g.unit}
                 </span>
               </p>
             </div>
             <Gauge level={g.level} index={i} />
           </div>
-          <p className="mt-3.5 text-[14.5px] leading-[1.55] text-tan">{g.body}</p>
-        </Panel>
+          <p className="mt-3.5 text-[16px] leading-[1.5] text-tan">{g.body}</p>
+        </li>
       ))}
-    </ul>
+      </ul>
+    </Panel>
   );
 }

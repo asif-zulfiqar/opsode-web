@@ -1,21 +1,22 @@
 import SignalRings from "@/components/brand/SignalRings";
 import { home } from "@/content/home";
 import { Button } from "@/components/ui/Button";
-import { DotGrid } from "@/components/ui/DotGrid";
+import { cn } from "@/lib/cn";
 
 const { finalCta: content } = home;
 
 /**
  * Closing call to action: the live ring fills the section and frames the
- * heading and the button in its open centre.
+ * heading and the button in its open centre. dots adds the dot grid (homepage).
  */
-export function FinalCta() {
+export function FinalCta({ dots = false }: { dots?: boolean }) {
   return (
-    <DotGrid
-      as="section"
-      tone="dark"
+    <section
       aria-labelledby="final-cta-title"
-      className="relative isolate grid min-h-[640px] place-items-center overflow-hidden bg-espresso text-cream sm:min-h-[860px] lg:min-h-[940px]"
+      className={cn(
+        "relative isolate grid min-h-[640px] place-items-center overflow-hidden bg-espresso text-cream sm:min-h-[860px] lg:min-h-[940px]",
+        dots && "dot-grid-dark",
+      )}
     >
       <div className="ring-fade pointer-events-none absolute top-1/2 left-1/2 -z-10 aspect-square w-[600px] -translate-x-1/2 -translate-y-1/2 sm:w-[900px]">
         <SignalRings tone="dark" inner={0.29} />
@@ -31,6 +32,6 @@ export function FinalCta() {
           {content.primaryCta.label}
         </Button>
       </div>
-    </DotGrid>
+    </section>
   );
 }

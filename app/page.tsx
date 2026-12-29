@@ -32,7 +32,7 @@ export default function HomePage() {
         <HomeFaq />
       </div>
       <div className="defer-render">
-        <FinalCta />
+        <FinalCta dots />
       </div>
     </main>
   );

@@ -1,27 +1,20 @@
 import { byok } from "@/content/byok";
-import { DotGrid } from "@/components/ui/DotGrid";
 import { Panel } from "@/components/ui/Panel";
-import { SectionIndex } from "@/components/ui/SectionIndex";
 import { FallbackCable } from "./FallbackCable";
 
 const { switching: content } = byok;
 
-/** 03 · Switching providers: copy and three facts left, the fallback cable right. */
+/** Switching providers: copy and three facts left, the fallback cable right. */
 export function SwitchingSection() {
   return (
-    <DotGrid
-      as="section"
+    <section
       id="switching"
-      tone="dark"
       aria-labelledby="switching-title"
       className="bg-espresso py-[88px] text-cream lg:py-[140px]"
     >
       <div className="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <div>
-          <div className="leading-5">
-            <SectionIndex index={content.index} label={content.label} tone="dark" className="leading-4" />
-          </div>
-          <h2 id="switching-title" className="mt-5 font-display text-display-s font-medium lg:text-display-l">
+          <h2 id="switching-title" className="font-display text-display-s font-medium lg:text-display-l">
             {content.title[0]} <span className="sm:block">{content.title[1]}</span>
           </h2>
           <p className="mt-5 max-w-[480px] text-[17px] leading-[1.6] text-oat lg:text-lead">{content.lead}</p>
@@ -44,6 +37,6 @@ export function SwitchingSection() {
           <FallbackCable />
         </Panel>
       </div>
-    </DotGrid>
+    </section>
   );
 }
