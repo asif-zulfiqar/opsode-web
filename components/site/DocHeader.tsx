@@ -17,7 +17,7 @@ export function DocHeader({ title, subline, meta, innerClassName }: DocHeaderPro
   return (
     <header className="pt-[104px] pb-12 sm:pt-[132px] lg:pt-[170px] lg:pb-[72px]">
       <div className={cn("wrap", innerClassName)}>
-        <h1 className="max-w-[820px] font-display text-display-m font-medium sm:text-[60px] sm:leading-[0.98] sm:tracking-[-0.035em] xl:text-display-xl">
+        <h1 className="max-w-[820px] font-display text-display-m font-bold sm:text-[60px] sm:leading-[0.98] sm:tracking-[-0.045em] xl:text-display-xl">
           <span className="block">{title.lead}</span>
           {title.accent && (
             <>

@@ -23,11 +23,11 @@ export default function FaqPage() {
                 key={group.id}
                 id={group.id}
                 aria-labelledby={`${group.id}-title`}
-                className="scroll-mt-[84px] pt-12 lg:scroll-mt-[120px] lg:pt-16 lg:first:pt-0"
+                className="scroll-mt-[12px] pt-12 lg:scroll-mt-[30px] lg:pt-16 lg:first:pt-0"
               >
                 <h2
                   id={`${group.id}-title`}
-                  className="mb-3 font-display text-[30px] leading-[1.05] font-medium tracking-[-0.03em] sm:text-[40px] lg:mb-4"
+                  className="mb-3 font-display text-[30px] leading-[1.05] font-bold tracking-[-0.045em] sm:text-[40px] lg:mb-4"
                 >
                   {group.title}
                 </h2>

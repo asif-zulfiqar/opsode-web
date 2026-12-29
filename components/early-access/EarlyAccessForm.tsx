@@ -133,7 +133,7 @@ export function EarlyAccessForm() {
     return (
       <div role="status" className="flex min-h-[420px] flex-col justify-center px-1 py-6">
         <Led tone="live" size={10} />
-        <h3 ref={sentRef} tabIndex={-1} className="mt-5 font-display text-[34px] leading-none font-medium tracking-[-0.03em] outline-none sm:text-[40px]">
+        <h3 ref={sentRef} tabIndex={-1} className="mt-5 font-display text-[34px] leading-none font-bold tracking-[-0.045em] outline-none sm:text-[40px]">
           {form.sent.title}
         </h3>
         <p className="mt-3 max-w-[420px] text-[17px] leading-[1.6] text-tan">{form.sent.body(sentTo)}</p>

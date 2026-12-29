@@ -87,7 +87,7 @@ export function FeeCalculator({ className, style, providerCosts }: FeeCalculator
         </label>
         <span
           aria-hidden="true"
-          className="font-display text-[40px] leading-[1.2] font-medium tracking-[-0.035em] tabular-nums sm:text-[60px]"
+          className="font-display text-[40px] leading-[1.2] font-bold tracking-[-0.045em] tabular-nums sm:text-[60px]"
         >
           {minutesFormat.format(minutes)}
         </span>

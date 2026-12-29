@@ -14,7 +14,7 @@ export function LayerKeys() {
             >
               <LayerIcon layer={layer.id} className="size-7 sm:size-8" />
               <span className="min-w-0">
-                <span className="block font-display text-[21px] leading-[1.15] font-medium tracking-[-0.02em] sm:text-[25px]">{layer.name}</span>
+                <span className="block font-display text-[21px] leading-[1.15] font-bold tracking-[-0.045em] sm:text-[25px]">{layer.name}</span>
                 <span className="mt-1 block truncate text-[14px] leading-[1.35] text-tan sm:text-[15px]">
                   {providerModules
                     .filter((module) => module.layer === layer.id)

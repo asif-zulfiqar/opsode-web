@@ -15,7 +15,7 @@ export default function EarlyAccessPage() {
       {/* Mobile order: heading, form, steps. Desktop: heading and steps left, form right. */}
       <div className="wrap grid grid-cols-[minmax(0,1fr)] items-start gap-12 lg:grid-cols-[minmax(0,1fr)_540px] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-0 xl:grid-cols-[minmax(0,1fr)_600px] xl:gap-x-20">
         <div className="min-w-0 lg:col-start-1 lg:row-start-1">
-          <h1 className="font-display text-display-m font-medium sm:text-[60px] sm:leading-[0.98] sm:tracking-[-0.035em] xl:text-display-xl">
+          <h1 className="font-display text-display-m font-bold sm:text-[60px] sm:leading-[0.98] sm:tracking-[-0.045em] xl:text-display-xl">
             <span className="block">{header.title.lead}</span>{" "}
             <span className="block text-ember">{header.title.accent}</span>
           </h1>
@@ -38,13 +38,13 @@ export default function EarlyAccessPage() {
         </Panel>
 
         <section aria-labelledby="next-title" className="min-w-0 lg:col-start-1 lg:row-start-2 lg:mt-16">
-          <h2 id="next-title" className="font-display text-[26px] leading-none font-medium tracking-[-0.03em]">
+          <h2 id="next-title" className="font-display text-[26px] leading-none font-bold tracking-[-0.045em]">
             {next.title}
           </h2>
           <ol className="mt-6 max-w-[500px] border-t border-line">
             {next.steps.map((step) => (
               <li key={step.number} className="grid grid-cols-[52px_1fr] gap-x-4 border-b border-line py-6 sm:grid-cols-[64px_1fr]">
-                <span aria-hidden="true" className="font-display text-[36px] leading-[0.9] font-medium tracking-[-0.03em] text-ember">
+                <span aria-hidden="true" className="font-display text-[36px] leading-[0.9] font-bold tracking-[-0.045em] text-ember">
                   {step.number}
                 </span>
                 <div>

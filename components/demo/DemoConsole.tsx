@@ -4,14 +4,19 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import SignalRings from "@/components/brand/SignalRings";
 import { MicIcon } from "@/components/home/MicIcon";
-import { flicker, litSegments, SEGMENTS, TALKING } from "@/components/home/LiveConsole";
 import { CornerScrews } from "@/components/ui/Screw";
 import { Led } from "@/components/ui/Led";
 import { demo } from "@/content/demo";
 import { home } from "@/content/home";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useSimulatedVoice } from "@/hooks/useSimulatedVoice";
 import { cn } from "@/lib/cn";
+
+const SEGMENTS = 6;
+/** Added to the voice level per meter, so the three bars do not move in lockstep. */
+const METER_OFFSET = [0.07, 0, -0.07];
+
+const litSegments = (level: number, meter: number) =>
+  Math.min(SEGMENTS, Math.max(0, Math.round((level + METER_OFFSET[meter % METER_OFFSET.length]) * SEGMENTS)));
 
 const { header, console: content } = demo;
 const { pickerLabel, metersLabel, unit, meters, status } = home.console;
@@ -24,9 +29,7 @@ export function DemoConsole() {
   const [selected, setSelected] = useState(content.agents[0].id);
   const rootRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(true);
-  const reduced = useReducedMotion();
   const level = useSimulatedVoice(inView);
-  const talking = level > TALKING && !reduced;
   const current = content.agents.find((agent) => agent.id === selected) ?? content.agents[0];
 
   useEffect(() => {
@@ -44,7 +47,7 @@ export function DemoConsole() {
 
         <div className="relative flex-1 max-lg:contents">
           <div className="px-6 pt-10 lg:absolute lg:top-10 lg:left-11 lg:z-[1] lg:p-0">
-            <h1 id="page-title" className="font-display text-[52px] leading-[0.92] font-medium tracking-[-0.045em] lg:text-[clamp(56px,6.1vw,104px)]">
+            <h1 id="page-title" className="font-display text-[52px] leading-[0.92] font-bold tracking-[-0.045em] lg:text-[clamp(56px,6.1vw,104px)]">
               <span className="block">{header.title.lead}</span> <span className="block text-signal">{header.title.accent}</span>
             </h1>
             <p className="mt-5 max-w-[330px] text-[17px] leading-[1.55] text-oat lg:max-w-[290px]">{header.subline}</p>
@@ -98,7 +101,7 @@ export function DemoConsole() {
 
           <p aria-live="polite" className="px-6 pt-6 pb-1 lg:absolute lg:bottom-6 lg:left-11 lg:z-[1] lg:max-w-[330px] lg:p-0">
             <span className="block text-[15px] text-tan">{content.tryLabel}</span>
-            <span key={current.id} className="mt-1.5 block animate-fade-up font-display text-[24px] leading-[1.2] font-medium tracking-[-0.02em] motion-reduce:animate-none lg:text-[28px]">
+            <span key={current.id} className="mt-1.5 block animate-fade-up font-display text-[24px] leading-[1.2] font-bold tracking-[-0.045em] motion-reduce:animate-none lg:text-[28px]">
               {current.prompt}
             </span>
           </p>
@@ -123,9 +126,8 @@ export function DemoConsole() {
                       <i key={i} className={cn("h-2 flex-1 rounded-[2px] transition-colors duration-150 lg:h-2.5", i < lit ? "bg-signal" : "bg-socket")} />
                     ))}
                   </span>
-                  <p className="mt-1.5 font-dot text-[24px] leading-none font-extrabold tracking-[-0.02em] tabular-nums lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:text-[46px]">
-                    <span aria-hidden="true">{meter.ms + (talking ? flicker(level, m) : 0)}</span>
-                    <span className="sr-only">{meter.ms}</span>
+                  <p className="mt-1.5 font-display text-[24px] leading-none font-bold tracking-[-0.045em] tabular-nums lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:text-[46px]">
+                    {meter.ms}
                     <span className="text-[0.5em]"> {unit}</span>
                   </p>
                 </li>

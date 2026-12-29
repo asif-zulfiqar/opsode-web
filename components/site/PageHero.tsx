@@ -33,7 +33,7 @@ export function PageHero({ tone = "light", title, subline, primaryCta, secondary
         <div className="relative z-[1] min-w-0">
           <h1
             id="page-title"
-            className="font-display text-display-m font-medium sm:text-[60px] sm:leading-[0.98] sm:tracking-[-0.035em] xl:text-[84px] xl:leading-[0.94]"
+            className="font-display text-display-m font-bold sm:text-[60px] sm:leading-[0.98] sm:tracking-[-0.045em] xl:text-[84px] xl:leading-[0.94]"
           >
             <span className="block">{title.lead}</span>{" "}
             <span className={cn("block", dark ? "text-signal" : "text-ember")}>{title.accent}</span>

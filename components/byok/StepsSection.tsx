@@ -24,7 +24,7 @@ export function StepsSection() {
   return (
     <section id="steps" aria-labelledby="steps-title" className="overflow-hidden bg-bone py-[88px] lg:py-[130px]">
       <div className="wrap">
-        <h2 id="steps-title" className="font-display text-display-m font-medium sm:text-display-l lg:text-[84px] lg:leading-[0.96]">
+        <h2 id="steps-title" className="font-display text-display-m font-bold sm:text-display-l lg:text-[84px] lg:leading-[0.96]">
           {content.title}
         </h2>
         <p className="mt-5 max-w-[520px] text-[17px] leading-[1.6] text-cocoa lg:mt-7 lg:text-lead">{content.lead}</p>
@@ -38,7 +38,7 @@ export function StepsSection() {
           {content.steps.map((step, i) => (
             <li key={step.title} className="relative pl-14 lg:pt-16 lg:pl-0">
               <Jack last={i === content.steps.length - 1} />
-              <h3 className="font-display text-[26px] leading-[1.1] font-medium tracking-[-0.03em] lg:text-[28px]">{step.title}</h3>
+              <h3 className="font-display text-[26px] leading-[1.1] font-bold tracking-[-0.045em] lg:text-[28px]">{step.title}</h3>
               <p className="mt-2 max-w-[280px] text-[16px] leading-[1.55] text-cocoa lg:mt-3">{step.body}</p>
             </li>
           ))}

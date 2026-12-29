@@ -23,7 +23,7 @@ export function PlanFeatureTable() {
   return (
     <section id="plan-features" aria-labelledby="plan-features-title" className="bg-bone py-[88px] lg:py-[130px]">
       <div className="wrap grid gap-10 lg:grid-cols-[320px_1fr] lg:gap-20">
-        <h2 id="plan-features-title" className="self-start font-display text-display-s font-medium sm:text-[46px] sm:leading-none sm:tracking-[-0.035em] lg:sticky lg:top-[130px]">
+        <h2 id="plan-features-title" className="self-start font-display text-display-s font-bold sm:text-[46px] sm:leading-none sm:tracking-[-0.045em] lg:sticky lg:top-[130px]">
           {content.title}
         </h2>
         <table className="w-full table-fixed border-collapse text-left text-[15px] leading-[1.4] sm:text-[17px]">
@@ -38,7 +38,7 @@ export function PlanFeatureTable() {
               <td />
               {content.plans.map((plan) => (
                 <th key={plan.id} scope="col" className="pr-2 pb-6 align-bottom font-normal">
-                  <span className="block font-display text-[19px] leading-[1.1] font-medium tracking-[-0.02em] sm:text-[28px]">{plan.name}</span>
+                  <span className="block font-display text-[19px] leading-[1.1] font-bold tracking-[-0.045em] sm:text-[28px]">{plan.name}</span>
                 </th>
               ))}
             </tr>

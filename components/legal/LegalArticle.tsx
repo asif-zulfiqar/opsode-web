@@ -33,10 +33,10 @@ export function LegalArticle({ doc }: { doc: LegalDocument }) {
           <p className="text-[19px] leading-[1.6] text-espresso sm:text-[20px]">{doc.intro}</p>
 
           {doc.sections.map((section) => (
-            <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="mt-14 scroll-mt-[120px] lg:mt-16">
+            <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="mt-14 scroll-mt-[48px] lg:scroll-mt-[30px] lg:mt-16">
               <h2
                 id={`${section.id}-title`}
-                className="font-display text-[28px] leading-[1.1] font-medium tracking-[-0.03em] sm:text-[34px]"
+                className="font-display text-[28px] leading-[1.1] font-bold tracking-[-0.045em] sm:text-[34px]"
               >
                 {section.title}
               </h2>

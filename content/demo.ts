@@ -1,6 +1,6 @@
 // /demo copy. The console reuses the homepage console (content/home.ts) with
 // a fourth sample agent and a line per agent on what to try saying.
-// Latency figures come from home.console.meters and are marked TODO confirm there.
+// Latency figures come from home.latency and are marked TODO confirm there.
 
 import { home, type ConsoleAgent } from "./home";
 import type { ProviderLayer } from "./providers";

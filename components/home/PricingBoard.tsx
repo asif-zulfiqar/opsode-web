@@ -5,7 +5,7 @@ import { home } from "@/content/home";
 import { cn } from "@/lib/cn";
 import { useRevealOnce } from "@/lib/useRevealOnce";
 import { Button } from "@/components/ui/Button";
-import { DotNumber } from "@/components/ui/DotNumber";
+import { Numeral } from "@/components/ui/Numeral";
 
 const { plans, calculator, monthly } = home.pricing;
 
@@ -46,13 +46,13 @@ export function PricingBoard() {
               dark ? "bg-roast text-cream shadow-[inset_0_0_0_1px_var(--color-bark)]" : "bg-cream text-espresso",
             )}
           >
-            <h3 id={`plan-${plan.id}`} className="font-display text-[26px] leading-[1.1] font-medium tracking-[-0.025em] lg:text-[32px]">
+            <h3 id={`plan-${plan.id}`} className="font-display text-[26px] leading-[1.1] font-bold tracking-[-0.045em] lg:text-[32px]">
               {plan.name}
             </h3>
             <p className="mt-7 flex items-baseline gap-x-2 sm:gap-x-3 lg:mt-10">
-              <DotNumber
+              <Numeral
                 value={plan.price}
-                className="-ml-[0.01em] text-[clamp(64px,21vw,120px)] tracking-[-0.06em]! md:text-[clamp(84px,11.4vw,164px)]"
+                className="-ml-[0.01em] text-[clamp(64px,21vw,120px)] md:text-[clamp(84px,11.4vw,164px)]"
               />
               <span className={cn("text-[18px] lg:text-[21px]", dark ? "text-tan" : "text-cocoa")}>{plan.unit}</span>
             </p>
@@ -67,7 +67,7 @@ export function PricingBoard() {
               </span>
               <span
                 className={cn(
-                  "font-display text-[28px] leading-none font-medium tracking-[-0.03em] tabular-nums lg:text-[34px]",
+                  "font-display text-[28px] leading-none font-bold tracking-[-0.045em] tabular-nums lg:text-[34px]",
                   dark ? "text-cream" : "text-espresso",
                 )}
               >
@@ -102,7 +102,7 @@ export function PricingBoard() {
             </label>
             <span
               aria-hidden="true"
-              className="block font-display text-[40px] leading-[1.1] font-medium tracking-[-0.04em] tabular-nums lg:text-[60px]"
+              className="block font-display text-[40px] leading-[1.1] font-bold tracking-[-0.045em] tabular-nums lg:text-[60px]"
             >
               {minutesText}
             </span>
@@ -148,7 +148,7 @@ export function PricingBoard() {
                     className={cn("fee-bar h-6 flex-none rounded-[4px] md:h-8", rate.highlight ? "bg-signal" : "bg-tan")}
                     style={{ width: `calc((100% - 104px) * ${fee / AXIS_MAX})`, "--i": i } as CSSProperties}
                   />
-                  <span className="font-display text-[22px] leading-none font-medium tracking-[-0.02em] tabular-nums">
+                  <span className="font-display text-[22px] leading-none font-bold tracking-[-0.045em] tabular-nums">
                     {moneyFormat.format(fee)}
                   </span>
                 </div>

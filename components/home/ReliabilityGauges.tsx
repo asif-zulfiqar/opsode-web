@@ -87,7 +87,7 @@ export function ReliabilityGauges({ gauges }: { gauges: ReliabilityGauge[] }) {
             <div>
               <h3 className="text-[19px] leading-[normal] font-semibold">{g.title}</h3>
               <p className="mt-2.5">
-                <span className="block font-display text-[40px] leading-[1.2] font-medium tracking-[-0.035em] text-signal">
+                <span className="block font-display text-[40px] leading-[1.2] font-bold tracking-[-0.045em] text-signal">
                   {g.value}
                 </span>
                 <span className="block text-[15px] leading-[1.4] text-tan">

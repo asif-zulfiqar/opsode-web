@@ -14,7 +14,7 @@ export function SwitchingSection() {
     >
       <div className="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <div>
-          <h2 id="switching-title" className="font-display text-display-s font-medium lg:text-display-l">
+          <h2 id="switching-title" className="font-display text-display-s font-bold lg:text-display-l">
             {content.title[0]} <span className="sm:block">{content.title[1]}</span>
           </h2>
           <p className="mt-5 max-w-[480px] text-[17px] leading-[1.6] text-oat lg:text-lead">{content.lead}</p>

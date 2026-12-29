@@ -74,7 +74,7 @@ export function SalesForm() {
     return (
       <div role="status" className="flex h-full flex-col justify-center rounded-[20px] bg-roast p-7 shadow-[inset_0_0_0_1px_var(--color-bark)] sm:p-9">
         <Led tone="live" size={10} />
-        <h3 ref={sentRef} tabIndex={-1} className="mt-5 font-display text-[34px] leading-none font-medium tracking-[-0.03em] outline-none">
+        <h3 ref={sentRef} tabIndex={-1} className="mt-5 font-display text-[34px] leading-none font-bold tracking-[-0.045em] outline-none">
           {form.sent.title}
         </h3>
         <p className="mt-3 text-[17px] leading-[1.6] text-tan">{form.sent.body(sentTo)}</p>

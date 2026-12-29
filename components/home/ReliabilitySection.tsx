@@ -21,13 +21,13 @@ export function ReliabilitySection({ content }: { content: ReliabilitySectionCon
     >
       <div className="wrap grid items-center gap-12 xl:grid-cols-[440px_1fr] xl:gap-[60px]">
         <div>
-          <p className="font-display text-[104px] leading-[0.9] font-medium tracking-[-0.055em] text-espresso sm:text-[148px]">
+          <p className="font-display text-[104px] leading-[0.9] font-bold tracking-[-0.045em] text-espresso sm:text-[148px]">
             {content.uptime}
             <span className="text-ember">%</span>
           </p>
           <h2
             id="reliability-title"
-            className="mt-5 font-display text-display-s font-medium sm:text-[44px] sm:leading-none"
+            className="mt-5 font-display text-display-s font-bold sm:text-[44px] sm:leading-none"
           >
             {content.title[0]} <span className="sm:block">{content.title[1]}</span>
           </h2>

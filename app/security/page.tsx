@@ -14,7 +14,7 @@ export default function SecurityPage() {
       {/* Half words, half hardware: the front of the rack, close up. */}
       <header className="grid bg-cream lg:min-h-[max(680px,82svh)] lg:grid-cols-2">
         <div className="flex flex-col justify-end px-5 pt-[112px] pb-12 sm:pt-[140px] lg:py-[88px] lg:pr-14 lg:pl-[max(20px,50vw-620px)]">
-          <h1 className="font-display text-display-m font-medium text-balance sm:text-[60px] sm:leading-[0.98] sm:tracking-[-0.035em] xl:text-[80px] xl:leading-[0.94]">
+          <h1 className="font-display text-display-m font-bold text-balance sm:text-[60px] sm:leading-[0.98] sm:tracking-[-0.045em] xl:text-[80px] xl:leading-[0.94]">
             <span className="block">{header.title.lead}</span> <span className="block text-ember">{header.title.accent}</span>
           </h1>
           <p className="mt-6 max-w-[540px] text-[17px] leading-[1.6] text-cocoa sm:mt-7 sm:text-lead">{header.subline}</p>

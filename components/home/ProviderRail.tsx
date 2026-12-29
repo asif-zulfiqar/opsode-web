@@ -15,7 +15,7 @@ export function ProviderRail() {
   return (
     <section
       aria-labelledby="provider-rail-label"
-      className="flex flex-col gap-5 overflow-hidden border-y border-line bg-bone py-7 lg:flex-row lg:items-center lg:gap-10 lg:py-9"
+      className="provider-rail flex flex-col gap-5 overflow-hidden border-y border-line bg-bone pt-[calc(var(--reach)+28px)] pb-7 lg:flex-row lg:items-center lg:gap-10 lg:pt-[calc(var(--reach)+36px)] lg:pb-9"
     >
       <h2
         id="provider-rail-label"
@@ -40,7 +40,7 @@ export function ProviderRail() {
               {providerRail.providers.map(({ name, role }) => (
                 <li
                   key={name} className="whitespace-nowrap">
-                  <span className="block font-display text-[26px] leading-[1.2] font-medium tracking-[-0.03em] text-espresso lg:text-[34px] motion-reduce:text-[22px] motion-reduce:lg:text-[22px]">
+                  <span className="block font-display text-[26px] leading-[1.2] font-bold tracking-[-0.045em] text-espresso lg:text-[34px] motion-reduce:text-[22px] motion-reduce:lg:text-[22px]">
                     {name}
                   </span>
                   <span className="mt-0.5 block text-[14px] leading-[1.4] text-cocoa">{role}</span>

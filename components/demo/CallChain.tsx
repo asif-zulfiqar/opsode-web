@@ -30,7 +30,7 @@ export function CallChain() {
   return (
     <section aria-labelledby="call-title" className="overflow-hidden bg-cream py-[88px] lg:py-[130px]">
       <div className="wrap">
-        <h2 id="call-title" className="max-w-[900px] font-display text-display-m font-medium text-balance sm:text-display-l lg:text-[84px] lg:leading-[0.96]">
+        <h2 id="call-title" className="max-w-[900px] font-display text-display-m font-bold text-balance sm:text-display-l lg:text-[84px] lg:leading-[0.96]">
           {call.title}
         </h2>
         <p className="mt-5 max-w-[560px] text-[17px] leading-[1.6] text-cocoa lg:mt-7 lg:text-lead">{call.lead}</p>
@@ -51,13 +51,13 @@ export function CallChain() {
             >
               <div aria-hidden="true" className="fall-bar ml-(--start) h-5 w-(--width) rounded-[5px] bg-signal shadow-[inset_0_-4px_0_rgb(0_0_0/0.16),inset_0_1px_0_rgb(255_255_255/0.35)] lg:h-9 lg:rounded-[8px]" />
               <div className="mt-5 grid gap-x-10 gap-y-3 lg:mt-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_220px] lg:items-start">
-                <h3 className="flex items-center gap-3.5 font-display text-[28px] leading-none font-medium tracking-[-0.03em] lg:text-[36px]">
+                <h3 className="flex items-center gap-3.5 font-display text-[28px] leading-none font-bold tracking-[-0.045em] lg:text-[36px]">
                   <LayerIcon layer={stage.layer} className="size-7 lg:size-8" />
                   {stage.title}
                 </h3>
                 <p className="max-w-[560px] text-[17px] leading-[1.6] text-cocoa">{stage.body}</p>
                 <p className="lg:text-right">
-                  <span className="font-display text-[28px] leading-none font-medium tracking-[-0.03em] lg:text-[36px]">
+                  <span className="font-display text-[28px] leading-none font-bold tracking-[-0.045em] lg:text-[36px]">
                     {stage.ms} {call.unit}
                   </span>
                   <span className="ml-3 text-[15px] text-cocoa lg:mt-1.5 lg:ml-0 lg:block">{stage.provider}</span>
@@ -68,12 +68,12 @@ export function CallChain() {
         </ol>
 
         <div className="grid gap-x-10 gap-y-4 border-t-2 border-espresso pt-7 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_220px] lg:pt-9">
-          <p className="font-display text-[28px] leading-none font-medium tracking-[-0.03em] lg:text-[36px]">{call.total.label}</p>
+          <p className="font-display text-[28px] leading-none font-bold tracking-[-0.045em] lg:text-[36px]">{call.total.label}</p>
           <div className="max-w-[560px] text-[17px] leading-[1.6]">
             <p>{call.total.body}</p>
             <p className="mt-2 text-cocoa">{call.fallback}</p>
           </div>
-          <p className="font-display text-[56px] leading-[0.8] font-medium tracking-[-0.05em] whitespace-nowrap text-ember lg:text-right lg:text-[84px]">
+          <p className="font-display text-[56px] leading-[0.8] font-bold tracking-[-0.045em] whitespace-nowrap text-ember lg:text-right lg:text-[84px]">
             {total} <span className="text-[0.45em] tracking-[-0.03em]">{call.unit}</span>
           </p>
         </div>

@@ -6,7 +6,7 @@ import { useActiveSection } from "@/lib/useActiveSection";
 
 export type TocEntry = { id: string; label: string };
 
-/** Distance from the top of the viewport, px: just below the floating nav (sections use scroll-mt-[120px]). */
+/** Distance from the top of the viewport, px: just below the floating nav (sections add scroll-mt to the page scroll-padding). */
 const LINE = 140;
 
 /**

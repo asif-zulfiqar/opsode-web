@@ -38,7 +38,7 @@ export function LayerSection({ layer, tone, flip }: { layer: ProviderLayerInfo; 
         />
         <div>
           <LayerIcon layer={layer.id} ink={tone === "signal"} className="size-10 lg:size-12" />
-          <h2 id={titleId} className="mt-4 font-display text-display-m font-medium lg:mt-5 lg:text-[72px] lg:leading-[0.96]">
+          <h2 id={titleId} className="mt-4 font-display text-display-m font-bold lg:mt-5 lg:text-[72px] lg:leading-[0.96]">
             {layer.name}
           </h2>
           <p className={cn("mt-4 max-w-[460px] text-[17px] leading-[1.55] text-balance lg:text-lead", t.quiet)}>{layer.body}</p>

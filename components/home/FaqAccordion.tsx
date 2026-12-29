@@ -74,7 +74,7 @@ export function FaqAccordion({
                   "group flex w-full cursor-pointer items-center gap-5 rounded-md pt-[22px] text-left text-[18px] leading-[1.35] font-medium transition-[padding] duration-300 ease-out-soft sm:pt-[26px] sm:text-[21px]",
                   open ? "pb-3 sm:pb-[14px]" : "pb-[22px] sm:pb-[26px]",
                   board &&
-                    "lg:col-span-full lg:grid lg:grid-cols-subgrid lg:items-start lg:gap-x-14 lg:py-8 lg:text-balance lg:font-display lg:text-[32px] lg:leading-[1.12] lg:tracking-[-0.03em]",
+                    "lg:col-span-full lg:grid lg:grid-cols-subgrid lg:items-start lg:gap-x-14 lg:py-8 lg:text-balance lg:font-display lg:font-bold lg:text-[32px] lg:leading-[1.12] lg:tracking-[-0.045em]",
                 )}
               >
                 <span className="min-w-0 flex-1">{item.question}</span>

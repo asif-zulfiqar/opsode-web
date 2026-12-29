@@ -13,7 +13,7 @@ import { PageHero } from "@/components/site/PageHero";
 
 export const metadata: Metadata = { title: site.pages.byok, description: byok.description };
 
-const { src, alt } = home.story.intro;
+const { src, alt } = home.hero.image;
 
 export default function ByokPage() {
   return (

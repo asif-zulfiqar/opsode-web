@@ -33,7 +33,7 @@ export function CompareSection() {
   return (
     <section id="compare" aria-labelledby="compare-title" className="bg-cream py-[88px] lg:py-[140px]">
       <div className="wrap">
-        <h2 id="compare-title" className="font-display text-[52px] leading-[0.94] font-medium tracking-[-0.045em] sm:text-[84px] lg:text-[128px]">
+        <h2 id="compare-title" className="font-display text-[52px] leading-[0.94] font-bold tracking-[-0.045em] sm:text-[84px] lg:text-[128px]">
           {content.title.map((line) => (
             <span key={line} className="block">
               {line}{" "}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLenis } from "lenis/react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { home, type StoryLayer } from "@/content/home";
@@ -7,10 +8,9 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/cn";
 import { useCountUp } from "@/lib/useCountUp";
 import { Button } from "@/components/ui/Button";
-import { DotNumber } from "@/components/ui/DotNumber";
-import { BaseUnit } from "./BaseUnit";
+import { Numeral } from "@/components/ui/Numeral";
 
-const { story } = home;
+const { story, latency } = home;
 
 const PINNED = "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
 const SWIPE = "(max-width: 767.98px) and (prefers-reduced-motion: no-preference)";
@@ -75,14 +75,14 @@ function HeardTranscript({ text }: { text: string }) {
 
 function LayerPanel({ layer, loading }: { layer: StoryLayer; loading: "eager" | "lazy" }) {
   return (
-    <div className="mx-auto flex h-full w-full max-w-[2000px] flex-col-reverse justify-end px-6 pt-4 pb-9 md:flex-row md:items-center md:justify-between md:px-[5vw] md:py-0">
-      <div data-story-copy className="relative z-10 md:w-[42%] md:pb-[72px]">
-        <DotNumber
+    <div className="story-inner mx-auto flex h-full w-full max-w-[2000px] flex-col-reverse justify-end px-6 md:flex-row md:items-center md:justify-between md:px-[5vw]">
+      <div data-story-copy className="relative z-10 md:w-[42%]">
+        <Numeral
           as="p"
           value={layer.number}
-          className="text-[88px] tracking-[-0.06em] md:text-[min(15vw,27vh)]"
+          className="text-[88px] md:text-[min(12vw,21vh)]"
         />
-        <h3 className="mt-3 font-display text-[40px] leading-none font-medium tracking-[-0.035em] md:mt-[2vh] md:text-[min(5.6vw,84px)]">
+        <h3 className="mt-3 font-display text-[40px] leading-none font-bold tracking-[-0.045em] md:mt-[2vh] md:text-[min(5.6vw,84px)]">
           {layer.name}
         </h3>
         <p className="mt-4 max-w-[480px] text-pretty text-[19px] leading-[1.4] font-medium md:mt-[2.4vh] lg:text-[24px]">
@@ -116,7 +116,7 @@ function LayerPanel({ layer, loading }: { layer: StoryLayer; loading: "eager" | 
           ))}
         </ul>
       </div>
-      <div data-story-art className="story-art -mr-6 w-full max-w-[350px] self-end md:-mr-[5vw] md:w-[min(50vw,84vh)] md:max-w-none md:flex-none md:self-auto">
+      <div data-story-art className="story-art -mr-6 w-full max-w-[350px] self-end md:-mr-[5vw] md:w-[min(50vw,100vh_-_176px)] md:max-w-none md:flex-none md:self-auto">
         <Image
           src={layer.src}
           alt={layer.alt}
@@ -130,29 +130,71 @@ function LayerPanel({ layer, loading }: { layer: StoryLayer; loading: "eager" | 
   );
 }
 
-/** The outro total: counts up the first time its panel arrives. */
-function StoryTotal({ arrived, armed }: { arrived: boolean; armed: boolean }) {
-  const { value, unit } = story.outro.total;
+const partTone = ["bg-bark text-cream", "bg-signal text-espresso", "bg-sand text-espresso"];
+
+/** The outro: one sample turn, counted up and split over the three layers. */
+function StoryTotal({ arrived, armed, onFocusCta }: { arrived: boolean; armed: boolean; onFocusCta: () => void }) {
+  const { line, scale, cta } = story.outro;
+  const { total, unit, parts } = latency;
   const reduced = useReducedMotion();
   const [run, setRun] = useState(false);
   if (arrived && !run) setRun(true);
   const t = useCountUp(run && !reduced, 1100);
-  const shown = !armed || reduced ? value : String(Math.round(Number(value) * t));
+  const still = !armed || reduced;
 
   return (
-    <p className="text-[min(38vw,168px)] text-signal md:text-[min(38vw,66vh)]">
-      <span className="sr-only">
-        {value} {unit}
-      </span>
-      <span aria-hidden="true" className="flex items-baseline gap-[0.02em]">
-        {/* The final value holds the width, so the unit stays put while counting. */}
-        <span className="relative">
-          <DotNumber value={value} className="invisible tracking-[-0.06em] md:leading-[0.8]" />
-          <DotNumber value={shown} className="absolute right-0 bottom-0 tracking-[-0.06em] md:leading-[0.8]" />
-        </span>
-        <DotNumber value={unit} className="text-[0.4em] tracking-[-0.06em]" />
-      </span>
-    </p>
+    <div data-story-copy className="story-inner mx-auto flex h-full w-full max-w-[1248px] flex-col justify-center px-6">
+      <p className="text-[18px] leading-[1.4] text-tan">{line}</p>
+      <div className="mt-3 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <p className="font-display text-[min(33vw,140px)] leading-[0.82] font-bold tracking-[-0.045em] md:text-[min(16vw,24vh,192px)]">
+          <span className="sr-only">
+            {total} {unit}
+          </span>
+          <span aria-hidden="true" className="flex items-baseline gap-[0.09em]">
+            {/* The final value holds the width, so the unit stays put while counting. */}
+            <span className="relative tabular-nums">
+              <span className="invisible">{total}</span>
+              <span className="absolute right-0 bottom-0">{still ? total : Math.round(total * t)}</span>
+            </span>
+            <span className="text-[0.34em] tracking-[-0.02em] text-signal">{unit}</span>
+          </span>
+        </p>
+        <Button href={cta.href} onFocus={onFocusCta} className="max-md:hidden">
+          {cta.label}
+        </Button>
+      </div>
+
+      <div className="mt-10 md:mt-[min(7vh,64px)]">
+        <ul data-filled={still || run} style={{ gridTemplateColumns: parts.map((part) => `${part.ms}fr`).join(" ") }} className="turn-bar grid gap-1">
+          {parts.map((part, i) => (
+            <li
+              key={part.id}
+              className={cn("flex h-16 min-w-0 items-center justify-between gap-2 px-3 lg:px-5", partTone[i])}
+            >
+              <span className={cn("truncate text-[15px] max-lg:sr-only xl:text-[17px]", part.id === "llm" ? "font-bold" : "font-medium")}>{part.label}</span>
+              <span className="font-display text-[20px] font-bold lg:text-[22px]">{part.ms}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 flex justify-between gap-2 text-[12.5px] leading-[1.4] text-dust md:text-[13.5px]">
+          <span className="whitespace-nowrap">{scale.from}</span>
+          <span className="text-center">{scale.note}</span>
+          <span className="whitespace-nowrap">{scale.to}</span>
+        </p>
+        {/* Narrow bars have no room for names. */}
+        <ul aria-hidden="true" className="mt-5 grid gap-2 text-[15px] text-oat lg:hidden">
+          {parts.map((part, i) => (
+            <li key={part.id} className="flex items-center gap-2.5">
+              <span className={cn("size-3 rounded-[4px]", partTone[i])} />
+              {part.label}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Button href={cta.href} className="mt-8 self-start md:hidden">
+        {cta.label}
+      </Button>
+    </div>
   );
 }
 
@@ -167,6 +209,7 @@ export function HorizontalStory() {
   const keysRef = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
   const [near, setNear] = useState(false);
+  const lenis = useLenis();
 
   // Load the renders and GSAP one viewport before the section arrives. Native
   // lazy loading cannot see panels that wait off to the side. The section starts
@@ -199,11 +242,13 @@ export function HorizontalStory() {
     if (window.matchMedia(PINNED).matches) {
       const range = section.offsetHeight - window.innerHeight;
       const top = section.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: top + (index / LAST) * TRAVEL * range, behavior: "smooth" });
+      const target = top + (index / LAST) * TRAVEL * range;
+      if (lenis) lenis.scrollTo(target, { duration: 1 });
+      else window.scrollTo({ top: target, behavior: "smooth" });
     } else if (window.matchMedia(SWIPE).matches) {
       track.scrollTo({ left: index * (track.firstElementChild?.clientWidth ?? 0), behavior: "smooth" });
     }
-  }, []);
+  }, [lenis]);
 
   // Desktop: scroll progress drives the track, smoothed by GSAP.
   useEffect(() => {
@@ -226,17 +271,21 @@ export function HorizontalStory() {
         const state = { x: 0 };
 
         const render = () => {
-          track.style.transform = `translate3d(${-state.x * 100}%, 0, 0)`;
+          // The page rests on whole pixels, a hair off the panel. Close the gap so
+          // no sliver of the neighbour shows.
+          const nearest = Math.round(state.x);
+          const x = Math.abs(state.x - nearest) < 0.004 ? nearest : state.x;
+          track.style.transform = `translate3d(${-x * 100}%, 0, 0)`;
           panels.forEach(({ art, copy }, i) => {
             // Panels still to the right of centre: 0 to 1. Passed: 0 to -1.
-            const offset = Math.min(1, Math.max(-1, i - state.x));
+            const offset = Math.min(1, Math.max(-1, i - x));
             if (art) {
               art.style.transform = `translate3d(${-offset * (1 - PARALLAX) * track.clientWidth}px, 0, 0) rotate(${offset * 5}deg)`;
             }
             // The render leads its panel in, so the copy waits until it has cleared.
             if (copy) copy.style.opacity = String(i === 0 ? 1 : clamp01((0.5 - offset) / 0.32));
           });
-          setActive(Math.round(state.x));
+          setActive(nearest);
         };
 
         const timeline = gsap.timeline({
@@ -245,7 +294,8 @@ export function HorizontalStory() {
             trigger: section,
             start: "top top",
             end: "bottom bottom",
-            scrub: 1,
+            // Lenis already smooths the scroll; a second lag on top would feel loose.
+            scrub: lenis ? true : 1,
             invalidateOnRefresh: true,
             onRefresh: render,
           },
@@ -261,6 +311,8 @@ export function HorizontalStory() {
         let restY = window.scrollY;
         let timer = 0;
         const settle = () => {
+          // Still gliding: judge the gesture where it ends, not on its first pixels.
+          if (lenis?.isScrolling) return schedule();
           const direction = Math.sign(window.scrollY - restY);
           restY = window.scrollY;
           // Read the page itself: ScrollTrigger's progress can lag right after load.
@@ -282,7 +334,18 @@ export function HorizontalStory() {
         window.addEventListener("wheel", schedule, { passive: true });
         schedule();
 
+        // The call bar above can change height and move this section. Measure
+        // again when that happens, but not for changes further down the page.
+        let measuredTop = section.offsetTop;
+        const layout = new ResizeObserver(() => {
+          if (section.offsetTop === measuredTop) return;
+          measuredTop = section.offsetTop;
+          ScrollTrigger.refresh();
+        });
+        layout.observe(document.body);
+
         return () => {
+          layout.disconnect();
           window.clearTimeout(timer);
           window.removeEventListener("scroll", onScroll);
           window.removeEventListener("scrollend", schedule);
@@ -301,7 +364,7 @@ export function HorizontalStory() {
       cancelled = true;
       revert?.();
     };
-  }, [near, goTo]);
+  }, [near, goTo, lenis]);
 
   // Mobile: the browser scrolls the track; follow it.
   useEffect(() => {
@@ -347,25 +410,20 @@ export function HorizontalStory() {
           {panel(
             0,
             toneClass.cream,
-            <div className="mx-auto flex h-full w-full max-w-[1600px] flex-col justify-center gap-6 px-6 pt-14 pb-9 md:flex-row md:items-center md:justify-between md:gap-0 md:px-[5vw] md:py-0">
-              <div data-story-copy className="relative z-10 md:w-[36%] md:flex-none md:pb-[72px]">
-                <h2
-                  id="story-title"
-                  className="font-display text-display-m font-medium md:text-[min(5.2vw,92px)] md:leading-[0.96] md:whitespace-nowrap"
-                >
-                  {story.intro.title.map((line) => (
-                    <span key={line} className="block">
-                      {line}{" "}
-                    </span>
-                  ))}
-                </h2>
-                <p className="mt-5 max-w-[430px] text-[17px] leading-[1.6] text-cocoa md:mt-7 lg:text-lead">
-                  {story.intro.lead}
-                </p>
-              </div>
-              <div data-story-art className="story-art relative max-md:-mx-6 md:-mr-[8vw] md:w-[60vw] md:max-w-[1080px] md:flex-none">
-                <BaseUnit src={story.intro.src} alt={story.intro.alt} loading={loading} />
-              </div>
+            <div data-story-copy className="story-inner mx-auto flex h-full w-full max-w-[2000px] flex-col justify-center px-6 md:px-[5vw]">
+              <h2
+                id="story-title"
+                className="font-display text-[min(52px,12vw)] leading-[0.92] font-bold tracking-[-0.045em] md:text-[min(12.4vw,25vh)]"
+              >
+                {story.intro.title.map((line) => (
+                  <span key={line} className="block">
+                    {line}{" "}
+                  </span>
+                ))}
+              </h2>
+              <p className="mt-6 max-w-[660px] text-pretty text-[17px] leading-[1.55] text-cocoa md:mt-[4vh] md:text-[20px] lg:text-[22px]">
+                {story.intro.lead}
+              </p>
             </div>,
           )}
 
@@ -376,27 +434,14 @@ export function HorizontalStory() {
           {panel(
             LAST,
             toneClass.espresso,
-            <div
-              data-story-copy
-              className="mx-auto flex h-full w-full max-w-[1600px] flex-col justify-center px-6 py-14 md:px-[5vw] md:pt-0 md:pb-[96px]"
-            >
-              <StoryTotal arrived={active === LAST} armed={near} />
-              <div className="mt-8 flex flex-col items-start gap-7 md:mt-[6vh] md:flex-row md:items-center md:justify-between">
-                <p className="font-display text-[28px] leading-[1.1] font-medium tracking-[-0.03em] md:text-[min(3.4vw,52px)]">
-                  {story.outro.line}
-                </p>
-                <Button href={story.outro.cta.href} onFocus={() => active !== LAST && goTo(LAST)}>
-                  {story.outro.cta.label}
-                </Button>
-              </div>
-            </div>,
+            <StoryTotal arrived={active === LAST} armed={near} onFocusCta={() => active !== LAST && goTo(LAST)} />,
           )}
         </div>
 
-        <nav aria-label={story.progressLabel} className="story-progress z-20 max-md:px-3 max-md:py-4">
+        <nav aria-label={story.progressLabel} className="story-progress z-20 px-3">
           <ul
             ref={keysRef}
-            className="relative mx-auto flex w-fit max-w-full gap-1.5 overflow-x-auto rounded-[18px] bg-espresso p-1.5 [scrollbar-width:none] md:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1),0_18px_36px_-18px_rgb(30_22_18/0.7)]"
+            className="relative mx-auto flex w-fit max-w-full gap-1.5 overflow-x-auto rounded-[14px] bg-[#16110d] p-1.5 [scrollbar-width:none]"
           >
             {chips.map((label, i) => (
               <li key={label} className="flex-none">

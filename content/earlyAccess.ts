@@ -13,7 +13,7 @@ export type EarlyAccessField =
   | "anythingElse";
 
 export type EarlyAccessStep = {
-  /** Two-digit step number, set in Doto. */
+  /** Two-digit step number. */
   number: string;
   title: string;
   body: string;

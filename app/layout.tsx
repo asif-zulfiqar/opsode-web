@@ -1,32 +1,30 @@
 import type { Metadata } from "next";
-import { Doto, Instrument_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/content/site";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
+import { SmoothScroll } from "@/components/ui/smooth-scroll";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
+const satoshi = localFont({
+  src: [
+    { path: "../public/fonts/satoshi-400.woff2", weight: "400", style: "normal" },
+    { path: "../public/fonts/satoshi-500.woff2", weight: "500", style: "normal" },
+    { path: "../public/fonts/satoshi-700.woff2", weight: "700", style: "normal" },
+    { path: "../public/fonts/satoshi-900.woff2", weight: "900", style: "normal" },
+  ],
+  variable: "--font-satoshi",
   display: "swap",
 });
 
-const instrumentSans = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-instrument-sans",
-  display: "swap",
-});
-
+// Code blocks only.
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
   display: "swap",
-});
-
-const doto = Doto({
-  subsets: ["latin"],
-  variable: "--font-doto",
-  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -35,21 +33,13 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
-  icons: {
-    icon: [
-      { url: "/images/brand/opsode-mark-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
-      { url: "/images/brand/opsode-mark-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
-    ],
-  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} ${doto.variable}`}
-    >
+    <html lang="en" className={`${satoshi.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-dvh">
+        <SmoothScroll />
         <Nav />
         {children}
         <Footer />

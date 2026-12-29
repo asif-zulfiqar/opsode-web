@@ -8,7 +8,7 @@ export function PricingSection() {
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="bg-espresso py-[88px] text-cream lg:py-[140px]">
       <div className="wrap">
-        <h2 id="pricing-title" className="font-display text-display-s font-medium sm:text-display-l lg:text-[84px] lg:leading-[0.96]">
+        <h2 id="pricing-title" className="font-display text-display-s font-bold sm:text-display-l lg:text-[84px] lg:leading-[0.96]">
           {content.title.map((line) => (
             <span key={line} className="block text-balance">
               {line}

@@ -3,11 +3,31 @@
 
 import type { ProviderLayer } from "./providers";
 
-export type HeroStat = {
-  value: string;
-  /** Short unit after the numerals. */
-  unit?: string;
+export type CallLine = { from: "agent" | "caller"; text: string };
+
+/** A sample agent on the hero call bar, with its scripted call. */
+export type CallAgent = {
+  id: string;
+  name: string;
+  persona: string;
+  /** Line under "Talk to …" before the call. */
+  idle: string;
+  lines: CallLine[];
+};
+
+export type LatencyPart = {
+  id: "stt" | "llm" | "tts";
+  /** On the call bar. */
+  short: string;
+  /** On the story's total bar. */
   label: string;
+  ms: number;
+};
+
+export type CallFaqItem = FaqItem & {
+  /** Phrase of the answer set in signal. */
+  accent?: string;
+  link: { label: string; href: string };
 };
 
 export type ConsoleAgent = {
@@ -16,7 +36,7 @@ export type ConsoleAgent = {
   task: string;
   /** What to try saying, shown on the large console (/demo). */
   prompt?: string;
-  /** Label under the mic while this agent is selected. Default: console.talk.label. */
+  /** Label under the mic while this agent is selected. */
   talkLabel?: string;
 };
 
@@ -25,8 +45,6 @@ export type ConsoleMeter = {
   provider: string;
   /** Latency in milliseconds. */
   ms: number;
-  /** Lit segments out of 6 in the /demo call chain. The console meters follow the voice level. */
-  level: number;
 };
 
 export type PatchLayer = {
@@ -62,7 +80,7 @@ export type ReliabilityGauge = {
 export type PricingPlan = {
   id: string;
   name: string;
-  /** Numerals only, set in Doto. */
+  /** Numerals only. */
   price: string;
   unit: string;
   /** The same price as a number, for the monthly total. */
@@ -88,7 +106,7 @@ export type FaqItem = {
 
 export type StoryLayer = {
   id: string;
-  /** Two-digit step number, set in Doto. */
+  /** Two-digit step number. */
   number: string;
   name: string;
   /** Panel background. */
@@ -108,6 +126,8 @@ export type NumberStat = {
   prefix?: string;
   value: number;
   decimals?: number;
+  /** Same size, straight after the number, e.g. "/5". */
+  tail?: string;
   /** Set smaller, after the number. */
   suffix?: string;
   label: string;
@@ -141,41 +161,114 @@ export type UseCase = {
   agent: string;
 };
 
+/** One sample turn. Every latency figure on the site comes from here. */
+const latencyParts = [
+  { id: "stt", short: "Hear", label: "Hearing · your STT", ms: 134 }, // TODO confirm
+  { id: "llm", short: "Think", label: "Thinking · your model", ms: 212 }, // TODO confirm
+  { id: "tts", short: "Speak", label: "Speaking · your voice", ms: 116 }, // TODO confirm
+] satisfies LatencyPart[];
+const [hear, think, speak] = latencyParts;
+
 export const home = {
+  latency: {
+    unit: "ms",
+    parts: latencyParts,
+    total: hear.ms + think.ms + speak.ms, // 462, TODO confirm
+  },
+
   hero: {
+    badge: "Private beta · bring your own keys",
     title: {
-      // One claim per line.
+      // One claim per line on phones.
       lead: ["Your stack.", "Your keys."],
       accent: "Our call engine.",
     },
-    subline:
-      "Plug your own speech, model, voice and phone accounts into Opsode and run production voice agents for $0.04 a minute, in our cloud or on your servers.",
-    primaryCta: { label: "Talk to a live agent", href: "/demo/" },
-    secondaryCta: { label: "Get API access", href: "/early-access/" },
-    stats: [
-      { value: "<500", unit: "ms", label: "response" },
-      { value: "5", label: "layers you own" },
-      { value: "$0.04", label: "per minute" },
-    ] satisfies HeroStat[],
+    subline: "Plug your own speech, model, voice and phone accounts into Opsode and run production voice agents for $0.04 a minute.",
+    note: "No signup. Your mic is used only during the call.",
+    image: {
+      src: "/images/hardware/base-unit.webp",
+      alt: "Opsode base unit holding SIP, STT, TTS and S3 cartridges, with the orange LLM cartridge lifted out of its slot.",
+    },
   },
 
-  console: {
-    label: "Live agent console",
-    title: "Live agent",
-    status: "Ready",
-    talk: { label: "Tap to talk to Maya", href: "/demo/" },
+  // "Start call" plays a scripted sample until the browser call is wired.
+  callBar: {
+    label: "Talk to a sample agent",
+    talkTo: "Talk to",
     pickerLabel: "Choose an agent",
+    start: "Start call",
+    end: "End call",
+    onCall: "On call with",
+    connecting: "Connecting",
+    /** After the agent's name. */
+    speaking: "is speaking",
+    callerSpeaking: "You are speaking",
+    pause: "Listening",
+    finished: "Call finished",
+    sampleTitle: "Sample call",
+    sampleNote: "Scripted, not live",
+    transcriptLabel: "Transcript",
+    you: "You",
+    lastReply: "Last reply took",
     agents: [
-      { id: "clinic", name: "Clinic", task: "Book & move", talkLabel: "Tap to talk to Maya" },
-      { id: "collections", name: "Collections", task: "Payment plans", talkLabel: "Tap to talk to Theo" },
-      { id: "support", name: "Support", task: "Orders & returns", talkLabel: "Tap to talk to Priya" },
-    ] satisfies ConsoleAgent[],
+      {
+        id: "clinic",
+        name: "Clinic",
+        persona: "Maya",
+        idle: "Booking agent · 30-second sample",
+        lines: [
+          { from: "agent", text: "Northside Clinic, this is Maya. How can I help?" },
+          { from: "caller", text: "I need to move my appointment on Friday." },
+          { from: "agent", text: "Sure. Can I have your full name and date of birth?" },
+          { from: "caller", text: "Sam Rivera, the fourth of March." },
+          { from: "agent", text: "Thanks, Sam. I have Monday morning or Tuesday afternoon." },
+          { from: "caller", text: "Tuesday afternoon, please." },
+          { from: "agent", text: "Done. You're booked, and a text is on its way." },
+        ],
+      },
+      {
+        id: "collections",
+        name: "Collections",
+        persona: "Theo",
+        idle: "Payments agent · 30-second sample",
+        lines: [
+          { from: "agent", text: "Hi, this is Theo, calling about your open balance of $240." },
+          { from: "caller", text: "I can't pay it all today." },
+          { from: "agent", text: "That's fine. Would three payments of $80 work for you?" },
+          { from: "caller", text: "Yes, if the first one is next Friday." },
+          { from: "agent", text: "It is. Friday, then the same day in the next two months." },
+          { from: "caller", text: "Great, set it up." },
+          { from: "agent", text: "All set. You'll get the schedule by text." },
+        ],
+      },
+      {
+        id: "support",
+        name: "Support",
+        persona: "Priya",
+        idle: "Orders agent · 30-second sample",
+        lines: [
+          { from: "agent", text: "Hi, you've reached support. I'm Priya. What's going on?" },
+          { from: "caller", text: "My order arrived damaged." },
+          { from: "agent", text: "Sorry about that. What's the order number?" },
+          { from: "caller", text: "It's four, one, seven, two." },
+          { from: "agent", text: "Found it. Do you want a replacement or a refund?" },
+          { from: "caller", text: "A replacement, please." },
+          { from: "agent", text: "It ships today, with a return label in your inbox." },
+        ],
+      },
+    ] satisfies CallAgent[],
+  },
+
+  // Shared by the /demo console and its call chain.
+  console: {
+    status: "Ready",
+    pickerLabel: "Choose an agent",
     metersLabel: "Response time by layer",
     unit: "ms",
     meters: [
-      { layer: "STT", provider: "Deepgram", ms: 170, level: 3 }, // TODO confirm
-      { layer: "LLM", provider: "GPT-4o mini", ms: 270, level: 4 }, // TODO confirm
-      { layer: "TTS", provider: "ElevenLabs", ms: 172, level: 3 }, // TODO confirm
+      { layer: "STT", provider: "Deepgram", ms: hear.ms },
+      { layer: "LLM", provider: "GPT-4o mini", ms: think.ms },
+      { layer: "TTS", provider: "ElevenLabs", ms: speak.ms },
     ] satisfies ConsoleMeter[],
   },
 
@@ -200,8 +293,6 @@ export const home = {
       // One claim per line.
       title: ["One call.", "Five cartridges."],
       lead: "Every Opsode call runs through five layers. Each one is a cartridge you choose, and you can swap it without stopping the line.",
-      src: "/images/hardware/base-unit.webp",
-      alt: "Opsode base unit holding SIP, STT, TTS and S3 cartridges, with the orange LLM cartridge lifted out of its slot.",
     },
     layers: [
       {
@@ -261,8 +352,9 @@ export const home = {
     ] satisfies StoryLayer[],
     outro: {
       chip: "Total",
-      total: { value: "612", unit: "ms" }, // TODO confirm
-      line: "Hello to answer, all five layers.",
+      line: "From “hello” to an answer",
+      // The figures come from home.latency.
+      scale: { from: "0 ms", note: "sample turn, measured on our test line", to: "500 ms" }, // TODO confirm
       cta: { label: "See how BYOK works", href: "/byok/" },
     },
     progressLabel: "Jump to a layer",
@@ -271,10 +363,10 @@ export const home = {
   numbers: {
     title: "Opsode in numbers",
     stats: [
-      { prefix: "<", value: 500, suffix: "ms", label: "response" },
+      { prefix: "<", value: 500, suffix: "ms", label: "reply time" },
       { value: 99.9, decimals: 1, suffix: "%", label: "uptime" },
       { prefix: "$", value: 0.04, decimals: 2, label: "per minute" },
-      { value: 5, suffix: "of 5", label: "layers yours" },
+      { value: 5, tail: "/5", label: "layers on your keys" },
     ] satisfies NumberStat[],
   },
 
@@ -550,50 +642,67 @@ export const home = {
   },
 
   faq: {
-    title: "Before you plug in.",
-    cta: { label: "All questions", href: "/faq/" },
+    title: ["Ask it like", "you'd ask us."],
+    lead: "Pick a question. Our answer plays like a call, with the transcript.",
+    pickLabel: "Questions",
+    answering: "Answering",
+    answered: "Answered",
+    asked: "You asked",
+    all: { label: "All questions", href: "/faq/" },
     items: [
       {
         id: "first-call",
         question: "How fast can I get my first call running?",
-        // TODO confirm: "under ten minutes" once keys are connected
+        // TODO confirm: "under ten minutes", and one minute for the phone number
         answer:
-          "Under ten minutes once your keys are connected. Write the prompt, pick a provider for each layer and run a test call from the builder. Opsode is in private beta, so request access first.",
+          "Usually under ten minutes once your keys are in. Paste your speech, model and voice keys, write a short prompt, and press Test call. Pointing a phone number at the agent takes one more minute.",
+        accent: "Test call",
+        link: { label: "Read the setup guide →", href: "/byok/#steps" },
       },
       {
         id: "providers",
         question: "Which providers can I plug in today?",
         // TODO confirm: the full list of supported providers
         answer:
-          "Deepgram and AssemblyAI for hearing, OpenAI and Anthropic for thinking, ElevenLabs and Cartesia for speaking, AWS S3 for storage. For phone lines, any SIP trunk works, including Twilio and Telnyx.",
+          "Deepgram and AssemblyAI to hear, OpenAI and Anthropic to think, ElevenLabs and Cartesia to speak, and AWS S3 to store. For the phone line, any SIP trunk works, Twilio and Telnyx included.",
+        accent: "any SIP trunk",
+        link: { label: "See every provider →", href: "/providers/" },
       },
       {
         id: "cost",
-        question: "What exactly do I pay Opsode, and what do I pay providers?",
+        question: "What do I pay Opsode, and what do I pay providers?",
         answer:
-          "Opsode charges $0.04 a minute, or $0.02 on Enterprise. Speech, model, voice, storage and phone usage is billed by each provider, on your account and at your rates. We add no markup.",
+          "Opsode is $0.04 a minute, or $0.02 on Enterprise. Speech, model, voice, storage and phone usage is billed by each provider, on your account and at your rates. We add no markup.",
+        accent: "$0.04 a minute",
+        link: { label: "Work out your fee →", href: "/pricing/" },
       },
       {
         id: "switch",
-        question: "Can I switch providers without rebuilding the agent?",
+        question: "Can I switch providers without rebuilding?",
         answer:
-          "Yes. Change the provider on any layer in the dashboard or through the API, and the agent keeps running. Set a fallback and the call moves to it if the first provider slows down or fails.",
+          "Yes. Change any layer in the dashboard or through the API, and the agent keeps running. Set a fallback too, and a call moves to it mid-conversation if the first provider slows down or fails.",
+        accent: "the agent keeps running",
+        link: { label: "See how switching works →", href: "/byok/#switching" },
       },
       {
         id: "data",
         question: "Where do recordings and transcripts live?",
         // TODO confirm: what call metadata Opsode keeps, and for how long
         answer:
-          "In your own storage bucket, such as AWS S3. You decide how long they are kept and who can read them. Opsode keeps call metadata, such as duration, cost and latency, for your logs and analytics.",
+          "In your own storage bucket, such as AWS S3. You decide how long they are kept and who can read them. We keep only call metadata, such as duration, cost and reply time, for your logs.",
+        accent: "your own storage bucket",
+        link: { label: "Follow the data →", href: "/security/" },
       },
       {
         id: "on-prem",
         question: "Can it run fully on-premises?",
         // TODO confirm: self-hosted speech and model endpoints for calls that never leave the site
         answer:
-          "Yes, on Enterprise. The whole stack runs on your own servers, with SOC 2, HIPAA and GDPR controls. To keep every layer on site, connect speech and model endpoints you host yourself.",
+          "Yes, on Enterprise. The whole stack runs on your own servers, with your keys in your own KMS and the same dashboard. Host the speech and model endpoints yourself and every layer stays on site.",
+        accent: "on your own servers",
+        link: { label: "See Enterprise →", href: "/enterprise/" },
       },
-    ] satisfies FaqItem[],
+    ] satisfies CallFaqItem[],
   },
 
   finalCta: {

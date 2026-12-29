@@ -28,8 +28,8 @@ export function FaqSection({ content, layout = "split" }: { content: FaqSectionC
           <h2
             id="faq-title"
             className={cn(
-              "font-display text-display-s font-medium text-balance",
-              board ? "mb-10 sm:text-display-l lg:mb-16 lg:text-[84px] lg:leading-[0.96]" : "max-w-[420px] sm:text-[52px] sm:leading-none sm:tracking-[-0.035em]",
+              "font-display text-display-s font-bold text-balance",
+              board ? "mb-10 sm:text-display-l lg:mb-16 lg:text-[84px] lg:leading-[0.96]" : "max-w-[420px] sm:text-[52px] sm:leading-none sm:tracking-[-0.045em]",
             )}
           >
             {content.title}

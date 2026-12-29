@@ -23,7 +23,7 @@ export default function ProvidersPage() {
       <section aria-labelledby="missing-title" className="bg-espresso py-[88px] text-cream lg:py-[120px]">
         <div className="wrap grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <h2 id="missing-title" className="font-display text-display-m font-medium sm:text-display-l lg:text-[84px] lg:leading-[0.96]">
+            <h2 id="missing-title" className="font-display text-display-m font-bold sm:text-display-l lg:text-[84px] lg:leading-[0.96]">
               {missing.title}
             </h2>
             <p className="mt-5 max-w-[560px] text-[17px] leading-[1.6] text-oat lg:mt-7 lg:text-lead">{missing.body}</p>

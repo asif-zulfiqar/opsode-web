@@ -24,7 +24,7 @@ export function FinalCta({ dots = false }: { dots?: boolean }) {
       <div className="flex flex-col items-center text-center">
         <h2
           id="final-cta-title"
-          className="font-display text-display-m font-medium sm:text-[72px] sm:leading-[0.96] sm:tracking-[-0.04em] lg:text-[80px]"
+          className="font-display text-display-m font-bold sm:text-[72px] sm:leading-[0.96] sm:tracking-[-0.045em] lg:text-[80px]"
         >
           <span className="block">{content.title[0]}</span> <span className="block">{content.title[1]}</span>
         </h2>

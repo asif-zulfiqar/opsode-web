@@ -90,7 +90,7 @@ export function DeploymentSection() {
   return (
     <section id="deployment" aria-labelledby="deployment-title" className="bg-cream py-[88px] lg:py-[130px]">
       <div className="wrap">
-        <h2 id="deployment-title" className="font-display text-display-m font-medium sm:text-display-l lg:text-[84px] lg:leading-[0.96]">
+        <h2 id="deployment-title" className="font-display text-display-m font-bold sm:text-display-l lg:text-[84px] lg:leading-[0.96]">
           {content.title}
         </h2>
         <p className="mt-5 max-w-[620px] text-[17px] leading-[1.6] text-pretty text-cocoa lg:mt-7 lg:text-lead">{content.lead}</p>
@@ -109,7 +109,7 @@ export function DeploymentSection() {
                       aria-controls={`${id}-${option.id}-panel`}
                       onClick={() => setSelected(option.id)}
                       className={cn(
-                        "flex w-full cursor-pointer items-center justify-between gap-5 rounded-md py-6 text-left font-display text-[32px] leading-none font-medium tracking-[-0.03em] transition-colors duration-200 lg:text-[42px]",
+                        "flex w-full cursor-pointer items-center justify-between gap-5 rounded-md py-6 text-left font-display text-[32px] leading-none font-bold tracking-[-0.045em] transition-colors duration-200 lg:text-[42px]",
                         open ? "text-espresso" : "text-cocoa hover:text-espresso",
                       )}
                     >

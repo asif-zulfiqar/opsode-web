@@ -1,5 +1,5 @@
 import { enterprise } from "@/content/enterprise";
-import { DotNumber } from "@/components/ui/DotNumber";
+import { Numeral } from "@/components/ui/Numeral";
 
 const { terms: content } = enterprise;
 
@@ -11,7 +11,7 @@ export function TermsSection() {
         <div className="self-start lg:sticky lg:top-[120px]">
           <h2
             id="terms-title"
-            className="max-w-[420px] font-display text-display-s font-medium sm:text-[52px] sm:leading-none sm:tracking-[-0.035em]"
+            className="max-w-[420px] font-display text-display-s font-bold sm:text-[52px] sm:leading-none sm:tracking-[-0.045em]"
           >
             {content.title}
           </h2>
@@ -29,7 +29,7 @@ export function TermsSection() {
                 <dd className="text-[19px] leading-[1.4] font-semibold">
                   {item.figure ? (
                     <>
-                      <DotNumber value={item.figure} className="text-[44px] leading-none text-ember" />{" "}
+                      <Numeral value={item.figure} className="text-[44px] text-ember" />{" "}
                       <span>{item.value}</span>
                     </>
                   ) : (

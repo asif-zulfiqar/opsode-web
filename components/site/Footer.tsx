@@ -1,45 +1,91 @@
 import Link from "next/link";
-import { site } from "@/content/site";
-import { Led } from "@/components/ui/Led";
+import { site, type NavLink } from "@/content/site";
 import { Logo } from "./Logo";
 
 const { footer } = site;
 
+const linkClass = "rounded-sm transition-colors hover:text-cream";
+
+function FooterLink({ link }: { link: NavLink }) {
+  return link.external || link.href === "#" ? (
+    <a href={link.href} className={linkClass}>
+      {link.label}
+    </a>
+  ) : (
+    <Link href={link.href} className={linkClass}>
+      {link.label}
+    </Link>
+  );
+}
+
 export function Footer() {
+  const { contact } = footer;
+
   return (
     <footer className="bg-espresso text-cream">
-      <div className="wrap grid grid-cols-2 gap-x-[30px] gap-y-10 border-t border-bark pt-14 pb-12 text-[14.5px] leading-[normal] lg:grid-cols-[1.4fr_repeat(4,1fr)]">
-        <div className="col-span-2 lg:col-span-1">
-          <Link href="/" aria-label={site.nav.homeLabel} className="flex w-fit rounded-full">
-            <Logo className="-ml-1 h-20" />
-          </Link>
-          <p className="mt-3.5 max-w-[280px] leading-[1.6] text-tan">{footer.blurb}</p>
-          <p className="mt-[18px] flex items-center gap-2 text-tan">
-            <Led tone="live" size={7} pulse />
-            {footer.status}
-          </p>
+      <div className="wrap border-t border-bark pt-[72px] pb-10 text-[15px] leading-[1.45]">
+        <div className="grid grid-cols-2 gap-x-[30px] gap-y-10 pb-14 lg:grid-cols-[285fr_190fr_190fr_190fr_266fr]">
+          <div className="max-lg:col-span-2">
+            <Link href="/" aria-label={site.nav.homeLabel} className="flex w-fit rounded-md">
+              <Logo className="-ml-0.5 h-11" />
+            </Link>
+            <p className="mt-5 max-w-[260px] leading-[1.5] text-tan">{footer.blurb}</p>
+          </div>
+
+          {footer.columns.map((column) => (
+            <nav key={column.title} aria-label={column.title}>
+              <h2 className="text-[14px] text-dust">{column.title}</h2>
+              <ul className="mt-3 flex flex-col gap-2.5 text-[#e6dccb]">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    <FooterLink link={link} />
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+
+          <address aria-labelledby="footer-contact" className="not-italic">
+            <h2 id="footer-contact" className="text-[14px] text-dust">
+              {contact.title}
+            </h2>
+            <ul className="mt-3 flex flex-col gap-2.5 text-[#e6dccb]">
+              <li>
+                <a href={contact.phone.href} className={linkClass}>
+                  {contact.phone.label}
+                </a>
+              </li>
+              <li>
+                <a href={contact.email.href} className={linkClass}>
+                  {contact.email.label}
+                </a>
+              </li>
+              <li>
+                <a href={contact.address.href} target="_blank" rel="noreferrer" className={linkClass}>
+                  {contact.address.lines[0]}
+                  <br />
+                  {contact.address.lines[1]}
+                </a>
+              </li>
+            </ul>
+          </address>
         </div>
 
-        {footer.columns.map((column) => (
-          <nav key={column.title} aria-label={column.title}>
-            <h2 className="font-medium text-cream">{column.title}</h2>
-            <ul className="mt-3 flex flex-col gap-3 text-oat">
-              {column.links.map((link) => (
-                <li key={link.label}>
-                  {link.external || link.href === "#" ? (
-                    <a href={link.href} className="rounded-sm transition-colors hover:text-cream">
-                      {link.label}
-                    </a>
-                  ) : (
-                    <Link href={link.href} className="rounded-sm transition-colors hover:text-cream">
-                      {link.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-roast pt-6 text-[14px] text-dust">
+          <p>{footer.copyright}</p>
+          <ul className="flex gap-1.5">
+            {footer.legal.map((link, i) => (
+              <li key={link.label}>
+                {i > 0 && (
+                  <span aria-hidden="true" className="mr-1.5">
+                    ·
+                  </span>
+                )}
+                <FooterLink link={link} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </footer>
   );

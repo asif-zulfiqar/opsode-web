@@ -7,7 +7,7 @@ export function SupportSection() {
   return (
     <section id="support" aria-labelledby="support-title" className="bg-signal py-[88px] text-espresso lg:py-[130px]">
       <div className="wrap">
-        <h2 id="support-title" className="font-display text-[52px] leading-[0.94] font-medium tracking-[-0.045em] sm:text-[84px] lg:text-[128px]">
+        <h2 id="support-title" className="font-display text-[52px] leading-[0.94] font-bold tracking-[-0.045em] sm:text-[84px] lg:text-[128px]">
           {content.title}
         </h2>
         <div className="mt-12 grid gap-12 lg:mt-20 lg:grid-cols-[minmax(0,4fr)_minmax(0,4fr)_minmax(0,4fr)] lg:gap-14">

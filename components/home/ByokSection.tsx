@@ -14,7 +14,7 @@ export function ByokSection() {
     >
       <div className="wrap">
         <div className="grid items-end gap-5 lg:grid-cols-2 lg:gap-[60px]">
-          <h2 id="byok-title" className="font-display text-display-s font-medium lg:text-display-l">
+          <h2 id="byok-title" className="font-display text-display-s font-bold lg:text-display-l">
             {content.title[0]} <span className="lg:block">{content.title[1]}</span>
           </h2>
           <p className="text-[17px] leading-[1.6] text-oat lg:text-lead">{content.lead}</p>

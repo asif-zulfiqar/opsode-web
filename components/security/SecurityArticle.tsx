@@ -11,8 +11,8 @@ const toc: TocEntry[] = [flow, ...sections, compliance, subprocessors].map((s) =
 
 function Section({ id, title, body, facts, children }: { id: string; title: string; body: string[]; facts?: SecurityFact[]; children?: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-[120px] border-t border-line pt-10 pb-14 first:border-t-0 first:pt-0 lg:pt-12 lg:pb-16">
-      <h2 id={`${id}-title`} className="font-display text-[32px] leading-[1.05] font-medium tracking-[-0.03em] sm:text-[40px] lg:text-[48px]">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-[48px] lg:scroll-mt-[30px] border-t border-line pt-10 pb-14 first:border-t-0 first:pt-0 lg:pt-12 lg:pb-16">
+      <h2 id={`${id}-title`} className="font-display text-[32px] leading-[1.05] font-bold tracking-[-0.045em] sm:text-[40px] lg:text-[48px]">
         {title}
       </h2>
       {/* With facts: the explanation left, the facts beside it. */}

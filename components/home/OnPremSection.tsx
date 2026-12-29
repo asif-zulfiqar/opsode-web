@@ -14,7 +14,7 @@ export function OnPremSection() {
         <div>
           <h2
             id="on-prem-title"
-            className="font-display text-display-s font-medium text-balance sm:text-[52px] sm:leading-none sm:tracking-[-0.035em]"
+            className="font-display text-display-s font-bold text-balance sm:text-[52px] sm:leading-none sm:tracking-[-0.045em]"
           >
             {content.title}
           </h2>

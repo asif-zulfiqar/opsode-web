@@ -12,7 +12,7 @@ export function ApiSection() {
         <div>
           <h2
             id="api-title"
-            className="font-display text-display-m font-medium text-balance sm:text-display-l xl:text-[72px] xl:leading-[0.96]"
+            className="font-display text-display-m font-bold text-balance sm:text-display-l xl:text-[72px] xl:leading-[0.96]"
           >
             {content.title}
           </h2>

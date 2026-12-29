@@ -148,6 +148,7 @@ export function Nav() {
         ref={dialogRef}
         id={sheetId}
         aria-label={nav.menuTitle}
+        data-lenis-prevent
         onClose={() => setOpen(false)}
         className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-espresso p-0 text-cream open:flex open:animate-[sheet-in_240ms_var(--ease-out-soft)] open:flex-col backdrop:bg-espresso/60 lg:hidden"
       >
@@ -177,7 +178,7 @@ export function Nav() {
                     current={current}
                     onClick={closeMenu}
                     className={cn(
-                      "flex items-center justify-between py-4 font-display text-[34px] leading-none font-medium tracking-[-0.03em] transition-colors",
+                      "flex items-center justify-between py-4 font-display text-[34px] leading-none font-bold tracking-[-0.045em] transition-colors",
                       current ? "text-cream" : "text-oat hover:text-cream",
                     )}
                   >

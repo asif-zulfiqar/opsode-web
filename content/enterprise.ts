@@ -22,7 +22,7 @@ export type DeploymentOption = {
 
 export type ContractTerm = {
   term: string;
-  /** A price, set in Doto. Leave out for a plain-text value. */
+  /** A price. Leave out for a plain-text value. */
   figure?: string;
   /** Unit after the figure, or the whole value when there is no figure. */
   value: string;

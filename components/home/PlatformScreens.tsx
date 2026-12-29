@@ -141,7 +141,7 @@ export function PlatformScreens({ screens, fold = false }: { screens: StackScree
                 </span>
                 <h3
                   className={cn(
-                    "font-display text-[40px] leading-none font-medium tracking-[-0.035em]",
+                    "font-display text-[40px] leading-none font-bold tracking-[-0.045em]",
                     fold ? "text-balance lg:text-[clamp(30px,2.7vw,44px)]" : "lg:text-[clamp(40px,4.5vw,76px)]",
                   )}
                 >

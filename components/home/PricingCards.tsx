@@ -5,7 +5,7 @@ import { home } from "@/content/home";
 import { cn } from "@/lib/cn";
 import { useRevealOnce } from "@/lib/useRevealOnce";
 import { Button } from "@/components/ui/Button";
-import { DotNumber } from "@/components/ui/DotNumber";
+import { Numeral } from "@/components/ui/Numeral";
 
 const { plans } = home.pricing;
 
@@ -61,7 +61,7 @@ export function PricingCards() {
               {plan.name}
             </h3>
             <p>
-              <DotNumber value={plan.price} className="text-[72px] tracking-[-0.05em]! sm:text-[112px]" />
+              <Numeral value={plan.price} className="text-[72px] sm:text-[112px]" />
               <span className={cn("ml-2 text-[20px]", !enterprise && "text-tan")}>{plan.unit}</span>
             </p>
             <ul className={cn("text-[17px] leading-[1.6]", enterprise ? "font-medium lg:grid lg:grid-cols-2 lg:gap-x-6" : "text-[#E6DCCB]")}>

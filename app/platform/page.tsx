@@ -20,7 +20,7 @@ export default function PlatformPage() {
       <section aria-labelledby="page-title" className="bg-espresso pt-[128px] pb-16 text-cream lg:pt-[200px] lg:pb-[96px]">
         {/* The width of the screen stack below, so the two line up. */}
         <div className="mx-auto w-[calc(100%-40px)] max-w-[1840px] lg:w-[calc(100%-7vw)]">
-          <h1 id="page-title" className="font-display text-[clamp(50px,11.6vw,212px)] leading-[0.9] font-medium tracking-[-0.055em]">
+          <h1 id="page-title" className="font-display text-[clamp(50px,11.6vw,212px)] leading-[0.9] font-bold tracking-[-0.045em]">
             <span className="block">{hero.title.lead}</span> <span className="block text-signal">{hero.title.accent}</span>
           </h1>
           <div className="mt-9 grid gap-8 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">

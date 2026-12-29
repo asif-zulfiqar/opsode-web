@@ -68,7 +68,7 @@ function CallCard({ item, index, live }: { item: UseCase; index: number; live: b
           <span className="grid size-11 flex-none place-items-center rounded-[12px] bg-cream shadow-[inset_0_-3px_0_rgb(30_22_18/0.14)]">
             <Image src={item.icon} alt="" width={22} height={22} loading="lazy" draggable={false} className={cn("size-[22px] object-contain", item.iconIsWhite && "opacity-65 brightness-0")} />
           </span>
-          <h3 className="font-display text-[28px] leading-none font-medium tracking-[-0.03em] text-cream md:text-[32px]">
+          <h3 className="font-display text-[28px] leading-none font-bold tracking-[-0.045em] text-cream md:text-[32px]">
             {item.name}
           </h3>
         </div>
@@ -214,6 +214,7 @@ export function UseCasesSection() {
       const max = row.scrollWidth - row.clientWidth;
       if (event.deltaY < 0 ? from <= 1 : from >= max - 1) return;
       event.preventDefault();
+      event.stopPropagation(); // Lenis listens on the window
       glideTo(from + event.deltaY * (event.deltaMode === 1 ? 40 : 1));
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
@@ -304,7 +305,7 @@ export function UseCasesSection() {
         <div className="max-md:mx-5">
           <h2
             id="use-cases-title"
-            className="max-w-[12ch] font-display text-display-m font-medium text-balance lg:max-w-none lg:text-[80px] lg:leading-[0.96]"
+            className="max-w-[12ch] font-display text-display-m font-bold text-balance lg:max-w-none lg:text-[80px] lg:leading-[0.96]"
           >
             {useCases.title}
           </h2>
