@@ -12,8 +12,19 @@ export type FooterColumn = {
   links: NavLink[];
 };
 
+export type SitePage = {
+  /** Route, with its trailing slash. */
+  path: string;
+  /** <title>, without the "| Opsode" that inner pages get. */
+  title: string;
+  /** Short name in the breadcrumb data. */
+  crumb: string;
+};
+
 export const site = {
   name: "Opsode",
+  /** Live domain: no www, no trailing slash. */
+  url: "https://opsode.com",
   description:
     "Run voice agents on your own speech-to-text, LLM, text-to-speech and SIP accounts. Replies in under 500 ms, cloud or on-premises, for a flat $0.04 a minute.",
 
@@ -80,19 +91,42 @@ export const site = {
     ] satisfies NavLink[],
   },
 
-  // <title> for each route. Page content is built in later prompts.
-  pages: {
-    home: "Opsode: voice AI on your own providers",
-    pricing: "Pricing",
-    platform: "Platform",
-    byok: "Bring your own keys",
-    providers: "Providers",
-    enterprise: "Enterprise",
-    security: "Security",
-    demo: "Talk to a live agent",
-    faq: "FAQ",
-    earlyAccess: "Request early access",
-    privacy: "Privacy",
-    terms: "Terms",
+  /** Shown when any page is shared. */
+  shareImage: {
+    url: "/og.jpg",
+    width: 1200,
+    height: 630,
+    type: "image/jpeg",
+    alt: "Opsode: Your stack. Your keys. Our call engine.",
   },
+
+  /** Company facts for search engines (JSON-LD). */
+  organization: {
+    logo: "/images/brand/opsode-logo-dark.svg",
+    email: "Contact@Opsode.com",
+    telephone: "+92-320-9645119",
+    address: {
+      streetAddress: "Railway Rd",
+      addressLocality: "Kasur",
+      postalCode: "55050",
+      addressCountry: "PK",
+    },
+    parent: { name: "LeapsDev", url: "https://leapsdev.com" },
+  },
+
+  // Every route. The sitemap, titles, canonical URLs and breadcrumbs read this list.
+  pages: {
+    home: { path: "/", title: "Opsode: voice AI on your own providers", crumb: "Home" },
+    pricing: { path: "/pricing/", title: "Voice AI pricing: $0.04 a minute, no markup", crumb: "Pricing" },
+    platform: { path: "/platform/", title: "Voice agent builder, REST API and analytics", crumb: "Platform" },
+    byok: { path: "/byok/", title: "Bring your own keys (BYOK) for voice AI", crumb: "BYOK" },
+    providers: { path: "/providers/", title: "Supported STT, LLM, TTS and SIP providers", crumb: "Providers" },
+    enterprise: { path: "/enterprise/", title: "Enterprise and on-premises voice AI", crumb: "Enterprise" },
+    security: { path: "/security/", title: "Security, encryption and data handling", crumb: "Security" },
+    demo: { path: "/demo/", title: "Talk to a live voice agent", crumb: "Demo" },
+    faq: { path: "/faq/", title: "FAQ: keys, pricing, call data and uptime", crumb: "FAQ" },
+    earlyAccess: { path: "/early-access/", title: "Request early access", crumb: "Early access" },
+    privacy: { path: "/privacy/", title: "Privacy policy", crumb: "Privacy" },
+    terms: { path: "/terms/", title: "Terms of service", crumb: "Terms" },
+  } satisfies Record<string, SitePage>,
 };

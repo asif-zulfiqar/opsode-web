@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { site } from "@/content/site";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { SmoothScroll } from "@/components/ui/smooth-scroll";
+import { organizationLd } from "@/lib/seo";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -28,10 +30,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: site.pages.home,
-    template: `%s | ${site.name}`,
-  },
+  metadataBase: new URL(site.url),
+  title: site.pages.home.title,
   description: site.description,
 };
 
@@ -43,6 +43,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Nav />
         {children}
         <Footer />
+        <JsonLd data={organizationLd()} />
       </body>
     </html>
   );

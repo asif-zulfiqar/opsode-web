@@ -20,7 +20,7 @@ function screen(id: string): PlatformScreen {
 
 export const platform = {
   description:
-    "A no-code agent builder and a REST API on the same agents, with every call, cost and millisecond on record, on your own speech, model, voice and phone providers.",
+    "A no-code agent builder and a REST API on the same agents, with every call, cost and millisecond on record, on your own speech, model and phone providers.",
 
   hero: {
     title: { lead: "Build it. Call it.", accent: "Measure it." },

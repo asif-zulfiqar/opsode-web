@@ -1,0 +1,59 @@
+# Opsode static site (Next.js export) on Apache / LiteSpeed (cPanel).
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Next.js segment files: if a build nests them in folders, map the flat names to that layout.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.*/)?__next\.([^/.]+)\.__PAGE__\.txt$ $1__next.$2/__PAGE__.txt [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.*/)?__next\.([^/.]+)\.([^/.]+)\.__PAGE__\.txt$ $1__next.$2/$3/__PAGE__.txt [L]
+
+  # 1. HTTPS and the bare domain (opsode.com, no www).
+  #    Works behind Cloudflare too: X-Forwarded-Proto is checked so it never loops.
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://opsode.com%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTP:CF-Visitor} !"scheme":"https"
+  RewriteRule ^ https://opsode.com%{REQUEST_URI} [L,R=301]
+
+  # 2. Old opsode.com URLs -> new pages.
+  RewriteRule ^how-it-works/?$ https://opsode.com/platform/ [L,R=301]
+  RewriteRule ^use-cases/?$ https://opsode.com/ [L,R=301]
+  RewriteRule ^contact/?$ https://opsode.com/early-access/ [L,R=301]
+
+  # 3. Add the trailing slash when a folder with that name exists (/pricing -> /pricing/).
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*[^/])$ https://opsode.com/$1/ [L,R=301]
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml application/manifest+json
+</IfModule>
+
+# Caching: hashed build files forever, pages always fresh
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|xml|txt|webmanifest)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#^/_next/static/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <FilesMatch "\.(webp|png|jpg|jpeg|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType application/manifest+json .webmanifest
+</IfModule>

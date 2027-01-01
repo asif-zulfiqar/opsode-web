@@ -18,7 +18,7 @@ export type ByokStep = { title: string; body: string };
 
 export const byok = {
   description:
-    "Plug your own speech-to-text, LLM, text-to-speech, storage and SIP accounts into every layer of the call. Providers bill you directly; Opsode charges a flat $0.04 a minute.",
+    "Plug your own speech-to-text, LLM, text-to-speech, storage and SIP accounts into every call. Providers bill you directly; Opsode charges a flat $0.04 a minute.",
 
   hero: {
     title: { lead: "Your keys.", accent: "Your rates." },
